@@ -1,0 +1,1000 @@
+.travel-insurance-page {
+  --ti-blue: #2786d9;
+  --ti-dark-blue: #1262a8;
+  --ti-light-blue: #e6f3ff;
+  --ti-soft-blue: #f1f8ff;
+  --ti-black: #101820;
+  --ti-muted: #647383;
+  --ti-border: rgba(39, 134, 217, 0.14);
+  background: #fff;
+  color: var(--ti-black);
+  overflow: hidden;
+}
+
+.travel-insurance-page * {
+  box-sizing: border-box;
+}
+
+.travel-insurance-page .section {
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+.travel-insurance-page .container {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.travel-insurance-page a {
+  text-decoration: none;
+}
+
+/* COMMON */
+
+.ti-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ti-blue);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 1.8px;
+}
+
+.ti-section-heading {
+  max-width: 690px;
+  margin: 0 auto 52px;
+  text-align: center;
+}
+
+.ti-section-heading h2,
+.ti-intro-content h2,
+.ti-coverage-content h2 {
+  margin: 16px 0;
+  color: var(--ti-black);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 850;
+  line-height: 1.13;
+  letter-spacing: -1.8px;
+}
+
+.ti-section-heading h2 span,
+.ti-intro-content h2 span,
+.ti-coverage-content h2 span {
+  color: var(--ti-blue);
+}
+
+.ti-section-heading > p {
+  max-width: 590px;
+  margin: 0 auto;
+  color: var(--ti-muted);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.ti-primary-btn {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 23px;
+  border: 1px solid var(--ti-blue);
+  border-radius: 8px;
+  background: var(--ti-blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 750;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.ti-primary-btn:hover {
+  transform: translateY(-4px);
+  background: var(--ti-dark-blue);
+  box-shadow: 0 12px 28px rgba(39, 134, 217, 0.22);
+}
+
+/* INTRO */
+
+.ti-intro {
+  position: relative;
+  background:
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(39, 134, 217, 0.09),
+      transparent 30%
+    ),
+    linear-gradient(135deg, #fff 20%, var(--ti-soft-blue) 100%);
+}
+
+.ti-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  align-items: center;
+  gap: 75px;
+}
+
+.ti-intro-content h2 {
+  max-width: 590px;
+  margin-top: 22px;
+}
+
+.ti-intro-content > p {
+  max-width: 560px;
+  color: var(--ti-muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.ti-intro-points {
+  display: grid;
+  gap: 14px;
+  margin: 27px 0 30px;
+}
+
+.ti-intro-points div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #26394b;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.ti-intro-points svg {
+  width: 19px;
+  color: var(--ti-blue);
+}
+
+/* INTRO VISUAL */
+
+.ti-visual {
+  position: relative;
+  display: flex;
+  min-height: 440px;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.ti-visual-bg {
+  position: absolute;
+  z-index: -2;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #d9efff, #a9d7ff);
+  box-shadow:
+    inset 12px 12px 30px rgba(255, 255, 255, 0.8),
+    18px 25px 65px rgba(39, 134, 217, 0.13);
+}
+
+.ti-shield {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 190px;
+  height: 210px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 45% 45% 48% 48%;
+  background: linear-gradient(145deg, #fff, #e7f5ff);
+  color: var(--ti-blue);
+  box-shadow:
+    0 30px 70px rgba(18, 98, 168, 0.19),
+    inset 0 0 25px rgba(39, 134, 217, 0.08);
+  transform: perspective(700px) rotateY(-8deg) rotateX(5deg);
+  animation: tiShieldFloat 5s ease-in-out infinite;
+}
+
+.ti-shield-glow {
+  position: absolute;
+  inset: 15px;
+  border: 1px solid rgba(39, 134, 217, 0.18);
+  border-radius: 45% 45% 48% 48%;
+}
+
+.ti-floating-card {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  min-width: 215px;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid rgba(39, 134, 217, 0.12);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 15px 40px rgba(16, 24, 32, 0.09);
+  backdrop-filter: blur(15px);
+  animation: tiCardFloat 5s ease-in-out infinite;
+}
+
+.ti-card-one {
+  top: 80px;
+  left: -12px;
+}
+
+.ti-card-two {
+  right: -15px;
+  bottom: 75px;
+  animation-delay: 1.2s;
+}
+
+.ti-small-icon {
+  display: flex;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--ti-light-blue);
+  color: var(--ti-blue);
+}
+
+.ti-floating-card strong,
+.ti-floating-card small {
+  display: block;
+}
+
+.ti-floating-card strong {
+  color: var(--ti-black);
+  font-size: 12px;
+}
+
+.ti-floating-card small {
+  margin-top: 4px;
+  color: var(--ti-muted);
+  font-size: 10px;
+}
+
+.ti-orbit {
+  position: absolute;
+  z-index: -1;
+  width: 420px;
+  height: 170px;
+  border: 1px solid rgba(39, 134, 217, 0.2);
+  border-radius: 50%;
+  transform: rotate(-35deg);
+}
+
+.ti-orbit-two {
+  width: 380px;
+  height: 240px;
+  transform: rotate(35deg);
+  border-color: rgba(39, 134, 217, 0.13);
+}
+
+@keyframes tiShieldFloat {
+  0%, 100% {
+    transform: perspective(700px) rotateY(-8deg) rotateX(5deg) translateY(0);
+  }
+  50% {
+    transform: perspective(700px) rotateY(8deg) rotateX(-3deg) translateY(-12px);
+  }
+}
+
+@keyframes tiCardFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* INSURANCE TYPES */
+
+.ti-types {
+  background: #fff;
+}
+
+.ti-types-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.ti-type-card {
+  position: relative;
+  min-height: 235px;
+  padding: 28px;
+  overflow: hidden;
+  border: 1px solid var(--ti-border);
+  border-radius: 14px;
+  background: #fff;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.ti-type-card::after {
+  position: absolute;
+  right: -50px;
+  bottom: -60px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: var(--ti-soft-blue);
+  content: "";
+  transition: transform 0.4s ease;
+}
+
+.ti-type-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(39, 134, 217, 0.4);
+  box-shadow: 0 20px 50px rgba(16, 24, 32, 0.07);
+}
+
+.ti-type-card:hover::after {
+  transform: scale(1.4);
+}
+
+.ti-type-icon {
+  display: flex;
+  width: 52px;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--ti-light-blue);
+  color: var(--ti-blue);
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.ti-type-card:hover .ti-type-icon {
+  transform: rotate(-7deg) scale(1.08);
+  background: #d4ebff;
+}
+
+.ti-type-card h3 {
+  margin: 22px 0 10px;
+  color: var(--ti-black);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ti-type-card p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--ti-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.ti-card-arrow {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  z-index: 2;
+  display: flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--ti-soft-blue);
+  color: var(--ti-blue);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: 0.3s ease;
+}
+
+.ti-type-card:hover .ti-card-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* COVERAGE */
+
+.ti-coverage {
+  background: var(--ti-soft-blue);
+}
+
+.ti-coverage-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.ti-coverage-content > p {
+  max-width: 520px;
+  color: var(--ti-muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.ti-benefit-list {
+  display: grid;
+  gap: 17px;
+  margin: 28px 0 32px;
+}
+
+.ti-benefit-list div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #25394b;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.ti-benefit-list svg {
+  flex-shrink: 0;
+  color: var(--ti-blue);
+}
+
+.ti-coverage-visual {
+  position: relative;
+  padding: 15px 15px 55px;
+}
+
+.ti-coverage-image {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    linear-gradient(0deg, rgba(8, 31, 53, 0.8), transparent 70%),
+    url("https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1100&q=85")
+      center / cover;
+  box-shadow: 0 25px 60px rgba(16, 24, 32, 0.13);
+}
+
+.ti-image-overlay {
+  position: absolute;
+  right: 30px;
+  bottom: 30px;
+  left: 30px;
+  color: #fff;
+}
+
+.ti-image-overlay span {
+  color: #bde2ff;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+.ti-image-overlay h3 {
+  margin: 12px 0 0;
+  font-size: 30px;
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.ti-coverage-mini-card {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  max-width: 310px;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  border: 1px solid var(--ti-border);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 15px 45px rgba(16, 24, 32, 0.1);
+  color: var(--ti-blue);
+}
+
+.ti-coverage-mini-card strong,
+.ti-coverage-mini-card span {
+  display: block;
+}
+
+.ti-coverage-mini-card strong {
+  color: var(--ti-black);
+  font-size: 13px;
+}
+
+.ti-coverage-mini-card span {
+  margin-top: 5px;
+  color: var(--ti-muted);
+  font-size: 11px;
+}
+
+/* TRAVELLERS */
+
+.ti-travellers {
+  background: #fff;
+}
+
+.ti-traveller-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.ti-traveller-card {
+  padding: 27px 23px;
+  border: 1px solid var(--ti-border);
+  border-radius: 13px;
+  background: linear-gradient(145deg, #fff, var(--ti-soft-blue));
+  transition: 0.3s ease;
+}
+
+.ti-traveller-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(16, 24, 32, 0.07);
+}
+
+.ti-traveller-card > svg {
+  width: 30px;
+  height: 30px;
+  color: var(--ti-blue);
+}
+
+.ti-traveller-card h3 {
+  margin: 20px 0 10px;
+  color: var(--ti-black);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.ti-traveller-card p {
+  margin: 0;
+  color: var(--ti-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* PROCESS */
+
+.ti-process {
+  background: linear-gradient(135deg, #f1f8ff, #fff);
+}
+
+.ti-process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.ti-process-card {
+  position: relative;
+  padding: 28px 24px;
+  border: 1px solid var(--ti-border);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(16, 24, 32, 0.035);
+  transition: 0.3s ease;
+}
+
+.ti-process-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 38px rgba(39, 134, 217, 0.1);
+}
+
+.ti-step-number {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--ti-light-blue);
+  color: var(--ti-blue);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.ti-process-card h3 {
+  margin: 22px 0 10px;
+  color: var(--ti-black);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.ti-process-card p {
+  margin: 0;
+  color: var(--ti-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* INFORMATION */
+
+.ti-information {
+  padding-top: 65px !important;
+  padding-bottom: 80px !important;
+  background: #fff;
+}
+
+.ti-information-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 30px;
+  border: 1px solid rgba(39, 134, 217, 0.2);
+  border-radius: 14px;
+  background: var(--ti-soft-blue);
+}
+
+.ti-information-icon {
+  display: flex;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ti-blue);
+}
+
+.ti-information-box h2 {
+  margin: 0 0 12px;
+  color: var(--ti-black);
+  font-size: 20px;
+  font-weight: 850;
+}
+
+.ti-information-box p {
+  margin: 8px 0 0;
+  color: var(--ti-muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* SUPPORT */
+
+.ti-support {
+  padding: 55px 0;
+  background: linear-gradient(110deg, #1262a8, #2786d9);
+}
+
+.ti-support-inner {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+.ti-support-icon {
+  display: flex;
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.ti-support-text {
+  flex: 1;
+}
+
+.ti-support-text > span {
+  color: #c7e6ff;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.8px;
+}
+
+.ti-support-text h2 {
+  margin: 8px 0;
+  color: #fff;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 850;
+}
+
+.ti-support-text p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ti-support-btn {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 22px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ti-dark-blue);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+
+.ti-support-btn:hover {
+  transform: translateY(-4px);
+  background: #eaf5ff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .travel-insurance-page .section {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .ti-intro-grid,
+  .ti-coverage-grid {
+    gap: 40px;
+  }
+
+  .ti-types-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ti-traveller-grid,
+  .ti-process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ti-floating-card {
+    min-width: 190px;
+  }
+
+  .ti-card-one {
+    left: -5px;
+  }
+
+  .ti-card-two {
+    right: -5px;
+  }
+}
+
+@media (max-width: 700px) {
+  .travel-insurance-page .container {
+    width: min(100% - 34px, 540px);
+  }
+
+  .travel-insurance-page .section {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
+  .ti-intro-grid,
+  .ti-coverage-grid {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .ti-intro-content h2,
+  .ti-coverage-content h2,
+  .ti-section-heading h2 {
+    font-size: 34px;
+    letter-spacing: -1.2px;
+  }
+
+  .ti-intro-content > p,
+  .ti-coverage-content > p {
+    font-size: 14px;
+  }
+
+  .ti-visual {
+    min-height: 350px;
+    margin: 0 -5px;
+  }
+
+  .ti-visual-bg {
+    width: 265px;
+    height: 265px;
+  }
+
+  .ti-shield {
+    width: 150px;
+    height: 170px;
+  }
+
+  .ti-shield > svg {
+    width: 75px;
+    height: 75px;
+  }
+
+  .ti-floating-card {
+    min-width: 175px;
+    padding: 11px;
+  }
+
+  .ti-card-one {
+    top: 32px;
+    left: 0;
+  }
+
+  .ti-card-two {
+    right: 0;
+    bottom: 30px;
+  }
+
+  .ti-small-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ti-floating-card strong {
+    font-size: 11px;
+  }
+
+  .ti-floating-card small {
+    font-size: 9px;
+  }
+
+  .ti-orbit {
+    width: 300px;
+    height: 130px;
+  }
+
+  .ti-types-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .ti-type-card {
+    min-height: 210px;
+    padding: 23px;
+  }
+
+  .ti-type-card h3 {
+    font-size: 16px;
+  }
+
+  .ti-type-card p {
+    max-width: 95%;
+  }
+
+  .ti-coverage-grid {
+    gap: 30px;
+  }
+
+  .ti-coverage-image {
+    min-height: 340px;
+  }
+
+  .ti-coverage-mini-card {
+    right: 0;
+    max-width: 270px;
+    padding: 15px;
+  }
+
+  .ti-traveller-grid,
+  .ti-process-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+  }
+
+  .ti-traveller-card {
+    padding: 21px 17px;
+  }
+
+  .ti-traveller-card h3 {
+    font-size: 14px;
+  }
+
+  .ti-traveller-card p,
+  .ti-process-card p {
+    font-size: 12px;
+  }
+
+  .ti-process-card {
+    padding: 22px 17px;
+  }
+
+  .ti-process-card h3 {
+    font-size: 14px;
+  }
+
+  .ti-information {
+    padding-top: 40px !important;
+    padding-bottom: 55px !important;
+  }
+
+  .ti-information-box {
+    gap: 13px;
+    padding: 20px;
+  }
+
+  .ti-information-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ti-information-box h2 {
+    font-size: 17px;
+  }
+
+  .ti-information-box p {
+    font-size: 12px;
+  }
+
+  .ti-support {
+    padding: 40px 0;
+  }
+
+  .ti-support-inner {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .ti-support-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .ti-support-text {
+    flex-basis: calc(100% - 70px);
+  }
+
+  .ti-support-text h2 {
+    font-size: 22px;
+  }
+
+  .ti-support-text p {
+    font-size: 12px;
+  }
+
+  .ti-support-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .travel-insurance-page .container {
+    width: calc(100% - 26px);
+  }
+
+  .ti-intro-content h2,
+  .ti-coverage-content h2,
+  .ti-section-heading h2 {
+    font-size: 30px;
+  }
+
+  .ti-traveller-grid,
+  .ti-process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ti-visual {
+    min-height: 315px;
+  }
+
+  .ti-floating-card {
+    min-width: 155px;
+  }
+
+  .ti-card-one {
+    left: -2px;
+  }
+
+  .ti-card-two {
+    right: -2px;
+  }
+
+  .ti-information-box {
+    flex-direction: column;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .travel-insurance-page *,
+  .travel-insurance-page *::before,
+  .travel-insurance-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,569 @@
+
+/* =========================================
+   SIMPLE TRAVEL SECTION
+========================================= */
+
+.simple-travel-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 110px 6%;
+  background: linear-gradient(
+    120deg,
+    #102d46,
+    #164e68 55%,
+    #159db5
+  );
+  color: #ffffff;
+}
+
+.simple-travel-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.travel-orb {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0.13;
+  background: #ffffff;
+  animation: travelOrbFloat 9s ease-in-out infinite;
+}
+
+.orb-one {
+  width: 240px;
+  height: 240px;
+  top: -100px;
+  left: 8%;
+}
+
+.orb-two {
+  width: 180px;
+  height: 180px;
+  bottom: -80px;
+  right: 12%;
+  animation-delay: 2s;
+}
+
+.orb-three {
+  width: 90px;
+  height: 90px;
+  top: 18%;
+  right: 42%;
+  animation-delay: 4s;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.simple-travel-container {
+  width: 100%;
+  max-width: 1250px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 65px;
+}
+
+/* =========================================
+   LEFT CONTENT
+========================================= */
+
+.simple-travel-content {
+  max-width: 650px;
+}
+
+.simple-travel-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 17px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #d8f8ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.simple-travel-content h2 {
+  margin: 27px 0 20px;
+  font-size: clamp(38px, 5vw, 65px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.simple-travel-content h2 span {
+  color: #ffc72c;
+}
+
+.simple-travel-content p {
+  max-width: 570px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.simple-travel-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 32px;
+}
+
+.simple-travel-primary,
+.simple-travel-secondary {
+  min-height: 52px;
+  padding: 0 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.simple-travel-primary {
+  color: #102d46;
+  background: #ffc72c;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.simple-travel-primary:hover {
+  background: #ffffff;
+  transform: translateY(-4px);
+}
+
+.simple-travel-secondary {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.simple-travel-secondary:hover {
+  background: #ffffff;
+  color: #102d46;
+  transform: translateY(-4px);
+}
+
+/* =========================================
+   FEATURES
+========================================= */
+
+.simple-travel-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 43px;
+}
+
+.simple-travel-features div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.simple-travel-features svg {
+  color: #ffc72c;
+}
+
+/* =========================================
+   ORBIT VISUAL
+========================================= */
+
+.simple-travel-visual {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 800px;
+}
+
+/* Circular lines */
+
+.orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.orbit-ring-one {
+  width: 42%;
+  height: 42%;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+}
+
+.orbit-ring-two {
+  width: 70%;
+  height: 70%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.orbit-ring-three {
+  width: 96%;
+  height: 96%;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+}
+
+/* =========================================
+   MOVING ORBIT PATHS
+========================================= */
+
+.orbit-path {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-plane {
+  width: 42%;
+  height: 42%;
+  margin-left: -21%;
+  margin-top: -21%;
+}
+
+.orbit-bus {
+  width: 70%;
+  height: 70%;
+  margin-left: -35%;
+  margin-top: -35%;
+}
+
+.orbit-helicopter {
+  width: 96%;
+  height: 96%;
+  margin-left: -48%;
+  margin-top: -48%;
+}
+
+/* =========================================
+   MOVING ICONS
+========================================= */
+
+.orbit-icon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 58px;
+  height: 58px;
+  margin-left: -29px;
+  margin-top: -29px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #102d46;
+  border: 3px solid #ffc72c;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.orbit-plane-icon {
+  color: #159db5;
+  border-color: #ffc72c;
+}
+
+.orbit-bus-icon {
+  color: #15936f;
+  border-color: #15936f;
+}
+
+.orbit-helicopter-icon {
+  color: #e18b18;
+  border-color: #e18b18;
+}
+
+.orbit-icon svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   CENTER CONTENT
+========================================= */
+
+.travel-center-content {
+  position: relative;
+  z-index: 5;
+  width: 35%;
+  height: 35%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffffff, #d8f4fa);
+  color: #102d46;
+  text-align: center;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.travel-center-content span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.travel-center-content strong {
+  margin: 5px 0;
+  font-size: clamp(19px, 3vw, 29px);
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.travel-center-content small {
+  color: #159db5;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+/* =========================================
+   DECORATIVE DOTS
+========================================= */
+
+.travel-decoration-dot {
+  position: absolute;
+  z-index: 4;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ffc72c;
+  box-shadow: 0 0 18px rgba(255, 199, 44, 0.7);
+}
+
+.dot-one {
+  top: 17%;
+  left: 17%;
+}
+
+.dot-two {
+  right: 17%;
+  bottom: 17%;
+  background: #ffffff;
+}
+
+/* =========================================
+   BACKGROUND ANIMATION
+========================================= */
+
+@keyframes travelOrbFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(25px);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .simple-travel-container {
+    gap: 35px;
+  }
+
+  .simple-travel-content h2 {
+    font-size: 50px;
+  }
+
+  .simple-travel-visual {
+    max-width: 380px;
+  }
+}
+
+@media (max-width: 992px) {
+  .simple-travel-section {
+    padding: 85px 5%;
+  }
+
+  .simple-travel-container {
+    grid-template-columns: 1fr 0.9fr;
+    gap: 25px;
+  }
+
+  .simple-travel-content h2 {
+    font-size: 44px;
+  }
+
+  .simple-travel-content p {
+    font-size: 14px;
+  }
+
+  .simple-travel-visual {
+    max-width: 340px;
+  }
+
+  .simple-travel-features {
+    gap: 16px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .simple-travel-section {
+    padding: 70px 22px;
+  }
+
+  .simple-travel-container {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .simple-travel-content {
+    text-align: center;
+    margin: auto;
+  }
+
+  .simple-travel-content h2 {
+    margin-top: 22px;
+    font-size: clamp(34px, 8vw, 48px);
+    letter-spacing: -1.5px;
+  }
+
+  .simple-travel-content p {
+    margin: auto;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .simple-travel-buttons {
+    justify-content: center;
+  }
+
+  .simple-travel-features {
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .simple-travel-visual {
+    max-width: 330px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .simple-travel-section {
+    padding: 60px 18px;
+  }
+
+  .simple-travel-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 9px 12px;
+  }
+
+  .simple-travel-content h2 {
+    font-size: 35px;
+  }
+
+  .simple-travel-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .simple-travel-primary,
+  .simple-travel-secondary {
+    width: 100%;
+  }
+
+  .simple-travel-features {
+    gap: 14px;
+  }
+
+  .simple-travel-features div {
+    font-size: 11px;
+  }
+
+  .simple-travel-visual {
+    max-width: 285px;
+  }
+
+  .orbit-icon {
+    width: 47px;
+    height: 47px;
+    margin-left: -23.5px;
+    margin-top: -23.5px;
+  }
+
+  .orbit-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL DEVICES
+========================================= */
+
+@media (max-width: 360px) {
+  .simple-travel-content h2 {
+    font-size: 30px;
+  }
+
+  .simple-travel-visual {
+    max-width: 250px;
+  }
+
+  .simple-travel-features {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .travel-orb {
+    animation: none;
+  }
+
+  .simple-travel-visual *,
+  .simple-travel-visual *::before,
+  .simple-travel-visual *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

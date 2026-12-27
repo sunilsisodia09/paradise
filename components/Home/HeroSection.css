@@ -1,0 +1,1055 @@
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 760px;
+  height: 100vh;
+  max-height: 950px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: #102d46;
+  color: #fff;
+}
+
+/* =========================================
+   BACKGROUND IMAGE
+========================================= */
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("/images/gallery/hero.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  will-change: transform;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(7, 27, 44, 0.94) 0%,
+      rgba(7, 27, 44, 0.78) 42%,
+      rgba(7, 27, 44, 0.2) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(7, 27, 44, 0.35),
+      transparent 50%
+    );
+}
+
+/* =========================================
+   DECORATIVE GLOW
+========================================= */
+
+.hero-glow {
+  position: absolute;
+  z-index: 1;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.hero-glow-one {
+  top: 5%;
+  right: 10%;
+  background: rgba(21, 157, 181, 0.2);
+}
+
+.hero-glow-two {
+  bottom: -15%;
+  left: 15%;
+  background: rgba(255, 199, 44, 0.1);
+}
+
+/* =========================================
+   3D AIRPLANE SCENE
+========================================= */
+
+.hero-flight-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-flight-scene canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.hero-container {
+  position: relative;
+  z-index: 4;
+  width: min(1240px, calc(100% - 80px));
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* =========================================
+   HERO CONTENT
+========================================= */
+
+.hero-content {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 650px;
+}
+
+/* =========================================
+   EYEBROW
+========================================= */
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffc72c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 24px;
+}
+
+.kicker-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffc72c;
+}
+
+.kicker-line {
+  width: 42px;
+  height: 1px;
+  background: #ffc72c;
+  margin-left: 5px;
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(54px, 7vw, 94px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -4px;
+}
+
+.hero-heading-line {
+  display: block;
+  transform-origin: left center;
+}
+
+.hero-heading-highlight {
+  color: #ffc72c;
+}
+
+.hero-heading-highlight em {
+  font-style: normal;
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.hero-description {
+  max-width: 520px;
+  margin-top: 28px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 35px;
+}
+
+.hero-primary-btn {
+  min-height: 55px;
+  padding: 0 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  border-radius: 5px;
+  background: #159db5;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.hero-primary-btn:hover {
+  background: #ffc72c;
+  color: #102d46;
+  transform: translateY(-3px);
+}
+
+.hero-btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-story-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.hero-story-link:hover {
+  color: #ffc72c;
+}
+
+.story-play {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.hero-story-link:hover .story-play {
+  background: #ffc72c;
+  border-color: #ffc72c;
+  color: #102d46;
+}
+
+/* =========================================
+   FLOATING DESTINATION CARD
+========================================= */
+
+.hero-floating-card {
+  position: absolute;
+  right: -390px;
+  bottom: -115px;
+  width: 265px;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+}
+
+.floating-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.floating-card-icon {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 199, 44, 0.16);
+  color: #ffc72c;
+}
+
+.floating-card-label {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.floating-card-title {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.floating-card-title span {
+  color: #ffc72c;
+}
+
+.floating-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* =========================================
+   BOTTOM INFORMATION
+========================================= */
+
+.hero-foot {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.hero-foot-center {
+  text-align: center;
+}
+
+.hero-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.hero-scroll:hover {
+  color: #ffc72c;
+}
+
+/* =========================================
+   AIRPLANE COMPANY LOGO
+========================================= */
+
+.helicopter-company-logo {
+  width: 112px;
+  height: 62px;
+  padding: 7px 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.helicopter-company-logo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+/* =========================================
+   LARGE LAPTOP
+========================================= */
+
+@media (max-width: 1440px) {
+  .hero-container {
+    width: min(1180px, calc(100% - 80px));
+  }
+
+  .hero-floating-card {
+    right: -310px;
+  }
+}
+
+/* =========================================
+   LAPTOP / TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .hero {
+    min-height: 720px;
+  }
+
+  .hero-container {
+    width: calc(100% - 70px);
+  }
+
+  .hero-content {
+    max-width: 580px;
+  }
+
+  .hero h1 {
+    font-size: clamp(58px, 7vw, 76px);
+  }
+
+  .hero-floating-card {
+    right: -180px;
+    bottom: -100px;
+    width: 230px;
+  }
+
+  .hero-flight-scene {
+    z-index: 3;
+  }
+
+  .helicopter-company-logo {
+    width: 95px;
+    height: 54px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 700px;
+    height: 90vh;
+  }
+
+  .hero-container {
+    width: calc(100% - 55px);
+  }
+
+  .hero-content {
+    max-width: 530px;
+  }
+
+  .hero h1 {
+    font-size: clamp(54px, 7.5vw, 68px);
+    letter-spacing: -3px;
+  }
+
+  .hero-description {
+    max-width: 450px;
+    font-size: 15px;
+  }
+
+  .hero-floating-card {
+    display: none;
+  }
+
+  .hero-foot {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+  .hero {
+    min-height: 700px;
+    height: 90svh;
+    max-height: 850px;
+    align-items: flex-start;
+  }
+
+  .hero-image {
+    background-position: 62% center;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(7, 27, 44, 0.96) 0%,
+        rgba(7, 27, 44, 0.88) 43%,
+        rgba(7, 27, 44, 0.55) 100%
+      );
+  }
+
+  .hero-glow {
+    width: 240px;
+    height: 240px;
+    filter: blur(75px);
+  }
+
+  .hero-glow-one {
+    top: 25%;
+    right: -100px;
+  }
+
+  .hero-glow-two {
+    bottom: 5%;
+    left: -100px;
+  }
+
+  /* Main container */
+  .hero-container {
+    width: calc(100% - 40px);
+    height: 100%;
+    justify-content: flex-start;
+    padding-top: 85px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  /* Eyebrow */
+  .hero-kicker {
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+  }
+
+  .kicker-line {
+    width: 28px;
+  }
+
+  /* Heading */
+  .hero h1 {
+    font-size: clamp(43px, 10.5vw, 62px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+  }
+
+  /* Description */
+  .hero-description {
+    max-width: 440px;
+    margin-top: 17px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* Buttons */
+  .hero-actions {
+    gap: 18px;
+    margin-top: 23px;
+  }
+
+  .hero-primary-btn {
+    min-height: 48px;
+    padding: 0 19px;
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .hero-story-link {
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .story-play {
+    width: 33px;
+    height: 33px;
+  }
+
+  /* Hide floating card */
+  .hero-floating-card {
+    display: none;
+  }
+
+  /* 3D airplane scene */
+  .hero-flight-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-flight-scene canvas {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* Company logo */
+  .helicopter-company-logo {
+    width: 78px;
+    height: 44px;
+    padding: 5px 7px;
+    border-radius: 7px;
+  }
+
+  /* Footer */
+  .hero-foot {
+    left: 0;
+    right: 0;
+    bottom: 17px;
+    gap: 8px;
+    font-size: 8px;
+    letter-spacing: 0.8px;
+  }
+
+  .hero-foot-center {
+    display: none;
+  }
+
+  .hero-scroll {
+    gap: 6px;
+    font-size: 8px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .hero {
+    min-height: 660px;
+    height: 88svh;
+  }
+
+  .hero-container {
+    width: calc(100% - 36px);
+    padding-top: 75px;
+  }
+
+  .hero-kicker {
+    font-size: 9px;
+    letter-spacing: 1.7px;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 10.5vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -1.8px;
+  }
+
+  .hero-description {
+    max-width: 340px;
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    gap: 13px;
+    margin-top: 19px;
+  }
+
+  .hero-primary-btn {
+    min-height: 45px;
+    padding: 0 15px;
+    font-size: 11px;
+  }
+
+  .hero-story-link {
+    gap: 7px;
+    font-size: 11px;
+  }
+
+  .story-play {
+    width: 30px;
+    height: 30px;
+  }
+
+  .helicopter-company-logo {
+    width: 68px;
+    height: 39px;
+    padding: 4px 6px;
+  }
+
+  .hero-foot {
+    bottom: 13px;
+    font-size: 7px;
+  }
+
+  .hero-scroll {
+    font-size: 7px;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .hero {
+    min-height: 630px;
+  }
+
+  .hero-container {
+    width: calc(100% - 30px);
+    padding-top: 68px;
+  }
+
+  .hero h1 {
+    font-size: 39px;
+  }
+
+  .hero-description {
+    font-size: 12px;
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .hero-primary-btn {
+    padding: 0 12px;
+    font-size: 10px;
+  }
+
+  .hero-story-link {
+    font-size: 10px;
+  }
+
+  .hero-foot {
+    letter-spacing: 0.5px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-primary-btn,
+  .hero-story-link,
+  .story-play,
+  .hero-scroll {
+    transition: none;
+  }
+}
+
+
+/* =========================================
+   PREMIUM MOBILE HERO
+========================================= */
+
+@media (max-width: 767px) {
+  .hero {
+    min-height: 0;
+    height: min(760px, 100svh);
+    max-height: 760px;
+    align-items: flex-start;
+  }
+
+  .hero-image {
+    background-position: 58% center;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(7, 27, 44, 0.96) 0%,
+        rgba(7, 27, 44, 0.88) 45%,
+        rgba(7, 27, 44, 0.48) 100%
+      );
+  }
+
+  .hero-container {
+    width: calc(100% - 40px);
+    height: 100%;
+    padding-top: clamp(65px, 10vh, 90px);
+    padding-bottom: 55px;
+    justify-content: flex-start;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Eyebrow */
+  .hero-kicker {
+    gap: 8px;
+    margin-bottom: 17px;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .kicker-line {
+    width: 28px;
+  }
+
+  /* Main heading */
+  .hero h1 {
+    font-size: clamp(43px, 10.5vw, 60px);
+    line-height: 1.08;
+    letter-spacing: -2.5px;
+  }
+
+  .hero-heading-line {
+    white-space: nowrap;
+  }
+
+  /* Description */
+  .hero-description {
+    max-width: 390px;
+    margin-top: 17px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* Action buttons */
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 21px;
+  }
+
+  .hero-primary-btn {
+    min-height: 47px;
+    padding: 0 18px;
+    gap: 10px;
+    font-size: 12px;
+    border-radius: 5px;
+  }
+
+  .hero-story-link {
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .story-play {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Remove floating card */
+  .hero-floating-card {
+    display: none;
+  }
+
+  /* Airplane positioning */
+  .hero-flight-scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    overflow: hidden;
+    pointer-events: none;
+    transform: translateY(-12px);
+  }
+
+  .hero-flight-scene canvas {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* Aircraft logo */
+  .helicopter-company-logo {
+    width: 72px;
+    height: 42px;
+    padding: 5px 7px;
+    border-radius: 7px;
+  }
+
+  /* Bottom navigation */
+  .hero-foot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 8px;
+    letter-spacing: 0.8px;
+  }
+
+  .hero-foot-center {
+    display: none;
+  }
+
+  .hero-scroll {
+    gap: 6px;
+    font-size: 8px;
+  }
+}
+
+/* =========================================
+   STANDARD MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .hero {
+    height: min(690px, 92svh);
+    max-height: 690px;
+  }
+
+  .hero-container {
+    width: calc(100% - 36px);
+    padding-top: 70px;
+  }
+
+  .hero-kicker {
+    margin-bottom: 15px;
+    font-size: 9px;
+    letter-spacing: 1.7px;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 10.7vw, 49px);
+    line-height: 1.1;
+    letter-spacing: -1.8px;
+  }
+
+  .hero-description {
+    max-width: 345px;
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .hero-primary-btn {
+    min-height: 44px;
+    padding: 0 15px;
+    font-size: 11px;
+  }
+
+  .hero-story-link {
+    font-size: 10px;
+  }
+
+  .story-play {
+    width: 29px;
+    height: 29px;
+  }
+
+  .hero-flight-scene {
+    transform: translateY(-18px);
+  }
+
+  .helicopter-company-logo {
+    width: 65px;
+    height: 38px;
+  }
+
+  .hero-foot {
+    bottom: 12px;
+    font-size: 7px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .hero {
+    height: min(650px, 90svh);
+  }
+
+  .hero-container {
+    width: calc(100% - 30px);
+    padding-top: 64px;
+  }
+
+  .hero h1 {
+    font-size: 39px;
+    letter-spacing: -1.5px;
+  }
+
+  .hero-description {
+    font-size: 12px;
+    max-width: 320px;
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .hero-primary-btn {
+    min-height: 42px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+
+  .hero-story-link {
+    font-size: 9px;
+  }
+
+  .hero-flight-scene {
+    transform: translateY(-22px);
+  }
+}
+
+/* =========================================
+   SHORT MOBILE SCREENS
+========================================= */
+
+@media (max-width: 767px) and (max-height: 700px) {
+  .hero {
+    height: 650px;
+  }
+
+  .hero-container {
+    padding-top: 58px;
+  }
+
+  .hero h1 {
+    font-size: clamp(39px, 9vw, 48px);
+  }
+
+  .hero-description {
+    margin-top: 12px;
+  }
+
+  .hero-actions {
+    margin-top: 15px;
+  }
+}

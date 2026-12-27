@@ -1,0 +1,776 @@
+.pilgrim-page {
+  --pilgrim-blue: #2786d9;
+  --pilgrim-blue-dark: #1262a8;
+  --pilgrim-blue-light: #e6f3ff;
+  --pilgrim-blue-soft: #f1f8ff;
+  --pilgrim-black: #101820;
+  --pilgrim-muted: #647383;
+
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+  color: var(--pilgrim-black);
+}
+
+.pilgrim-page * {
+  box-sizing: border-box;
+}
+
+.pilgrim-page .section {
+  padding: 100px 0;
+}
+
+.pilgrim-page .container {
+  width: min(1160px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* LABEL */
+
+.pilgrim-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--pilgrim-blue-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* INTRO */
+
+.pilgrim-intro {
+  background:
+    radial-gradient(circle at 5% 10%, rgba(39, 134, 217, 0.08), transparent 30%),
+    #fff;
+}
+
+.pilgrim-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.92fr;
+  align-items: center;
+  gap: 75px;
+}
+
+.pilgrim-intro-content h2,
+.pilgrim-experience-content h2 {
+  margin: 20px 0;
+  color: var(--pilgrim-black);
+  font-size: clamp(35px, 4.5vw, 55px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  font-weight: 850;
+}
+
+.pilgrim-intro-content h2 span,
+.pilgrim-experience-content h2 span {
+  display: block;
+  color: var(--pilgrim-blue);
+}
+
+.pilgrim-intro-content p,
+.pilgrim-experience-content > p {
+  max-width: 540px;
+  color: var(--pilgrim-muted);
+  font-size: 15px;
+  line-height: 1.9;
+  margin: 0 0 15px;
+}
+
+.pilgrim-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 52px;
+  padding: 0 23px;
+  margin-top: 17px;
+  border-radius: 9px;
+  background: var(--pilgrim-blue);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(39, 134, 217, 0.2);
+  transition: background 0.3s ease, transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.pilgrim-primary-btn:hover {
+  background: var(--pilgrim-blue-dark);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(39, 134, 217, 0.28);
+}
+
+/* HERO IMAGE */
+
+.pilgrim-hero-visual {
+  position: relative;
+  min-width: 0;
+  perspective: 1000px;
+}
+
+.pilgrim-hero-image {
+  position: relative;
+  min-height: 440px;
+  overflow: hidden;
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(9, 29, 49, 0.04), rgba(9, 29, 49, 0.7)),
+    url("https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85")
+      center / cover;
+  box-shadow: 0 25px 65px rgba(24, 54, 83, 0.16);
+  transform: rotateY(-5deg);
+  transition: transform 0.5s ease;
+}
+
+.pilgrim-hero-image:hover {
+  transform: rotateY(0deg) translateY(-5px);
+}
+
+.pilgrim-hero-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 30%,
+    rgba(7, 25, 42, 0.75)
+  );
+}
+
+.pilgrim-hero-image-content {
+  position: absolute;
+  left: 30px;
+  right: 25px;
+  bottom: 30px;
+  color: #fff;
+}
+
+.pilgrim-hero-image-content span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.pilgrim-hero-image-content h3 {
+  max-width: 370px;
+  margin: 10px 0 0;
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.2;
+  font-weight: 850;
+}
+
+.pilgrim-floating-card {
+  position: absolute;
+  z-index: 2;
+  left: -35px;
+  bottom: 45px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px 20px;
+  border: 1px solid rgba(39, 134, 217, 0.1);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 15px 40px rgba(18, 48, 75, 0.13);
+}
+
+.pilgrim-floating-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--pilgrim-blue-light);
+  color: var(--pilgrim-blue-dark);
+}
+
+.pilgrim-floating-card strong,
+.pilgrim-floating-card span {
+  display: block;
+}
+
+.pilgrim-floating-card strong {
+  color: var(--pilgrim-black);
+  font-size: 13px;
+}
+
+.pilgrim-floating-card span {
+  margin-top: 5px;
+  color: var(--pilgrim-muted);
+  font-size: 11px;
+}
+
+.pilgrim-decoration {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--pilgrim-blue-light);
+}
+
+.pilgrim-decoration-one {
+  width: 110px;
+  height: 110px;
+  top: -30px;
+  right: -30px;
+}
+
+.pilgrim-decoration-two {
+  width: 65px;
+  height: 65px;
+  bottom: -20px;
+  left: 15px;
+  background: #d7edff;
+}
+
+/* SECTION HEADINGS */
+
+.pilgrim-section-heading {
+  max-width: 670px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.pilgrim-section-heading h2 {
+  margin: 17px 0 12px;
+  color: var(--pilgrim-black);
+  font-size: clamp(30px, 4vw, 45px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  font-weight: 850;
+}
+
+.pilgrim-section-heading h2 span {
+  color: var(--pilgrim-blue);
+}
+
+.pilgrim-section-heading p {
+  margin: 0;
+  color: var(--pilgrim-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* DESTINATIONS */
+
+.pilgrim-destinations {
+  background: var(--pilgrim-blue-soft);
+}
+
+.pilgrim-destination-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pilgrim-destination-card {
+  min-width: 0;
+  padding: 26px 22px;
+  border: 1px solid #e2edf7;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 8px 25px rgba(28, 70, 105, 0.035);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pilgrim-destination-card:hover {
+  border-color: #a8d5fa;
+  box-shadow: 0 18px 40px rgba(28, 91, 145, 0.1);
+}
+
+.pilgrim-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.pilgrim-card-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: var(--pilgrim-blue-light);
+  color: var(--pilgrim-blue-dark);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.pilgrim-destination-card:hover .pilgrim-card-icon {
+  transform: rotate(-7deg) scale(1.08);
+  background: var(--pilgrim-blue);
+  color: #fff;
+}
+
+.pilgrim-card-top > span {
+  color: var(--pilgrim-blue-dark);
+  font-size: 9px;
+  font-weight: 800;
+  text-align: right;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.pilgrim-destination-card h3 {
+  margin: 0 0 12px;
+  color: var(--pilgrim-black);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.pilgrim-destination-card p {
+  min-height: 100px;
+  margin: 0;
+  color: var(--pilgrim-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.pilgrim-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--pilgrim-blue-dark);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: gap 0.3s ease;
+}
+
+.pilgrim-card-link:hover {
+  gap: 13px;
+}
+
+/* EXPERIENCE */
+
+.pilgrim-experience {
+  background: #fff;
+}
+
+.pilgrim-experience-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1fr;
+  align-items: center;
+  gap: 75px;
+}
+
+.pilgrim-experience-image {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 440px;
+  overflow: hidden;
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(8, 29, 49, 0.04), rgba(8, 29, 49, 0.76)),
+    url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85")
+      center / cover;
+  box-shadow: 0 20px 55px rgba(24, 54, 83, 0.14);
+}
+
+.pilgrim-experience-image-content {
+  padding: 32px;
+  color: #fff;
+}
+
+.pilgrim-experience-image-content svg {
+  margin-bottom: 15px;
+}
+
+.pilgrim-experience-image-content span {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.pilgrim-experience-image-content h3 {
+  max-width: 320px;
+  margin: 10px 0 0;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.pilgrim-benefit-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px 15px;
+  margin-top: 28px;
+}
+
+.pilgrim-benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #344252;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.65;
+}
+
+.pilgrim-benefit-item svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--pilgrim-blue);
+}
+
+.pilgrim-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 27px;
+  color: var(--pilgrim-blue-dark);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: gap 0.3s ease;
+}
+
+.pilgrim-text-link:hover {
+  gap: 15px;
+}
+
+/* PROCESS */
+
+.pilgrim-process {
+  background: var(--pilgrim-blue-soft);
+}
+
+.pilgrim-process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pilgrim-process-card {
+  padding: 28px 22px;
+  border: 1px solid #e2edf7;
+  border-radius: 14px;
+  background: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pilgrim-process-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(28, 70, 105, 0.08);
+}
+
+.pilgrim-step-number {
+  color: var(--pilgrim-blue);
+  font-size: 35px;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.pilgrim-step-line {
+  width: 45px;
+  height: 3px;
+  margin: 18px 0;
+  border-radius: 5px;
+  background: var(--pilgrim-blue);
+}
+
+.pilgrim-process-card h3 {
+  margin: 0 0 10px;
+  color: var(--pilgrim-black);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.pilgrim-process-card p {
+  margin: 0;
+  color: var(--pilgrim-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* PREPARATION */
+
+.pilgrim-preparation {
+  background: #fff;
+}
+
+.pilgrim-preparation-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pilgrim-preparation-card {
+  padding: 25px 20px;
+  border: 1px solid #e3edf5;
+  border-radius: 14px;
+  background: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pilgrim-preparation-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(28, 70, 105, 0.08);
+}
+
+.pilgrim-preparation-card > svg {
+  color: var(--pilgrim-blue);
+}
+
+.pilgrim-preparation-card h3 {
+  margin: 17px 0 10px;
+  color: var(--pilgrim-black);
+  font-size: 16px;
+}
+
+.pilgrim-preparation-card p {
+  margin: 0;
+  color: var(--pilgrim-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* INFORMATION */
+
+.pilgrim-information {
+  padding: 60px 0;
+  background: #fff;
+}
+
+.pilgrim-info-panel {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 30px;
+  border: 1px solid #d9eaf8;
+  border-radius: 15px;
+  background: var(--pilgrim-blue-soft);
+}
+
+.pilgrim-info-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: #fff;
+  color: var(--pilgrim-blue);
+}
+
+.pilgrim-info-panel h3 {
+  margin: 0 0 10px;
+  color: var(--pilgrim-black);
+  font-size: 18px;
+}
+
+.pilgrim-info-panel p {
+  margin: 0;
+  color: var(--pilgrim-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* SUPPORT */
+
+.pilgrim-support {
+  padding: 35px 0;
+  border-top: 1px solid #e9f0f6;
+  border-bottom: 1px solid #e9f0f6;
+  background: #fff;
+}
+
+.pilgrim-support-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.pilgrim-support-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pilgrim-support-item > svg {
+  flex-shrink: 0;
+  color: var(--pilgrim-blue);
+}
+
+.pilgrim-support-item strong,
+.pilgrim-support-item span {
+  display: block;
+}
+
+.pilgrim-support-item strong {
+  color: var(--pilgrim-black);
+  font-size: 13px;
+}
+
+.pilgrim-support-item span {
+  margin-top: 5px;
+  color: var(--pilgrim-muted);
+  font-size: 11px;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .pilgrim-page .section {
+    padding: 80px 0;
+  }
+
+  .pilgrim-intro-grid,
+  .pilgrim-experience-grid {
+    gap: 40px;
+  }
+
+  .pilgrim-destination-grid,
+  .pilgrim-process-grid,
+  .pilgrim-preparation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pilgrim-destination-card p {
+    min-height: auto;
+  }
+
+  .pilgrim-floating-card {
+    left: -15px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .pilgrim-page .section {
+    padding: 65px 0;
+  }
+
+  .pilgrim-page .container {
+    width: min(100% - 36px, 540px);
+  }
+
+  .pilgrim-intro-grid,
+  .pilgrim-experience-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .pilgrim-intro-content h2,
+  .pilgrim-experience-content h2 {
+    font-size: clamp(32px, 9vw, 43px);
+    letter-spacing: -1.3px;
+  }
+
+  .pilgrim-intro-content p,
+  .pilgrim-experience-content > p {
+    font-size: 14px;
+  }
+
+  .pilgrim-hero-image,
+  .pilgrim-experience-image {
+    min-height: 350px;
+    border-radius: 16px;
+  }
+
+  .pilgrim-hero-image {
+    transform: none;
+  }
+
+  .pilgrim-floating-card {
+    left: 12px;
+    bottom: 15px;
+    padding: 13px;
+  }
+
+  .pilgrim-decoration-one {
+    right: -10px;
+  }
+
+  .pilgrim-section-heading {
+    margin-bottom: 35px;
+  }
+
+  .pilgrim-section-heading h2 {
+    font-size: 31px;
+    letter-spacing: -1px;
+  }
+
+  .pilgrim-destination-grid,
+  .pilgrim-process-grid,
+  .pilgrim-preparation-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .pilgrim-destination-card {
+    padding: 24px;
+  }
+
+  .pilgrim-destination-card p {
+    min-height: auto;
+  }
+
+  .pilgrim-benefit-list {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .pilgrim-info-panel {
+    padding: 22px;
+    gap: 15px;
+  }
+
+  .pilgrim-info-panel h3 {
+    font-size: 16px;
+  }
+
+  .pilgrim-support-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .pilgrim-page .container {
+    width: calc(100% - 28px);
+  }
+
+  .pilgrim-hero-image,
+  .pilgrim-experience-image {
+    min-height: 290px;
+  }
+
+  .pilgrim-hero-image-content {
+    left: 20px;
+    bottom: 22px;
+  }
+
+  .pilgrim-hero-image-content h3 {
+    font-size: 26px;
+  }
+
+  .pilgrim-info-panel {
+    flex-direction: column;
+  }
+
+  .pilgrim-primary-btn {
+    width: 100%;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .pilgrim-page *,
+  .pilgrim-page *::before,
+  .pilgrim-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

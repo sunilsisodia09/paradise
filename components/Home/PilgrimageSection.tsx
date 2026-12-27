@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function PilgrimageSection(){return <section className="pilgrim-band"><div className="container"><span className="eyebrow">JOURNEYS WITH MEANING</span><h2>Let the mountains<br/>bring you closer.</h2><p>Plan your Uttarakhand pilgrimage with clear information and considered travel arrangements.</p><Link className="btn btn-light" href="/pilgrimage">Explore pilgrimage tours ↗</Link></div></section>}

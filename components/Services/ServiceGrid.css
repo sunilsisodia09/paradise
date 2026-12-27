@@ -1,0 +1,151 @@
+
+.service-grid-section {
+  position: relative;
+  padding: 90px 0 105px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 0% 15%,
+      rgba(21, 157, 181, 0.07),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 100% 80%,
+      rgba(255, 199, 44, 0.08),
+      transparent 28%
+    ),
+    #f5f8fa;
+}
+
+.service-grid-container {
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.service-grid-heading {
+  max-width: 720px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.service-grid-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 17px;
+  color: #159db5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.service-grid-heading h2 {
+  margin: 0;
+  color: #102d46;
+  font-size: clamp(32px, 4vw, 47px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -1.5px;
+}
+
+.service-grid-heading h2 span {
+  display: block;
+  color: #159db5;
+}
+
+.service-grid-heading p {
+  max-width: 590px;
+  margin: 17px auto 0;
+  color: #71808b;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+  perspective: 1200px;
+}
+
+.service-grid-item {
+  min-width: 0;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.service-grid-item > * {
+  height: 100%;
+}
+
+.service-grid-empty {
+  padding: 35px;
+  color: #71808b;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e9eff2;
+  border-radius: 14px;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .service-grid-section {
+    padding: 75px 0;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .service-grid-section {
+    padding: 60px 0 70px;
+  }
+
+  .service-grid-container {
+    width: calc(100% - 30px);
+  }
+
+  .service-grid-heading {
+    margin-bottom: 30px;
+    text-align: left;
+  }
+
+  .service-grid-eyebrow {
+    margin-bottom: 12px;
+    font-size: 10px;
+  }
+
+  .service-grid-heading h2 {
+    font-size: 31px;
+    line-height: 1.22;
+    letter-spacing: -0.8px;
+  }
+
+  .service-grid-heading h2 span {
+    display: inline;
+  }
+
+  .service-grid-heading p {
+    margin: 12px 0 0;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-grid-item {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,611 @@
+
+.charter-page {
+  --charter-green: #0e5a46;
+  --charter-dark: #083d31;
+  --charter-light: #d9efb0;
+  --charter-cream: #f7f8f3;
+  --charter-text: #10251f;
+  --charter-muted: #687872;
+  --charter-line: #e4eae5;
+
+  color: var(--charter-text);
+  overflow: hidden;
+}
+
+.charter-page .container {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.charter-section {
+  padding: 95px 0;
+}
+
+.charter-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--charter-green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.charter-section-heading {
+  max-width: 680px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.charter-section-heading h2,
+.charter-intro-content h2 {
+  font-size: clamp(32px, 4vw, 47px);
+  line-height: 1.16;
+  letter-spacing: -1.6px;
+  font-weight: 800;
+  margin: 0 0 17px;
+}
+
+.charter-section-heading h2 span,
+.charter-intro-content h2 span {
+  color: var(--charter-green);
+}
+
+.charter-section-heading > p {
+  max-width: 570px;
+  margin: auto;
+  color: var(--charter-muted);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+/* INTRO */
+
+.charter-intro {
+  background: #fff;
+}
+
+.charter-intro-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 75px;
+}
+
+.charter-intro-content > p {
+  color: var(--charter-muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0 0 17px;
+}
+
+.charter-check-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.charter-check-list > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.charter-check-list svg {
+  flex-shrink: 0;
+  color: var(--charter-green);
+}
+
+.charter-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 23px;
+  border-radius: 9px;
+  background: var(--charter-green);
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  transition: 0.3s ease;
+}
+
+.charter-primary-btn:hover {
+  background: var(--charter-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(8, 61, 49, 0.16);
+}
+
+/* VISUAL */
+
+.charter-visual {
+  position: relative;
+  min-height: 470px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 25px;
+  background:
+    radial-gradient(
+      circle at 75% 20%,
+      rgba(217, 239, 176, 0.25),
+      transparent 30%
+    ),
+    linear-gradient(145deg, #176b53, #083d31);
+}
+
+.charter-visual-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 40px;
+  color: #fff;
+  text-align: center;
+}
+
+.charter-plane-icon {
+  width: 130px;
+  height: 130px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 28px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 35px;
+  color: var(--charter-light);
+  background: rgba(255, 255, 255, 0.09);
+  transform: rotate(-5deg);
+}
+
+.charter-visual-content > span {
+  color: var(--charter-light);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.charter-visual-content h3 {
+  font-size: 30px;
+  margin: 13px 0;
+}
+
+.charter-visual-content > p {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.charter-route {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.charter-route > div {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--charter-dark);
+  background: var(--charter-light);
+}
+
+.charter-route > span {
+  width: 55px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.charter-orbit {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  top: -130px;
+  right: -100px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+}
+
+.charter-orbit-two {
+  width: 220px;
+  height: 220px;
+  top: -80px;
+  right: -50px;
+}
+
+.charter-floating-card {
+  position: absolute;
+  z-index: 3;
+  right: 18px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 13px;
+  background: #fff;
+  color: var(--charter-green);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.charter-floating-icon {
+  display: grid;
+  place-items: center;
+}
+
+.charter-floating-card strong,
+.charter-floating-card span {
+  display: block;
+}
+
+.charter-floating-card strong {
+  font-size: 12px;
+  color: var(--charter-text);
+}
+
+.charter-floating-card span {
+  font-size: 10px;
+  color: var(--charter-muted);
+  margin-top: 4px;
+}
+
+/* SERVICES */
+
+.charter-services {
+  background: var(--charter-cream);
+}
+
+.charter-services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 23px;
+}
+
+.charter-service-card {
+  position: relative;
+  padding: 32px;
+  border: 1px solid var(--charter-line);
+  border-radius: 18px;
+  background: #fff;
+  transition: 0.3s ease;
+}
+
+.charter-service-card:hover {
+  box-shadow: 0 18px 42px rgba(8, 61, 49, 0.09);
+}
+
+.charter-service-number {
+  position: absolute;
+  top: 19px;
+  right: 24px;
+  color: #e8eee8;
+  font-size: 43px;
+  font-weight: 900;
+}
+
+.charter-service-icon {
+  width: 63px;
+  height: 63px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 23px;
+  border-radius: 16px;
+  color: var(--charter-green);
+  background: #e8f2e5;
+}
+
+.charter-service-card h3 {
+  font-size: 21px;
+  margin: 0 0 12px;
+}
+
+.charter-service-card p {
+  min-height: 54px;
+  color: var(--charter-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.charter-service-card > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+  color: var(--charter-green);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  transition: gap 0.2s ease;
+}
+
+.charter-service-card > a:hover {
+  gap: 15px;
+}
+
+/* BENEFITS */
+
+.charter-benefits {
+  background: #fff;
+}
+
+.charter-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.charter-benefit-card {
+  padding: 26px 22px;
+  border: 1px solid var(--charter-line);
+  border-radius: 16px;
+  transition: 0.3s ease;
+}
+
+.charter-benefit-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(8, 61, 49, 0.08);
+}
+
+.charter-benefit-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  color: var(--charter-green);
+  background: var(--charter-light);
+}
+
+.charter-benefit-card h3 {
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+
+.charter-benefit-card p {
+  color: var(--charter-muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* PROCESS */
+
+.charter-process {
+  background: var(--charter-cream);
+}
+
+.charter-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.charter-step {
+  position: relative;
+  padding-top: 10px;
+}
+
+.charter-step-number {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 25px;
+  border-radius: 50%;
+  color: var(--charter-dark);
+  background: var(--charter-light);
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.charter-step-connector {
+  position: absolute;
+  top: 39px;
+  left: 75px;
+  width: calc(100% - 55px);
+  height: 1px;
+  background: #cbd9ca;
+}
+
+.charter-step h3 {
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+
+.charter-step p {
+  color: var(--charter-muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* INFORMATION */
+
+.charter-information {
+  padding: 35px 0;
+  background: #eaf3e6;
+}
+
+.charter-info-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.charter-info-icon {
+  flex-shrink: 0;
+  width: 53px;
+  height: 53px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: var(--charter-green);
+  background: var(--charter-light);
+}
+
+.charter-info-inner h3 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.charter-info-inner p {
+  color: var(--charter-muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .charter-intro-grid {
+    gap: 40px;
+  }
+
+  .charter-benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .charter-steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 35px;
+  }
+
+  .charter-step-connector {
+    display: none;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .charter-page .container {
+    width: calc(100% - 34px);
+  }
+
+  .charter-section {
+    padding: 65px 0;
+  }
+
+  .charter-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .charter-intro-content h2,
+  .charter-section-heading h2 {
+    font-size: 33px;
+    letter-spacing: -1px;
+  }
+
+  .charter-intro-content > p {
+    font-size: 13px;
+  }
+
+  .charter-check-list {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .charter-visual {
+    min-height: 370px;
+  }
+
+  .charter-visual-content {
+    padding: 25px;
+  }
+
+  .charter-plane-icon {
+    width: 100px;
+    height: 100px;
+  }
+
+  .charter-plane-icon svg {
+    width: 60px;
+  }
+
+  .charter-visual-content h3 {
+    font-size: 24px;
+  }
+
+  .charter-floating-card {
+    right: 12px;
+    bottom: 12px;
+    padding: 11px 13px;
+  }
+
+  .charter-services-grid,
+  .charter-benefits-grid,
+  .charter-steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .charter-service-card {
+    padding: 26px;
+  }
+
+  .charter-service-card p {
+    min-height: auto;
+  }
+
+  .charter-benefit-card {
+    padding: 23px;
+  }
+
+  .charter-step {
+    padding-left: 5px;
+  }
+
+  .charter-step-number {
+    margin-bottom: 17px;
+  }
+
+  .charter-info-inner {
+    gap: 13px;
+  }
+
+  .charter-info-inner h3 {
+    font-size: 15px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .charter-page .container {
+    width: calc(100% - 26px);
+  }
+
+  .charter-intro-content h2,
+  .charter-section-heading h2 {
+    font-size: 29px;
+  }
+
+  .charter-visual {
+    min-height: 340px;
+  }
+
+  .charter-visual-content h3 {
+    font-size: 21px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .charter-page *,
+  .charter-page *::before,
+  .charter-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

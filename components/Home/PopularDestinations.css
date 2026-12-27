@@ -1,0 +1,347 @@
+
+.popular-destinations {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 0;
+  background:
+    radial-gradient(
+      circle at 0% 10%,
+      rgba(21, 157, 181, 0.07),
+      transparent 27%
+    ),
+    #f5f8fa;
+}
+
+.destination-heading {
+  margin-bottom: 45px;
+}
+
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  perspective: 1200px;
+}
+
+.destination-card {
+  position: relative;
+  height: 370px;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 17px;
+  background: #102d46;
+  box-shadow: 0 12px 30px rgba(16, 45, 70, 0.1);
+  transform-style: preserve-3d;
+  transition: box-shadow 0.4s ease;
+}
+
+.destination-card:nth-child(even) {
+  margin-top: 28px;
+}
+
+.destination-card:hover {
+  box-shadow: 0 25px 50px rgba(16, 45, 70, 0.2);
+}
+
+.destination-card-link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.destination-image-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.destination-image {
+  object-fit: cover;
+  object-position: center;
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.5s ease;
+}
+
+.destination-card:hover .destination-image {
+  transform: scale(1.12);
+  filter: saturate(1.15);
+}
+
+.destination-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 25, 40, 0.12) 0%,
+    rgba(8, 25, 40, 0.08) 35%,
+    rgba(8, 25, 40, 0.88) 100%
+  );
+  transition: background 0.4s ease;
+}
+
+.destination-card:hover .destination-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 25, 40, 0.2) 0%,
+    rgba(8, 25, 40, 0.1) 30%,
+    rgba(8, 25, 40, 0.92) 100%
+  );
+}
+
+.destination-number {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.destination-location {
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 65%;
+  padding: 8px 11px;
+  overflow: hidden;
+  color: #ffffff;
+  background: rgba(16, 45, 70, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 650;
+  backdrop-filter: blur(9px);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.destination-content {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  padding: 23px 19px;
+  transform: translateY(5px);
+  transition: transform 0.4s ease;
+}
+
+.destination-card:hover .destination-content {
+  transform: translateY(0);
+}
+
+.destination-explore-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  color: #ffc72c;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.destination-content h3 {
+  margin: 0 0 17px;
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+.destination-explore {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 13px;
+  color: rgba(255, 255, 255, 0.92);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.destination-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: #102d46;
+  background: #ffc72c;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.destination-card:hover .destination-arrow {
+  color: #ffffff;
+  background: #159db5;
+  transform: rotate(45deg);
+}
+
+/* Bottom CTA */
+
+.destination-bottom {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 55px;
+  padding: 27px 30px;
+  background: #ffffff;
+  border: 1px solid #e8eef1;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(16, 45, 70, 0.05);
+}
+
+.destination-bottom-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  color: #ffffff;
+  background: #159db5;
+  border-radius: 14px;
+}
+
+.destination-bottom-text {
+  flex: 1;
+}
+
+.destination-bottom-text h3 {
+  margin: 0 0 5px;
+  color: #102d46;
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.destination-bottom-text p {
+  margin: 0;
+  color: #71808b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.destination-plan-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 19px;
+  color: #102d46;
+  background: #ffc72c;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.destination-plan-btn:hover {
+  color: #ffffff;
+  background: #159db5;
+  transform: translateY(-3px);
+}
+
+/* Tablet */
+
+@media (max-width: 1050px) {
+  .destination-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .destination-card {
+    height: 340px;
+  }
+
+  .destination-card:nth-child(even) {
+    margin-top: 0;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .popular-destinations {
+    padding: 65px 0;
+  }
+
+  .destination-heading {
+    margin-bottom: 30px;
+  }
+
+  .destination-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .destination-card {
+    height: 330px;
+    border-radius: 15px;
+  }
+
+  .destination-content {
+    padding: 20px;
+  }
+
+  .destination-content h3 {
+    font-size: 24px;
+  }
+
+  .destination-bottom {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-top: 35px;
+    padding: 22px 19px;
+    gap: 14px;
+  }
+
+  .destination-bottom-text {
+    min-width: calc(100% - 70px);
+  }
+
+  .destination-bottom-text h3 {
+    font-size: 16px;
+  }
+
+  .destination-bottom-text p {
+    font-size: 12px;
+  }
+
+  .destination-plan-btn {
+    width: 100%;
+  }
+}
+
+/* Small phones */
+
+@media (max-width: 360px) {
+  .destination-card {
+    height: 300px;
+  }
+
+  .destination-location {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .destination-image,
+  .destination-content,
+  .destination-arrow,
+  .destination-plan-btn {
+    transition: none;
+  }
+}

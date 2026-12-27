@@ -1,0 +1,1 @@
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:start}.contact-detail{border-top:1px solid var(--line);padding:16px 0;display:flex;flex-direction:column;gap:5px}.contact-detail span{color:var(--muted)}@media(max-width:800px){.contact-grid{grid-template-columns:1fr;gap:28px}}

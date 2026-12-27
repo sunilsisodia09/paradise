@@ -1,0 +1,431 @@
+
+.home-cta-section {
+  position: relative;
+  z-index: 1;
+  padding: 85px 20px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.home-cta-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: auto;
+}
+
+/* ==============================
+   HERO PANEL
+================================ */
+
+.home-cta-hero {
+  position: relative;
+  min-height: 480px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border-radius: 28px;
+  background: #102d46;
+  box-shadow: 0 25px 65px rgba(7, 30, 48, 0.22);
+}
+
+.home-cta-image {
+  position: absolute;
+  inset: 0;
+  background:
+    url("/images/gallery/bg.avif")
+    center 48% / cover no-repeat;
+  transform: scale(1.02);
+  animation: ctaImageZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes ctaImageZoom {
+  from {
+    transform: scale(1.02);
+  }
+
+  to {
+    transform: scale(1.12);
+  }
+}
+
+.home-cta-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 24, 42, 0.94) 0%,
+      rgba(5, 35, 55, 0.78) 48%,
+      rgba(5, 35, 55, 0.15) 100%
+    );
+}
+
+/* ==============================
+   DECORATIVE ELEMENTS
+================================ */
+
+.home-cta-decoration {
+  position: absolute;
+  top: 65px;
+  right: 13%;
+  display: grid;
+  place-items: center;
+  width: 75px;
+  height: 75px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  animation: ctaPlaneFloat 5s ease-in-out infinite;
+}
+
+.home-cta-decoration > svg {
+  transform: rotate(-12deg);
+}
+
+.home-cta-orbit {
+  position: absolute;
+  inset: -13px;
+  border: 1px dashed rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  animation: ctaOrbit 16s linear infinite;
+}
+
+.home-cta-orbit span {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  width: 9px;
+  height: 9px;
+  background: #7be3c7;
+  border-radius: 50%;
+}
+
+@keyframes ctaOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ctaPlaneFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* ==============================
+   HERO CONTENT
+================================ */
+
+.home-cta-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  padding: 65px 70px;
+  color: white;
+}
+
+.home-cta-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 23px;
+  padding: 10px 16px;
+  color: #9af0d7;
+  background: rgba(21, 147, 111, 0.19);
+  border: 1px solid rgba(154, 240, 215, 0.3);
+  border-radius: 50px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.home-cta-hero-content h2 {
+  margin: 0;
+  font-size: clamp(42px, 5.5vw, 70px);
+  line-height: 1.04;
+  font-weight: 850;
+  letter-spacing: -3px;
+  color: #fff;
+}
+
+.home-cta-hero-content h2 span {
+  color: #79e0c4;
+}
+
+.home-cta-hero-content > p {
+  max-width: 440px;
+  margin: 23px 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.home-cta-location {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #9af0d7;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.home-cta-discover {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.home-cta-discover svg {
+  color: #79e0c4;
+  animation: ctaArrowMove 1.8s ease-in-out infinite;
+}
+
+@keyframes ctaArrowMove {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.home-cta-side-label {
+  position: absolute;
+  right: 22px;
+  bottom: 30px;
+  writing-mode: vertical-rl;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+/* ==============================
+   BOOKING PANEL
+================================ */
+
+.home-cta-booking-panel {
+  position: relative;
+  z-index: 3;
+  width: calc(100% - 90px);
+  max-width: 1030px;
+  margin: -55px auto 0;
+  padding: 32px 38px 20px;
+  background: #fff;
+  border: 1px solid rgba(16, 45, 70, 0.08);
+  border-radius: 22px;
+  box-shadow: 0 20px 55px rgba(16, 45, 70, 0.17);
+}
+
+.home-cta-booking-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.home-cta-booking-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #15936f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.home-cta-booking-heading h3 {
+  margin: 10px 0 7px;
+  color: #102d46;
+  font-size: 27px;
+  font-weight: 850;
+  letter-spacing: -0.8px;
+}
+
+.home-cta-booking-heading h3 span {
+  color: #15936f;
+}
+
+.home-cta-booking-heading p {
+  margin: 0;
+  color: #788692;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.home-cta-booking-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 53px;
+  height: 53px;
+  color: #15936f;
+  background: #eaf6f2;
+  border-radius: 16px;
+}
+
+/* Existing booking component */
+.home-cta-booking-form {
+  width: 100%;
+}
+
+.home-cta-booking-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #edf1f3;
+  color: #8b999f;
+}
+
+.home-cta-booking-footer span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.home-cta-booking-footer svg {
+  color: #15936f;
+}
+
+/* ==============================
+   TABLET
+================================ */
+
+@media (max-width: 900px) {
+  .home-cta-section {
+    padding: 65px 18px;
+  }
+
+  .home-cta-hero {
+    min-height: 430px;
+  }
+
+  .home-cta-hero-content {
+    padding: 50px 40px;
+  }
+
+  .home-cta-hero-content h2 {
+    font-size: 54px;
+  }
+
+  .home-cta-booking-panel {
+    width: calc(100% - 45px);
+    padding: 27px 25px 18px;
+  }
+}
+
+/* ==============================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+  .home-cta-section {
+    padding: 45px 13px;
+  }
+
+  .home-cta-hero {
+    min-height: 440px;
+    align-items: flex-start;
+    border-radius: 19px;
+  }
+
+  .home-cta-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(5, 24, 42, 0.91),
+      rgba(5, 35, 55, 0.55)
+    );
+  }
+
+  .home-cta-hero-content {
+    padding: 48px 22px;
+  }
+
+  .home-cta-eyebrow {
+    margin-bottom: 22px;
+    padding: 9px 12px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .home-cta-hero-content h2 {
+    font-size: clamp(39px, 10vw, 53px);
+    letter-spacing: -1.8px;
+  }
+
+  .home-cta-hero-content > p {
+    max-width: 310px;
+    font-size: 12px;
+  }
+
+  .home-cta-decoration {
+    top: auto;
+    right: 25px;
+    bottom: 28px;
+    width: 55px;
+    height: 55px;
+  }
+
+  .home-cta-decoration > svg {
+    width: 25px;
+  }
+
+  .home-cta-side-label {
+    display: none;
+  }
+
+  .home-cta-booking-panel {
+    width: calc(100% - 20px);
+    margin-top: -25px;
+    padding: 24px 17px 18px;
+    border-radius: 17px;
+  }
+
+  .home-cta-booking-heading {
+    align-items: flex-start;
+  }
+
+  .home-cta-booking-heading h3 {
+    font-size: 22px;
+  }
+
+  .home-cta-booking-heading p {
+    font-size: 11px;
+  }
+
+  .home-cta-booking-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .home-cta-booking-footer span {
+    font-size: 8px;
+    letter-spacing: 0.7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-cta-section *,
+  .home-cta-section *::before,
+  .home-cta-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

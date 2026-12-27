@@ -1,0 +1,3 @@
+import PageHero from "@/components/Common/PageHero";
+import BookingCTA from "@/components/Common/BookingCTA";
+export default function Page(){return <><PageHero eyebrow="PILGRIMAGE" title="Char Dham Yatra" description="Explore the traditional four-shrine pilgrimage circuit of Uttarakhand."/><section className="section"><div className="container detail-panel"><h2>Plan ahead for a comfortable yatra.</h2><p>Mountain weather, road conditions, registration rules and temple schedules can change. Check official advisories and current arrangements before departure.</p><p>For Kedarnath, road transport reaches Gaurikund; the final approach is by trek or authorized helicopter service.</p></div></section><BookingCTA/></>}

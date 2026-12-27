@@ -1,0 +1,647 @@
+
+/* =========================================
+   FLIGHTS PAGE - LIGHT BLUE / WHITE / BLACK
+========================================= */
+
+.flights-page {
+  --flight-blue: #2786d9;
+  --flight-blue-dark: #1262a8;
+  --flight-blue-light: #e6f3ff;
+  --flight-blue-soft: #f1f8ff;
+  --flight-white: #ffffff;
+  --flight-black: #111827;
+  --flight-muted: #64748b;
+  --flight-border: #dceaf7;
+
+  color: var(--flight-black);
+  background: var(--flight-white);
+  overflow: hidden;
+}
+
+.flights-page .container {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.flight-section {
+  padding: 95px 0;
+}
+
+.flight-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 20px;
+  color: var(--flight-blue-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.flight-section-heading {
+  max-width: 700px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.flight-section-heading h2,
+.flight-intro-content h2 {
+  margin: 0 0 17px;
+  font-size: clamp(32px, 4vw, 47px);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -1.6px;
+}
+
+.flight-section-heading h2 span,
+.flight-intro-content h2 span {
+  color: var(--flight-blue);
+}
+
+.flight-section-heading > p {
+  max-width: 580px;
+  margin: auto;
+  color: var(--flight-muted);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+/* =========================================
+   INTRO SECTION
+========================================= */
+
+.flight-intro {
+  background: #fff;
+}
+
+.flight-intro-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 75px;
+}
+
+.flight-intro-content > p {
+  margin: 0 0 17px;
+  color: var(--flight-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.flight-check-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.flight-check-list > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.flight-check-list svg {
+  flex-shrink: 0;
+  color: var(--flight-blue);
+}
+
+.flight-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 23px;
+  border-radius: 9px;
+  color: #fff;
+  background: var(--flight-blue);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  transition: 0.3s ease;
+}
+
+.flight-primary-btn:hover {
+  background: var(--flight-blue-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(39, 134, 217, 0.2);
+}
+
+/* =========================================
+   FLIGHT VISUAL
+========================================= */
+
+.flight-visual {
+  position: relative;
+  min-height: 470px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 25px;
+  background:
+    radial-gradient(
+      circle at 75% 20%,
+      rgba(255, 255, 255, 0.75),
+      transparent 30%
+    ),
+    linear-gradient(145deg, #b8e0ff, #6fb5ed);
+}
+
+.flight-visual-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 40px;
+  color: var(--flight-black);
+  text-align: center;
+}
+
+.flight-plane-icon {
+  width: 130px;
+  height: 130px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 28px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 35px;
+  color: var(--flight-blue-dark);
+  background: rgba(255, 255, 255, 0.48);
+  box-shadow: 0 15px 35px rgba(32, 107, 171, 0.1);
+  transform: rotate(-5deg);
+}
+
+.flight-visual-content > span {
+  color: var(--flight-blue-dark);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.flight-visual-content h3 {
+  margin: 13px 0;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.flight-visual-content > p {
+  max-width: 340px;
+  margin: 0 auto;
+  color: #334155;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.flight-route-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.flight-route-decoration > div {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--flight-blue);
+}
+
+.flight-route-decoration > span {
+  width: 55px;
+  height: 1px;
+  background: rgba(18, 98, 168, 0.45);
+}
+
+.flight-visual-circle {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  top: -130px;
+  right: -100px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+}
+
+.flight-circle-two {
+  width: 220px;
+  height: 220px;
+  top: -80px;
+  right: -50px;
+}
+
+.flight-floating-card {
+  position: absolute;
+  z-index: 3;
+  right: 18px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 13px;
+  background: #fff;
+  color: var(--flight-blue);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.flight-floating-icon {
+  display: grid;
+  place-items: center;
+}
+
+.flight-floating-card strong,
+.flight-floating-card span {
+  display: block;
+}
+
+.flight-floating-card strong {
+  color: var(--flight-black);
+  font-size: 12px;
+}
+
+.flight-floating-card span {
+  margin-top: 4px;
+  color: var(--flight-muted);
+  font-size: 10px;
+}
+
+/* =========================================
+   SERVICES
+========================================= */
+
+.flight-services {
+  background: var(--flight-blue-soft);
+}
+
+.flight-services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 23px;
+}
+
+.flight-service-card {
+  position: relative;
+  padding: 32px;
+  border: 1px solid var(--flight-border);
+  border-radius: 18px;
+  background: #fff;
+  transition: 0.3s ease;
+}
+
+.flight-service-card:hover {
+  box-shadow: 0 18px 42px rgba(39, 134, 217, 0.1);
+}
+
+.flight-card-number {
+  position: absolute;
+  top: 19px;
+  right: 24px;
+  color: #e6f1fb;
+  font-size: 43px;
+  font-weight: 900;
+}
+
+.flight-service-icon {
+  width: 63px;
+  height: 63px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 23px;
+  border-radius: 16px;
+  color: var(--flight-blue);
+  background: var(--flight-blue-light);
+}
+
+.flight-service-card h3 {
+  margin: 0 0 12px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.flight-service-card p {
+  min-height: 54px;
+  margin: 0;
+  color: var(--flight-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.flight-service-card > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  color: var(--flight-blue-dark);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  transition: gap 0.2s ease;
+}
+
+.flight-service-card > a:hover {
+  gap: 15px;
+}
+
+/* =========================================
+   BENEFITS
+========================================= */
+
+.flight-benefits {
+  background: #fff;
+}
+
+.flight-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.flight-benefit-card {
+  padding: 26px 22px;
+  border: 1px solid var(--flight-border);
+  border-radius: 16px;
+  background: #fff;
+  transition: 0.3s ease;
+}
+
+.flight-benefit-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(39, 134, 217, 0.09);
+}
+
+.flight-benefit-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  color: var(--flight-blue-dark);
+  background: var(--flight-blue-light);
+}
+
+.flight-benefit-card h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.flight-benefit-card p {
+  margin: 0;
+  color: var(--flight-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   BOOKING PROCESS
+========================================= */
+
+.flight-process {
+  background: var(--flight-blue-soft);
+}
+
+.flight-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.flight-step {
+  position: relative;
+  padding-top: 10px;
+}
+
+.flight-step-number {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 25px;
+  border-radius: 50%;
+  color: var(--flight-blue-dark);
+  background: #cfe9ff;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.flight-step-connector {
+  position: absolute;
+  top: 39px;
+  left: 75px;
+  width: calc(100% - 55px);
+  height: 1px;
+  background: #b6d7f1;
+}
+
+.flight-step h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.flight-step p {
+  margin: 0;
+  color: var(--flight-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   INFORMATION
+========================================= */
+
+.flight-information {
+  padding: 35px 0;
+  background: #e9f5ff;
+}
+
+.flight-info-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.flight-info-icon {
+  flex-shrink: 0;
+  width: 53px;
+  height: 53px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: var(--flight-blue-dark);
+  background: #cfe9ff;
+}
+
+.flight-info-inner h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.flight-info-inner p {
+  margin: 0;
+  color: var(--flight-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+  .flight-intro-grid {
+    gap: 40px;
+  }
+
+  .flight-benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .flight-steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 35px;
+  }
+
+  .flight-step-connector {
+    display: none;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+  .flights-page .container {
+    width: calc(100% - 34px);
+  }
+
+  .flight-section {
+    padding: 65px 0;
+  }
+
+  .flight-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .flight-intro-content h2,
+  .flight-section-heading h2 {
+    font-size: 33px;
+    letter-spacing: -1px;
+  }
+
+  .flight-intro-content > p {
+    font-size: 13px;
+  }
+
+  .flight-check-list {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .flight-visual {
+    min-height: 370px;
+  }
+
+  .flight-visual-content {
+    padding: 25px;
+  }
+
+  .flight-plane-icon {
+    width: 100px;
+    height: 100px;
+  }
+
+  .flight-plane-icon svg {
+    width: 60px;
+  }
+
+  .flight-visual-content h3 {
+    font-size: 24px;
+  }
+
+  .flight-floating-card {
+    right: 12px;
+    bottom: 12px;
+    padding: 11px 13px;
+  }
+
+  .flight-services-grid,
+  .flight-benefits-grid,
+  .flight-steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flight-service-card {
+    padding: 26px;
+  }
+
+  .flight-service-card p {
+    min-height: auto;
+  }
+
+  .flight-benefit-card {
+    padding: 23px;
+  }
+
+  .flight-step {
+    padding-left: 5px;
+  }
+
+  .flight-step-number {
+    margin-bottom: 17px;
+  }
+
+  .flight-info-inner {
+    gap: 13px;
+  }
+
+  .flight-info-inner h3 {
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .flights-page .container {
+    width: calc(100% - 26px);
+  }
+
+  .flight-intro-content h2,
+  .flight-section-heading h2 {
+    font-size: 29px;
+  }
+
+  .flight-visual {
+    min-height: 340px;
+  }
+
+  .flight-visual-content h3 {
+    font-size: 21px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .flights-page *,
+  .flights-page *::before,
+  .flights-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,510 @@
+
+/* =========================================
+   ABOUT SECTION
+========================================= */
+
+.about-section {
+  position: relative;
+  overflow: hidden;
+  padding: 110px 0;
+  background: #fff;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.92fr;
+  align-items: center;
+  gap: 95px;
+}
+
+/* =========================================
+   LEFT IMAGE
+========================================= */
+
+.about-visual {
+  position: relative;
+  min-width: 0;
+  padding: 0 25px 25px 0;
+}
+
+.about-photo {
+  position: relative;
+  width: 100%;
+  height: 560px;
+  overflow: hidden;
+  border-radius: 8px 8px 85px 8px;
+  background: #dce8e9;
+  box-shadow: 0 25px 65px rgba(16, 45, 70, 0.13);
+}
+
+.about-photo img {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.about-visual:hover .about-photo img {
+  transform: scale(1.055);
+}
+
+.about-image-overlay {
+  position: absolute;
+  inset: 0 25px 25px 0;
+  z-index: 1;
+  border-radius: 8px 8px 85px 8px;
+  background: linear-gradient(
+    180deg,
+    transparent 45%,
+    rgba(7, 27, 44, 0.4) 100%
+  );
+  pointer-events: none;
+}
+
+/* =========================================
+   IMAGE LABEL
+========================================= */
+
+.about-image-label {
+  position: absolute;
+  z-index: 2;
+  left: 25px;
+  bottom: 55px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 19px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+}
+
+.about-label-icon {
+  width: 39px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e9f6f7;
+  color: #159db5;
+}
+
+.about-label-small {
+  display: block;
+  margin-bottom: 4px;
+  color: #159db5;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.about-image-label strong {
+  display: block;
+  color: #102d46;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =========================================
+   FLOATING BADGE
+========================================= */
+
+.about-floating-badge {
+  position: absolute;
+  z-index: 3;
+  top: 55px;
+  right: -35px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 20px;
+  border-radius: 7px;
+  background: #159db5;
+  color: #fff;
+  box-shadow: 0 15px 35px rgba(21, 157, 181, 0.25);
+}
+
+.about-floating-badge svg {
+  flex-shrink: 0;
+  color: #ffc72c;
+}
+
+.about-floating-badge span {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Image decoration */
+
+.about-image-decoration {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: 160px;
+  height: 160px;
+  border-right: 2px solid #ffc72c;
+  border-bottom: 2px solid #ffc72c;
+  border-radius: 0 0 12px 0;
+}
+
+/* =========================================
+   RIGHT CONTENT
+========================================= */
+
+.about-content {
+  position: relative;
+  min-width: 0;
+  padding: 15px 0;
+}
+
+/* Eyebrow */
+
+.about-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 22px;
+  color: #159db5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+}
+
+.about-eyebrow svg {
+  color: #ffc72c;
+}
+
+/* Section heading */
+
+.about-content .section-heading {
+  margin-bottom: 0;
+}
+
+.about-content .section-heading h2 {
+  max-width: 560px;
+  color: #102d46;
+  font-size: clamp(34px, 3.3vw, 48px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.8px;
+}
+
+.about-content .section-heading p {
+  max-width: 510px;
+  margin-top: 20px;
+  color: #6b7882;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.about-divider {
+  width: 65px;
+  height: 3px;
+  margin: 28px 0;
+  border-radius: 10px;
+  background: #ffc72c;
+}
+
+/* =========================================
+   HIGHLIGHT
+========================================= */
+
+.about-highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  max-width: 470px;
+  margin-bottom: 30px;
+}
+
+.about-highlight-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #eaf7f8;
+  color: #159db5;
+}
+
+.about-highlight h3 {
+  margin: 2px 0 7px;
+  color: #102d46;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.about-highlight p {
+  margin: 0;
+  color: #78848c;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   ABOUT LINK
+========================================= */
+
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  color: #102d46;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.about-link-icon {
+  width: 39px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #159db5;
+  color: #fff;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.about-link:hover {
+  color: #159db5;
+}
+
+.about-link:hover .about-link-icon {
+  background: #ffc72c;
+  color: #102d46;
+  transform: translate(4px, -3px);
+}
+
+/* =========================================
+   SIDE NOTE
+========================================= */
+
+.about-side-note {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: #aeb9bd;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .about-section {
+    padding: 90px 0;
+  }
+
+  .about-grid {
+    gap: 55px;
+  }
+
+  .about-photo {
+    height: 490px;
+  }
+
+  .about-floating-badge {
+    right: -20px;
+  }
+
+  .about-content .section-heading h2 {
+    font-size: 38px;
+  }
+}
+
+/* =========================================
+   SMALL TABLET
+========================================= */
+
+@media (max-width: 800px) {
+  .about-section {
+    padding: 75px 0;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .about-visual {
+    width: min(100%, 580px);
+    margin: 0 auto;
+  }
+
+  .about-photo {
+    height: 480px;
+  }
+
+  .about-content {
+    max-width: 620px;
+  }
+
+  .about-content .section-heading h2 {
+    max-width: 600px;
+    font-size: 42px;
+  }
+
+  .about-side-note {
+    display: none;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .about-section {
+    padding: 65px 0;
+  }
+
+  .about-grid {
+    gap: 38px;
+  }
+
+  .about-visual {
+    padding: 0 15px 15px 0;
+  }
+
+  .about-photo {
+    height: 370px;
+    border-radius: 7px 7px 55px 7px;
+  }
+
+  .about-image-overlay {
+    inset: 0 15px 15px 0;
+    border-radius: 7px 7px 55px 7px;
+  }
+
+  .about-floating-badge {
+    top: 28px;
+    right: -10px;
+    gap: 9px;
+    padding: 12px 14px;
+  }
+
+  .about-floating-badge span {
+    font-size: 10px;
+  }
+
+  .about-image-label {
+    left: 14px;
+    bottom: 32px;
+    gap: 9px;
+    padding: 10px 12px;
+  }
+
+  .about-label-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .about-label-small {
+    font-size: 8px;
+  }
+
+  .about-image-label strong {
+    font-size: 11px;
+  }
+
+  .about-content {
+    padding: 0;
+  }
+
+  .about-eyebrow {
+    margin-bottom: 15px;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+  }
+
+  .about-content .section-heading h2 {
+    font-size: clamp(29px, 8vw, 39px);
+    line-height: 1.2;
+    letter-spacing: -1.2px;
+  }
+
+  .about-content .section-heading p {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .about-divider {
+    margin: 22px 0;
+  }
+
+  .about-highlight {
+    gap: 12px;
+    margin-bottom: 23px;
+  }
+
+  .about-highlight-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .about-highlight h3 {
+    font-size: 13px;
+  }
+
+  .about-highlight p {
+    font-size: 12px;
+  }
+
+  .about-link {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .about-section {
+    padding: 55px 0;
+  }
+
+  .about-photo {
+    height: 320px;
+  }
+
+  .about-floating-badge {
+    right: -7px;
+    padding: 10px 12px;
+  }
+
+  .about-content .section-heading h2 {
+    font-size: 29px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-photo img,
+  .about-link,
+  .about-link-icon {
+    transition: none;
+  }
+}

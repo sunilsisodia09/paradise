@@ -1,0 +1,1034 @@
+.visa-assistance-page {
+  --va-blue: #2786d9;
+  --va-dark-blue: #1262a8;
+  --va-light-blue: #e6f3ff;
+  --va-soft-blue: #f1f8ff;
+  --va-black: #101820;
+  --va-muted: #647383;
+  --va-border: rgba(39, 134, 217, 0.15);
+
+  overflow: hidden;
+  background: #fff;
+  color: var(--va-black);
+}
+
+.visa-assistance-page * {
+  box-sizing: border-box;
+}
+
+.visa-assistance-page .section {
+  padding: 100px 0;
+}
+
+.visa-assistance-page .container {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.visa-assistance-page a {
+  text-decoration: none;
+}
+
+.va-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--va-blue);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 1.8px;
+}
+
+.va-heading {
+  max-width: 700px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.va-heading h2,
+.va-intro-content h2,
+.va-documents-content h2 {
+  margin: 17px 0;
+  font-size: clamp(32px, 4vw, 47px);
+  font-weight: 850;
+  line-height: 1.13;
+  letter-spacing: -1.8px;
+}
+
+.va-heading h2 span,
+.va-intro-content h2 span,
+.va-documents-content h2 span {
+  color: var(--va-blue);
+}
+
+.va-heading > p {
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--va-muted);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.va-primary-btn {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 0 23px;
+  border: 1px solid var(--va-blue);
+  border-radius: 8px;
+  background: var(--va-blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 750;
+  transition: 0.3s ease;
+}
+
+.va-primary-btn:hover {
+  transform: translateY(-4px);
+  background: var(--va-dark-blue);
+  box-shadow: 0 12px 28px rgba(39, 134, 217, 0.2);
+}
+
+/* INTRO */
+
+.va-intro {
+  background:
+    radial-gradient(circle at 85% 25%, rgba(39, 134, 217, 0.09), transparent 30%),
+    linear-gradient(135deg, #fff, var(--va-soft-blue));
+}
+
+.va-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  align-items: center;
+  gap: 75px;
+}
+
+.va-intro-content h2 {
+  max-width: 590px;
+  margin-top: 22px;
+}
+
+.va-intro-content > p,
+.va-documents-content > p {
+  max-width: 560px;
+  color: var(--va-muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.va-intro-points {
+  display: grid;
+  gap: 14px;
+  margin: 27px 0 30px;
+}
+
+.va-intro-points div,
+.va-document-list div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #26394b;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.va-intro-points svg,
+.va-document-list svg {
+  flex-shrink: 0;
+  color: var(--va-blue);
+}
+
+/* PASSPORT VISUAL */
+
+.va-visual {
+  position: relative;
+  display: flex;
+  min-height: 450px;
+  align-items: center;
+  justify-content: center;
+}
+
+.va-visual-circle {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgba(39, 134, 217, 0.2);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #d9efff, #a9d7ff);
+  box-shadow: 0 25px 65px rgba(39, 134, 217, 0.12);
+}
+
+.va-passport {
+  position: relative;
+  z-index: 2;
+  width: 245px;
+  height: 320px;
+  padding: 27px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #1678c4, #0c467e);
+  color: #fff;
+  box-shadow: 20px 30px 55px rgba(12, 70, 126, 0.3);
+  transform: perspective(700px) rotateY(-12deg) rotateX(5deg);
+  animation: vaPassportFloat 5s ease-in-out infinite;
+}
+
+.va-passport-top {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+
+.va-passport-top span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.va-passport-line {
+  height: 1px;
+  margin: 30px 0;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.va-passport-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.va-passport-bottom div {
+  display: grid;
+  gap: 6px;
+  text-align: right;
+}
+
+.va-passport-bottom strong {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.va-floating-card {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  min-width: 205px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--va-border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 15px 40px rgba(16, 24, 32, 0.1);
+  backdrop-filter: blur(12px);
+  animation: vaCardFloat 5s ease-in-out infinite;
+}
+
+.va-card-one {
+  top: 75px;
+  left: -5px;
+}
+
+.va-card-two {
+  right: -5px;
+  bottom: 75px;
+  animation-delay: 1.3s;
+}
+
+.va-floating-card > span {
+  display: flex;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--va-light-blue);
+  color: var(--va-blue);
+}
+
+.va-floating-card strong,
+.va-floating-card small {
+  display: block;
+}
+
+.va-floating-card strong {
+  font-size: 12px;
+}
+
+.va-floating-card small {
+  margin-top: 5px;
+  color: var(--va-muted);
+  font-size: 10px;
+}
+
+.va-visual-dot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--va-blue);
+  box-shadow: 0 0 0 8px rgba(39, 134, 217, 0.1);
+}
+
+.va-dot-one {
+  top: 65px;
+  right: 85px;
+}
+
+.va-dot-two {
+  bottom: 60px;
+  left: 80px;
+  width: 9px;
+  height: 9px;
+}
+
+@keyframes vaPassportFloat {
+  0%, 100% {
+    transform: perspective(700px) rotateY(-12deg) rotateX(5deg) translateY(0);
+  }
+  50% {
+    transform: perspective(700px) rotateY(8deg) rotateX(-3deg) translateY(-12px);
+  }
+}
+
+@keyframes vaCardFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* VISA TYPES */
+
+.va-types {
+  background: #fff;
+}
+
+.va-types-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 21px;
+}
+
+.va-type-card {
+  padding: 27px;
+  border: 1px solid var(--va-border);
+  border-radius: 14px;
+  background: #fff;
+  transition: 0.35s ease;
+}
+
+.va-type-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(39, 134, 217, 0.4);
+  box-shadow: 0 18px 45px rgba(16, 24, 32, 0.07);
+}
+
+.va-type-icon {
+  display: flex;
+  width: 52px;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--va-light-blue);
+  color: var(--va-blue);
+  transition: 0.3s ease;
+}
+
+.va-type-card:hover .va-type-icon {
+  transform: rotate(-7deg) scale(1.08);
+  background: #d3eaff;
+}
+
+.va-type-card h3 {
+  margin: 21px 0 10px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.va-type-card p {
+  min-height: 72px;
+  margin: 0;
+  color: var(--va-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.va-type-card > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--va-blue);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.va-type-card > a svg {
+  transition: transform 0.3s ease;
+}
+
+.va-type-card > a:hover svg {
+  transform: translateX(5px);
+}
+
+/* DOCUMENTS */
+
+.va-documents {
+  background: var(--va-soft-blue);
+}
+
+.va-documents-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.va-document-visual {
+  position: relative;
+  display: flex;
+  min-height: 390px;
+  align-items: center;
+  justify-content: center;
+}
+
+.va-document-paper {
+  position: relative;
+  width: min(340px, 90%);
+  min-height: 320px;
+  padding: 27px;
+  border: 1px solid rgba(39, 134, 217, 0.12);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 25px 60px rgba(16, 24, 32, 0.1);
+  transform: rotate(-4deg);
+}
+
+.va-paper-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--va-blue);
+}
+
+.va-paper-header strong,
+.va-paper-header span {
+  display: block;
+}
+
+.va-paper-header strong {
+  color: var(--va-black);
+  font-size: 11px;
+  letter-spacing: 0.8px;
+}
+
+.va-paper-header span {
+  margin-top: 5px;
+  color: var(--va-muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.va-paper-divider {
+  height: 1px;
+  margin: 23px 0;
+  background: var(--va-border);
+}
+
+.va-paper-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 17px 0;
+  color: var(--va-blue);
+}
+
+.va-paper-row span {
+  width: 75%;
+  height: 7px;
+  border-radius: 10px;
+  background: #eaf2f9;
+}
+
+.va-paper-stamp {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid rgba(39, 134, 217, 0.3);
+  border-radius: 8px;
+  color: var(--va-blue);
+  transform: rotate(-8deg);
+}
+
+.va-paper-stamp span {
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.va-document-badge {
+  position: absolute;
+  right: -10px;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+  border: 1px solid var(--va-border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--va-blue);
+  box-shadow: 0 15px 35px rgba(16, 24, 32, 0.1);
+}
+
+.va-document-badge strong,
+.va-document-badge span {
+  display: block;
+}
+
+.va-document-badge strong {
+  color: var(--va-black);
+  font-size: 12px;
+}
+
+.va-document-badge span {
+  margin-top: 5px;
+  color: var(--va-muted);
+  font-size: 10px;
+}
+
+.va-documents-content h2 {
+  max-width: 540px;
+}
+
+.va-document-list {
+  display: grid;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.va-document-note {
+  padding-left: 14px;
+  border-left: 3px solid var(--va-blue);
+  font-size: 12px !important;
+  line-height: 1.8 !important;
+}
+
+/* DESTINATIONS */
+
+.va-destinations {
+  background: #fff;
+}
+
+.va-destination-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.va-destination-card {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+  border-radius: 15px;
+  background-position: center;
+  background-size: cover;
+  transition: transform 0.35s ease;
+}
+
+.va-destination-card:hover {
+  transform: translateY(-7px);
+}
+
+.va-destination-asia {
+  background-image:
+    linear-gradient(0deg, rgba(5, 25, 45, 0.9), transparent 75%),
+    url("https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=85");
+}
+
+.va-destination-europe {
+  background-image:
+    linear-gradient(0deg, rgba(5, 25, 45, 0.9), transparent 75%),
+    url("https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=85");
+}
+
+.va-destination-middleeast {
+  background-image:
+    linear-gradient(0deg, rgba(5, 25, 45, 0.9), transparent 75%),
+    url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=85");
+}
+
+.va-destination-overlay {
+  position: absolute;
+  right: 24px;
+  bottom: 25px;
+  left: 24px;
+  color: #fff;
+}
+
+.va-destination-overlay > svg {
+  color: #a8d9ff;
+}
+
+.va-destination-overlay h3 {
+  margin: 12px 0 7px;
+  font-size: 25px;
+  font-weight: 850;
+}
+
+.va-destination-overlay p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* PROCESS */
+
+.va-process {
+  background: linear-gradient(135deg, var(--va-soft-blue), #fff);
+}
+
+.va-process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 19px;
+}
+
+.va-process-card {
+  padding: 27px 23px;
+  border: 1px solid var(--va-border);
+  border-radius: 13px;
+  background: #fff;
+  transition: 0.3s ease;
+}
+
+.va-process-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 38px rgba(39, 134, 217, 0.1);
+}
+
+.va-step-number {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--va-light-blue);
+  color: var(--va-blue);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.va-process-card h3 {
+  margin: 21px 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.va-process-card p {
+  margin: 0;
+  color: var(--va-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* NOTICE */
+
+.va-notice {
+  padding-top: 65px !important;
+  padding-bottom: 80px !important;
+  background: #fff;
+}
+
+.va-notice-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 30px;
+  border: 1px solid rgba(39, 134, 217, 0.2);
+  border-radius: 14px;
+  background: var(--va-soft-blue);
+}
+
+.va-notice-icon {
+  display: flex;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--va-blue);
+}
+
+.va-notice-box h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 850;
+}
+
+.va-notice-box p {
+  margin: 8px 0 0;
+  color: var(--va-muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* SUPPORT */
+
+.va-support {
+  padding: 55px 0;
+  background: linear-gradient(110deg, #1262a8, #2786d9);
+}
+
+.va-support-inner {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+.va-support-icon {
+  display: flex;
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.va-support-content {
+  flex: 1;
+}
+
+.va-support-content > span {
+  color: #c7e6ff;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.8px;
+}
+
+.va-support-content h2 {
+  margin: 8px 0;
+  color: #fff;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 850;
+}
+
+.va-support-content p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.va-support-btn {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 22px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--va-dark-blue);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+
+.va-support-btn:hover {
+  transform: translateY(-4px);
+  background: #eaf5ff;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .visa-assistance-page .section {
+    padding: 80px 0;
+  }
+
+  .va-intro-grid,
+  .va-documents-grid {
+    gap: 40px;
+  }
+
+  .va-types-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .va-process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .va-card-one {
+    left: -5px;
+  }
+
+  .va-card-two {
+    right: -5px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .visa-assistance-page .container {
+    width: min(100% - 34px, 540px);
+  }
+
+  .visa-assistance-page .section {
+    padding: 65px 0;
+  }
+
+  .va-intro-grid,
+  .va-documents-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .va-intro-content h2,
+  .va-documents-content h2,
+  .va-heading h2 {
+    font-size: 34px;
+    letter-spacing: -1.2px;
+  }
+
+  .va-intro-content > p,
+  .va-documents-content > p {
+    font-size: 14px;
+  }
+
+  .va-visual {
+    min-height: 370px;
+  }
+
+  .va-visual-circle {
+    width: 270px;
+    height: 270px;
+  }
+
+  .va-passport {
+    width: 205px;
+    height: 280px;
+    padding: 23px;
+  }
+
+  .va-floating-card {
+    min-width: 170px;
+    padding: 11px;
+  }
+
+  .va-card-one {
+    top: 35px;
+    left: 0;
+  }
+
+  .va-card-two {
+    right: 0;
+    bottom: 35px;
+  }
+
+  .va-floating-card > span {
+    width: 36px;
+    height: 36px;
+  }
+
+  .va-floating-card strong {
+    font-size: 11px;
+  }
+
+  .va-floating-card small {
+    font-size: 9px;
+  }
+
+  .va-types-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .va-type-card {
+    padding: 23px;
+  }
+
+  .va-type-card p {
+    min-height: auto;
+  }
+
+  .va-document-visual {
+    min-height: 340px;
+  }
+
+  .va-document-paper {
+    width: 290px;
+    min-height: 300px;
+  }
+
+  .va-document-badge {
+    right: 0;
+    bottom: 12px;
+  }
+
+  .va-destination-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .va-destination-card {
+    min-height: 260px;
+  }
+
+  .va-process-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+  }
+
+  .va-process-card {
+    padding: 21px 16px;
+  }
+
+  .va-process-card h3 {
+    font-size: 14px;
+  }
+
+  .va-process-card p {
+    font-size: 12px;
+  }
+
+  .va-notice {
+    padding-top: 40px !important;
+    padding-bottom: 55px !important;
+  }
+
+  .va-notice-box {
+    gap: 13px;
+    padding: 20px;
+  }
+
+  .va-notice-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .va-notice-box h2 {
+    font-size: 17px;
+  }
+
+  .va-notice-box p {
+    font-size: 12px;
+  }
+
+  .va-support {
+    padding: 40px 0;
+  }
+
+  .va-support-inner {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .va-support-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .va-support-content {
+    flex-basis: calc(100% - 70px);
+  }
+
+  .va-support-content h2 {
+    font-size: 22px;
+  }
+
+  .va-support-content p {
+    font-size: 12px;
+  }
+
+  .va-support-btn {
+    width: 100%;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .visa-assistance-page .container {
+    width: calc(100% - 26px);
+  }
+
+  .va-intro-content h2,
+  .va-documents-content h2,
+  .va-heading h2 {
+    font-size: 30px;
+  }
+
+  .va-process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .va-visual {
+    min-height: 320px;
+  }
+
+  .va-visual-circle {
+    width: 235px;
+    height: 235px;
+  }
+
+  .va-passport {
+    width: 180px;
+    height: 255px;
+  }
+
+  .va-floating-card {
+    min-width: 150px;
+  }
+
+  .va-card-one {
+    left: -2px;
+  }
+
+  .va-card-two {
+    right: -2px;
+  }
+
+  .va-notice-box {
+    flex-direction: column;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .visa-assistance-page *,
+  .visa-assistance-page *::before,
+  .visa-assistance-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
