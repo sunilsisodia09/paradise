@@ -21,6 +21,7 @@ import "./FlightScene.css";
 
 /* =========================================
    ERROR BOUNDARY
+   No visible fallback overlay
 ========================================= */
 
 class FlightErrorBoundary extends Component<
@@ -41,15 +42,7 @@ class FlightErrorBoundary extends Component<
 
   render() {
     if (this.state.failed) {
-      return (
-        <div className="hero-flight-fallback">
-          <div className="hero-flight-fallback-plane">
-            ✈
-          </div>
-          <h3>Go Beyond. Feel More.</h3>
-          <p>Travel Paradise – Journeys Made Memorable</p>
-        </div>
-      );
+      return null;
     }
 
     return this.props.children;
@@ -93,8 +86,7 @@ function prepareModel(
 }
 
 /* =========================================
-   AIRPLANE COMPANY LOGO
-   Attached to airplane group
+   COMPANY LOGO
 ========================================= */
 
 function CompanyLogo() {
@@ -165,13 +157,11 @@ function Airplane() {
       0
     );
 
-    // Airplane direction
     airplane.rotation.y =
       direction === 1
         ? Math.PI / 2
         : -Math.PI / 2;
 
-    // Smooth banking near turning points
     const distanceFromTurn =
       travel <= distance
         ? Math.min(travel, distance - travel)
@@ -196,25 +186,9 @@ function Airplane() {
 
   return (
     <group ref={airplaneRef}>
-      {/* Airplane model */}
       <primitive object={airplaneModel} />
-
-      {/* Logo moves with airplane */}
       <CompanyLogo />
     </group>
-  );
-}
-
-/* =========================================
-   LOADING FALLBACK
-========================================= */
-
-function FlightLoading() {
-  return (
-    <div className="hero-flight-loading">
-      <span className="hero-flight-spinner" />
-      <p>Preparing your journey...</p>
-    </div>
   );
 }
 
@@ -225,11 +199,6 @@ function FlightLoading() {
 export default function FlightScene() {
   return (
     <div className="hero-flight-scene">
-
-      <div className="hero-flight-decoration hero-flight-decoration-one" />
-
-      <div className="hero-flight-decoration hero-flight-decoration-two" />
-
       <FlightErrorBoundary>
         <Canvas
           camera={{
@@ -258,12 +227,11 @@ export default function FlightScene() {
             color="#8bdfff"
           />
 
-          <Suspense fallback={<FlightLoading />}>
+          <Suspense fallback={null}>
             <Airplane />
           </Suspense>
         </Canvas>
       </FlightErrorBoundary>
-
     </div>
   );
 }
