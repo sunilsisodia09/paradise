@@ -1,21 +1,32 @@
 
-/* =========================================
-   FLIGHTS PAGE - LIGHT BLUE / WHITE / BLACK
-========================================= */
+/* =====================================================
+   TRAVEL PARADISE - FLIGHTS PAGE
+   RESPONSIVE BRAND THEME
+   Teal Blue | Navy | Light Blue | White
+===================================================== */
 
 .flights-page {
-  --flight-blue: #2786d9;
-  --flight-blue-dark: #1262a8;
-  --flight-blue-light: #e6f3ff;
-  --flight-blue-soft: #f1f8ff;
+  --flight-primary: #3296ad;
+  --flight-primary-dark: #247e96;
+  --flight-navy: #073b5a;
+  --flight-navy-deep: #052d46;
+  --flight-light: #eaf4f7;
+  --flight-soft: #f4f9fb;
   --flight-white: #ffffff;
-  --flight-black: #111827;
-  --flight-muted: #64748b;
-  --flight-border: #dceaf7;
+  --flight-text: #263f4e;
+  --flight-muted: #898989;
+  --flight-border: #dce9ed;
 
-  color: var(--flight-black);
-  background: var(--flight-white);
+  width: 100%;
   overflow: hidden;
+  color: var(--flight-text);
+  background: var(--flight-white);
+}
+
+.flights-page *,
+.flights-page *::before,
+.flights-page *::after {
+  box-sizing: border-box;
 }
 
 .flights-page .container {
@@ -23,7 +34,10 @@
   margin: 0 auto;
 }
 
+/* COMMON SECTION */
+
 .flight-section {
+  position: relative;
   padding: 95px 0;
 }
 
@@ -32,9 +46,9 @@
   align-items: center;
   gap: 9px;
   margin-bottom: 20px;
-  color: var(--flight-blue-dark);
+  color: var(--flight-primary-dark);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 850;
   letter-spacing: 2px;
 }
 
@@ -47,15 +61,16 @@
 .flight-section-heading h2,
 .flight-intro-content h2 {
   margin: 0 0 17px;
+  color: var(--flight-navy);
   font-size: clamp(32px, 4vw, 47px);
-  font-weight: 800;
+  font-weight: 850;
   line-height: 1.16;
   letter-spacing: -1.6px;
 }
 
 .flight-section-heading h2 span,
 .flight-intro-content h2 span {
-  color: var(--flight-blue);
+  color: var(--flight-primary);
 }
 
 .flight-section-heading > p {
@@ -63,15 +78,15 @@
   margin: auto;
   color: var(--flight-muted);
   font-size: 14px;
-  line-height: 1.85;
+  line-height: 1.9;
 }
 
-/* =========================================
+/* =====================================================
    INTRO SECTION
-========================================= */
+===================================================== */
 
 .flight-intro {
-  background: #fff;
+  background: #ffffff;
 }
 
 .flight-intro-grid {
@@ -81,16 +96,20 @@
   gap: 75px;
 }
 
+.flight-intro-content {
+  min-width: 0;
+}
+
 .flight-intro-content > p {
   margin: 0 0 17px;
   color: var(--flight-muted);
   font-size: 14px;
-  line-height: 1.9;
+  line-height: 1.95;
 }
 
 .flight-check-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin: 28px 0;
 }
@@ -99,39 +118,55 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  color: var(--flight-navy);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 750;
 }
 
 .flight-check-list svg {
   flex-shrink: 0;
-  color: var(--flight-blue);
+  color: var(--flight-primary);
 }
 
+/* PRIMARY BUTTON */
+
 .flight-primary-btn {
+  min-height: 51px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 15px 23px;
+  padding: 15px 25px;
+  border: 1px solid var(--flight-primary);
   border-radius: 9px;
-  color: #fff;
-  background: var(--flight-blue);
+  color: #ffffff;
+  background: var(--flight-primary);
   text-decoration: none;
   font-size: 13px;
-  font-weight: 800;
-  transition: 0.3s ease;
+  font-weight: 850;
+  box-shadow: 0 9px 23px rgba(50, 150, 173, 0.2);
+  transition: all 0.3s ease;
 }
 
 .flight-primary-btn:hover {
-  background: var(--flight-blue-dark);
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(39, 134, 217, 0.2);
+  color: #ffffff;
+  background: var(--flight-navy);
+  border-color: var(--flight-navy);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(7, 59, 90, 0.2);
 }
 
-/* =========================================
+.flight-primary-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.flight-primary-btn:hover svg {
+  transform: translate(4px, -3px);
+}
+
+/* =====================================================
    FLIGHT VISUAL
-========================================= */
+===================================================== */
 
 .flight-visual {
   position: relative;
@@ -139,14 +174,21 @@
   display: grid;
   place-items: center;
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 25px;
   background:
     radial-gradient(
       circle at 75% 20%,
-      rgba(255, 255, 255, 0.75),
-      transparent 30%
+      rgba(255, 255, 255, 0.45),
+      transparent 34%
     ),
-    linear-gradient(145deg, #b8e0ff, #6fb5ed);
+    linear-gradient(
+      145deg,
+      #b7e3ed,
+      #3296ad 55%,
+      #12617c
+    );
+  box-shadow: 0 25px 55px rgba(7, 59, 90, 0.13);
 }
 
 .flight-visual-content {
@@ -154,7 +196,7 @@
   z-index: 2;
   width: 100%;
   padding: 40px;
-  color: var(--flight-black);
+  color: var(--flight-navy);
   text-align: center;
 }
 
@@ -166,32 +208,42 @@
   margin: 0 auto 28px;
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 35px;
-  color: var(--flight-blue-dark);
-  background: rgba(255, 255, 255, 0.48);
-  box-shadow: 0 15px 35px rgba(32, 107, 171, 0.1);
+  color: var(--flight-navy);
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 15px 35px rgba(7, 59, 90, 0.12);
   transform: rotate(-5deg);
+  transition: all 0.4s ease;
+}
+
+.flight-visual:hover .flight-plane-icon {
+  transform: rotate(0deg) translateY(-6px);
+  background: #ffffff;
 }
 
 .flight-visual-content > span {
-  color: var(--flight-blue-dark);
+  color: var(--flight-navy);
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 850;
   letter-spacing: 2px;
 }
 
 .flight-visual-content h3 {
   margin: 13px 0;
+  color: var(--flight-navy);
   font-size: 30px;
-  font-weight: 800;
+  font-weight: 850;
+  line-height: 1.25;
 }
 
 .flight-visual-content > p {
   max-width: 340px;
   margin: 0 auto;
-  color: #334155;
+  color: #244b5e;
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.8;
 }
+
+/* ROUTE */
 
 .flight-route-decoration {
   display: flex;
@@ -206,33 +258,39 @@
   height: 39px;
   display: grid;
   place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 50%;
-  color: #fff;
-  background: var(--flight-blue);
+  color: #ffffff;
+  background: var(--flight-navy);
 }
 
 .flight-route-decoration > span {
   width: 55px;
   height: 1px;
-  background: rgba(18, 98, 168, 0.45);
+  background: rgba(7, 59, 90, 0.45);
 }
+
+/* CIRCLES */
 
 .flight-visual-circle {
   position: absolute;
-  width: 320px;
-  height: 320px;
   top: -130px;
   right: -100px;
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 50%;
+  pointer-events: none;
 }
 
 .flight-circle-two {
-  width: 220px;
-  height: 220px;
   top: -80px;
   right: -50px;
+  width: 220px;
+  height: 220px;
 }
+
+/* FLOATING CARD */
 
 .flight-floating-card {
   position: absolute;
@@ -243,10 +301,16 @@
   align-items: center;
   gap: 12px;
   padding: 14px 18px;
+  border: 1px solid var(--flight-border);
   border-radius: 13px;
-  background: #fff;
-  color: var(--flight-blue);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+  color: var(--flight-primary);
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.13);
+  transition: transform 0.3s ease;
+}
+
+.flight-floating-card:hover {
+  transform: translateY(-4px);
 }
 
 .flight-floating-icon {
@@ -260,8 +324,9 @@
 }
 
 .flight-floating-card strong {
-  color: var(--flight-black);
+  color: var(--flight-navy);
   font-size: 12px;
+  font-weight: 850;
 }
 
 .flight-floating-card span {
@@ -270,40 +335,67 @@
   font-size: 10px;
 }
 
-/* =========================================
-   SERVICES
-========================================= */
+/* =====================================================
+   FLIGHT SERVICES
+===================================================== */
 
 .flight-services {
-  background: var(--flight-blue-soft);
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(50, 150, 173, 0.06),
+      transparent 30%
+    ),
+    var(--flight-soft);
 }
 
 .flight-services-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 23px;
 }
 
 .flight-service-card {
   position: relative;
+  min-width: 0;
   padding: 32px;
+  overflow: hidden;
   border: 1px solid var(--flight-border);
   border-radius: 18px;
-  background: #fff;
-  transition: 0.3s ease;
+  background: #ffffff;
+  box-shadow: 0 5px 20px rgba(7, 59, 90, 0.025);
+  transition: all 0.35s ease;
+}
+
+.flight-service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--flight-primary);
+  transition: width 0.35s ease;
 }
 
 .flight-service-card:hover {
-  box-shadow: 0 18px 42px rgba(39, 134, 217, 0.1);
+  transform: translateY(-7px);
+  border-color: rgba(50, 150, 173, 0.45);
+  box-shadow: 0 18px 42px rgba(7, 59, 90, 0.09);
+}
+
+.flight-service-card:hover::before {
+  width: 100%;
 }
 
 .flight-card-number {
   position: absolute;
   top: 19px;
   right: 24px;
-  color: #e6f1fb;
+  color: #e6f0f3;
   font-size: 43px;
   font-weight: 900;
+  line-height: 1;
 }
 
 .flight-service-icon {
@@ -312,15 +404,25 @@
   display: grid;
   place-items: center;
   margin-bottom: 23px;
+  border: 1px solid #dcecf0;
   border-radius: 16px;
-  color: var(--flight-blue);
-  background: var(--flight-blue-light);
+  color: var(--flight-primary-dark);
+  background: var(--flight-light);
+  transition: all 0.3s ease;
+}
+
+.flight-service-card:hover .flight-service-icon {
+  color: #ffffff;
+  background: var(--flight-primary);
+  transform: translateY(-3px);
 }
 
 .flight-service-card h3 {
   margin: 0 0 12px;
+  color: var(--flight-navy);
   font-size: 21px;
-  font-weight: 800;
+  font-weight: 850;
+  line-height: 1.35;
 }
 
 .flight-service-card p {
@@ -328,50 +430,53 @@
   margin: 0;
   color: var(--flight-muted);
   font-size: 13px;
-  line-height: 1.8;
+  line-height: 1.85;
 }
 
 .flight-service-card > a {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  margin-top: 20px;
-  color: var(--flight-blue-dark);
+  margin-top: 18px;
+  color: var(--flight-primary-dark);
   text-decoration: none;
   font-size: 13px;
-  font-weight: 800;
-  transition: gap 0.2s ease;
+  font-weight: 850;
+  transition: all 0.25s ease;
 }
 
 .flight-service-card > a:hover {
   gap: 15px;
+  color: var(--flight-navy);
 }
 
-/* =========================================
+/* =====================================================
    BENEFITS
-========================================= */
+===================================================== */
 
 .flight-benefits {
-  background: #fff;
+  background: #ffffff;
 }
 
 .flight-benefits-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
 }
 
 .flight-benefit-card {
+  min-width: 0;
   padding: 26px 22px;
   border: 1px solid var(--flight-border);
   border-radius: 16px;
-  background: #fff;
-  transition: 0.3s ease;
+  background: #ffffff;
+  transition: all 0.3s ease;
 }
 
 .flight-benefit-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 15px 35px rgba(39, 134, 217, 0.09);
+  border-color: rgba(50, 150, 173, 0.4);
+  box-shadow: 0 15px 35px rgba(7, 59, 90, 0.08);
 }
 
 .flight-benefit-icon {
@@ -380,40 +485,43 @@
   display: grid;
   place-items: center;
   margin-bottom: 20px;
+  border: 1px solid #dcecf0;
   border-radius: 14px;
-  color: var(--flight-blue-dark);
-  background: var(--flight-blue-light);
+  color: var(--flight-primary-dark);
+  background: var(--flight-light);
 }
 
 .flight-benefit-card h3 {
   margin: 0 0 10px;
+  color: var(--flight-navy);
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 850;
 }
 
 .flight-benefit-card p {
   margin: 0;
   color: var(--flight-muted);
   font-size: 12px;
-  line-height: 1.8;
+  line-height: 1.85;
 }
 
-/* =========================================
+/* =====================================================
    BOOKING PROCESS
-========================================= */
+===================================================== */
 
 .flight-process {
-  background: var(--flight-blue-soft);
+  background: var(--flight-soft);
 }
 
 .flight-steps-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
 }
 
 .flight-step {
   position: relative;
+  min-width: 0;
   padding-top: 10px;
 }
 
@@ -423,11 +531,13 @@
   display: grid;
   place-items: center;
   margin-bottom: 25px;
+  border: 1px solid #d0e7ed;
   border-radius: 50%;
-  color: var(--flight-blue-dark);
-  background: #cfe9ff;
+  color: var(--flight-primary-dark);
+  background: #ffffff;
   font-size: 17px;
   font-weight: 900;
+  box-shadow: 0 6px 18px rgba(7, 59, 90, 0.06);
 }
 
 .flight-step-connector {
@@ -436,29 +546,32 @@
   left: 75px;
   width: calc(100% - 55px);
   height: 1px;
-  background: #b6d7f1;
+  background: #c7dfe6;
 }
 
 .flight-step h3 {
   margin: 0 0 10px;
+  color: var(--flight-navy);
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 850;
 }
 
 .flight-step p {
   margin: 0;
   color: var(--flight-muted);
   font-size: 12px;
-  line-height: 1.8;
+  line-height: 1.85;
 }
 
-/* =========================================
+/* =====================================================
    INFORMATION
-========================================= */
+===================================================== */
 
 .flight-information {
   padding: 35px 0;
-  background: #e9f5ff;
+  border-top: 1px solid var(--flight-border);
+  border-bottom: 1px solid var(--flight-border);
+  background: var(--flight-light);
 }
 
 .flight-info-inner {
@@ -468,44 +581,46 @@
 }
 
 .flight-info-icon {
-  flex-shrink: 0;
   width: 53px;
   height: 53px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
+  border: 1px solid #d4e8ee;
   border-radius: 14px;
-  color: var(--flight-blue-dark);
-  background: #cfe9ff;
+  color: var(--flight-primary-dark);
+  background: #ffffff;
 }
 
 .flight-info-inner h3 {
   margin: 0 0 8px;
+  color: var(--flight-navy);
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 850;
 }
 
 .flight-info-inner p {
   margin: 0;
   color: var(--flight-muted);
   font-size: 12px;
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
-/* =========================================
-   TABLET
-========================================= */
+/* =====================================================
+   TABLET AND LAPTOP
+===================================================== */
 
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .flight-intro-grid {
     gap: 40px;
   }
 
   .flight-benefits-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .flight-steps-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 35px;
   }
 
@@ -514,9 +629,40 @@
   }
 }
 
-/* =========================================
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+  .flight-section {
+    padding: 75px 0;
+  }
+
+  .flight-intro-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .flight-visual {
+    min-height: 410px;
+  }
+
+  .flight-visual-content {
+    padding: 25px;
+  }
+
+  .flight-service-card {
+    padding: 26px;
+  }
+
+  .flight-section-heading {
+    margin-bottom: 42px;
+  }
+}
+
+/* =====================================================
    MOBILE
-========================================= */
+===================================================== */
 
 @media (max-width: 700px) {
   .flights-page .container {
@@ -524,17 +670,17 @@
   }
 
   .flight-section {
-    padding: 65px 0;
+    padding: 62px 0;
   }
 
   .flight-intro-grid {
     grid-template-columns: 1fr;
-    gap: 38px;
+    gap: 35px;
   }
 
   .flight-intro-content h2,
   .flight-section-heading h2 {
-    font-size: 33px;
+    font-size: clamp(29px, 7vw, 35px);
     letter-spacing: -1px;
   }
 
@@ -542,46 +688,88 @@
     font-size: 13px;
   }
 
+  .flight-section-heading {
+    margin-bottom: 35px;
+  }
+
+  .flight-section-heading > p {
+    font-size: 13px;
+  }
+
   .flight-check-list {
     grid-template-columns: 1fr;
     gap: 14px;
+    margin: 23px 0;
+  }
+
+  .flight-check-list > div {
+    font-size: 13px;
+  }
+
+  .flight-primary-btn {
+    width: 100%;
+    min-height: 52px;
   }
 
   .flight-visual {
-    min-height: 370px;
+    min-height: 390px;
+    border-radius: 19px;
   }
 
   .flight-visual-content {
-    padding: 25px;
+    padding: 25px 20px;
   }
 
   .flight-plane-icon {
     width: 100px;
     height: 100px;
+    margin-bottom: 23px;
+    border-radius: 27px;
   }
 
   .flight-plane-icon svg {
     width: 60px;
+    height: 60px;
   }
 
   .flight-visual-content h3 {
     font-size: 24px;
   }
 
+  .flight-visual-content > p {
+    font-size: 12px;
+  }
+
+  .flight-route-decoration {
+    gap: 9px;
+    margin-top: 22px;
+  }
+
+  .flight-route-decoration > span {
+    width: 35px;
+  }
+
   .flight-floating-card {
     right: 12px;
     bottom: 12px;
-    padding: 11px 13px;
+    gap: 9px;
+    padding: 10px 13px;
   }
 
   .flight-services-grid,
   .flight-benefits-grid,
   .flight-steps-grid {
     grid-template-columns: 1fr;
+    gap: 17px;
   }
 
   .flight-service-card {
-    padding: 26px;
+    padding: 25px;
+    border-radius: 15px;
+  }
+
+  .flight-service-card h3 {
+    font-size: 19px;
   }
 
   .flight-service-card p {
@@ -592,6 +780,10 @@
     padding: 23px;
   }
 
+  .flight-benefit-card h3 {
+    font-size: 16px;
+  }
+
   .flight-step {
     padding-left: 5px;
   }
@@ -600,22 +792,39 @@
     margin-bottom: 17px;
   }
 
+  .flight-step h3 {
+    font-size: 16px;
+  }
+
   .flight-info-inner {
     gap: 13px;
+  }
+
+  .flight-info-icon {
+    width: 45px;
+    height: 45px;
   }
 
   .flight-info-inner h3 {
     font-size: 15px;
   }
+
+  .flight-info-inner p {
+    font-size: 12px;
+  }
 }
 
-/* =========================================
+/* =====================================================
    SMALL MOBILE
-========================================= */
+===================================================== */
 
-@media (max-width: 380px) {
+@media (max-width: 420px) {
   .flights-page .container {
-    width: calc(100% - 26px);
+    width: calc(100% - 28px);
+  }
+
+  .flight-section {
+    padding: 52px 0;
   }
 
   .flight-intro-content h2,
@@ -624,24 +833,97 @@
   }
 
   .flight-visual {
-    min-height: 340px;
+    min-height: 350px;
+  }
+
+  .flight-visual-content {
+    padding: 20px 15px;
   }
 
   .flight-visual-content h3 {
     font-size: 21px;
   }
+
+  .flight-visual-content > span {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .flight-floating-card {
+    right: 9px;
+    bottom: 9px;
+    padding: 9px 11px;
+  }
+
+  .flight-floating-card strong {
+    font-size: 11px;
+  }
+
+  .flight-floating-card span {
+    font-size: 9px;
+  }
+
+  .flight-service-card {
+    padding: 22px;
+  }
+
+  .flight-card-number {
+    top: 16px;
+    right: 18px;
+    font-size: 36px;
+  }
+
+  .flight-info-inner {
+    align-items: flex-start;
+  }
 }
 
-/* =========================================
+/* =====================================================
+   EXTRA SMALL MOBILE
+===================================================== */
+
+@media (max-width: 350px) {
+  .flights-page .container {
+    width: calc(100% - 24px);
+  }
+
+  .flight-intro-content h2,
+  .flight-section-heading h2 {
+    font-size: 26px;
+  }
+
+  .flight-visual {
+    min-height: 325px;
+  }
+
+  .flight-visual-content {
+    padding: 18px 12px;
+  }
+
+  .flight-visual-content h3 {
+    font-size: 19px;
+  }
+
+  .flight-plane-icon {
+    width: 85px;
+    height: 85px;
+  }
+
+  .flight-service-card {
+    padding: 19px;
+  }
+}
+
+/* =====================================================
    ACCESSIBILITY
-========================================= */
+===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .flights-page *,
   .flights-page *::before,
   .flights-page *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }

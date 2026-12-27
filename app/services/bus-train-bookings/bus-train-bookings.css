@@ -1,601 +1,208 @@
 
-.transport-page {
-  --transport-green: #0e5a46;
-  --transport-dark: #083d31;
-  --transport-light: #d9efb0;
-  --transport-cream: #f7f8f3;
-  --transport-text: #10251f;
-  --transport-muted: #687872;
-  --transport-line: #e4eae5;
-  overflow: hidden;
-  color: var(--transport-text);
+/* ==========================================
+   TRAVEL PARADISE - OFFICIAL BRAND THEME
+   Teal Blue | Navy | Grey | White
+========================================== */
+
+.tp-footer {
+  --tp-navy: #004060;
+  --tp-blue: #3090b0;
+  --tp-light-blue: #eaf5f8;
+  --tp-white: #ffffff;
+  --tp-black: #102b3b;
+  --tp-text: #536875;
+  --tp-border: #dce9ed;
 }
 
-.transport-page .container {
-  width: min(1180px, calc(100% - 48px));
-  margin: 0 auto;
-}
-
-.transport-section {
-  padding: 95px 0;
-}
-
-.transport-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--transport-green);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  margin-bottom: 20px;
-}
-
-.transport-section-heading {
-  max-width: 680px;
-  text-align: center;
-  margin: 0 auto 55px;
-}
-
-.transport-section-heading h2,
-.transport-intro-content h2 {
-  font-size: clamp(32px, 4vw, 47px);
-  line-height: 1.16;
-  letter-spacing: -1.6px;
-  font-weight: 800;
-  margin: 0 0 17px;
-}
-
-.transport-section-heading h2 span,
-.transport-intro-content h2 span {
-  color: var(--transport-green);
-}
-
-.transport-section-heading > p {
-  max-width: 570px;
-  margin: auto;
-  color: var(--transport-muted);
-  font-size: 14px;
-  line-height: 1.85;
-}
-
-/* INTRO */
-
-.transport-intro {
-  background: #fff;
-}
-
-.transport-intro-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 75px;
-  align-items: center;
-}
-
-.transport-intro-content > p {
-  color: var(--transport-muted);
-  font-size: 14px;
-  line-height: 1.9;
-  margin: 0 0 17px;
-}
-
-.transport-check-list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin: 28px 0;
-}
-
-.transport-check-list > div {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.transport-check-list svg {
-  flex-shrink: 0;
-  color: var(--transport-green);
-}
-
-.transport-primary-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 15px 23px;
-  border-radius: 9px;
-  background: var(--transport-green);
-  color: #fff;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 800;
-  transition: 0.3s ease;
-}
-
-.transport-primary-btn:hover {
-  background: var(--transport-dark);
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(8, 61, 49, 0.16);
-}
-
-/* VISUAL */
-
-.transport-visual {
-  position: relative;
-  min-height: 470px;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border-radius: 25px;
+/* CTA background */
+.tp-footer-cta {
   background:
-    radial-gradient(circle at 75% 20%, rgba(217, 239, 176, 0.25), transparent 30%),
-    linear-gradient(145deg, #176b53, #083d31);
+    radial-gradient(circle at 90% 15%, rgba(48, 144, 176, 0.15), transparent 32%),
+    linear-gradient(120deg, #eaf5f8, #ffffff 55%, #e1f0f4);
 }
 
-.transport-visual-content {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  padding: 40px;
-  color: #fff;
-  text-align: center;
+.tp-footer-cta h2 {
+  color: #004060;
 }
 
-.transport-main-icon {
-  width: 125px;
-  height: 125px;
-  margin: 0 auto 28px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 35px;
-  color: var(--transport-light);
-  background: rgba(255, 255, 255, 0.09);
-  transform: rotate(-5deg);
+.tp-footer-cta h2 span {
+  color: #3090b0;
 }
 
-.transport-visual-content > span {
-  color: var(--transport-light);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
+.tp-footer-eyebrow {
+  color: #3090b0;
 }
 
-.transport-visual-content h3 {
-  font-size: 31px;
-  margin: 13px 0;
+.tp-footer-cta-copy p {
+  color: #647783;
 }
 
-.transport-visual-content > p {
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 13px;
+.tp-footer-cta-button {
+  background: #004060;
+  border-color: #004060;
+  color: #ffffff;
 }
 
-.transport-route-line {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 28px;
+.tp-footer-cta-button:hover {
+  background: #3090b0;
+  border-color: #3090b0;
 }
 
-.transport-route-line > span {
-  width: 55px;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.4);
-}
-
-.transport-route-line > div {
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--transport-light);
-  color: var(--transport-dark);
-}
-
-.transport-visual-circle {
-  position: absolute;
-  width: 320px;
-  height: 320px;
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 50%;
-  top: -130px;
-  right: -100px;
-}
-
-.circle-two {
-  width: 220px;
-  height: 220px;
-  top: -80px;
-  right: -50px;
-}
-
-.transport-floating-card {
-  position: absolute;
-  z-index: 3;
-  right: 18px;
-  bottom: 22px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 18px;
-  border-radius: 13px;
-  background: #fff;
-  color: var(--transport-green);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-}
-
-.transport-floating-card strong,
-.transport-floating-card span {
-  display: block;
-}
-
-.transport-floating-card strong {
-  font-size: 12px;
-  color: var(--transport-text);
-}
-
-.transport-floating-card span {
-  font-size: 10px;
-  color: var(--transport-muted);
-  margin-top: 4px;
-}
-
-/* OPTIONS */
-
-.transport-options {
-  background: var(--transport-cream);
-}
-
-.transport-options-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 25px;
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.transport-option-card {
-  position: relative;
-  padding: 37px;
-  overflow: hidden;
-  border: 1px solid var(--transport-line);
-  border-radius: 19px;
-  background: #fff;
-  transition: 0.3s ease;
-}
-
-.transport-option-card:hover {
-  box-shadow: 0 20px 45px rgba(8, 61, 49, 0.09);
-}
-
-.transport-option-icon {
-  width: 65px;
-  height: 65px;
-  display: grid;
-  place-items: center;
-  border-radius: 17px;
-  color: var(--transport-green);
-  background: #e8f2e5;
-  margin-bottom: 25px;
-}
-
-.transport-card-number {
-  position: absolute;
-  top: 20px;
-  right: 25px;
-  color: #e8eee8;
-  font-size: 45px;
-  font-weight: 900;
-}
-
-.transport-option-card h3 {
-  font-size: 23px;
-  margin: 0 0 12px;
-}
-
-.transport-option-card p {
-  min-height: 65px;
-  color: var(--transport-muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.transport-option-card > a {
+/* Actual logo image */
+.tp-footer-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 13px;
-  color: var(--transport-green);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 800;
-  transition: gap 0.2s ease;
+  max-width: 100%;
 }
 
-.transport-option-card > a:hover {
-  gap: 16px;
+.tp-footer-logo {
+  display: block;
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
 }
 
-/* BENEFITS */
-
-.transport-benefits {
-  background: #fff;
+/* Brand description */
+.tp-footer-description {
+  color: #647783;
 }
 
-.transport-benefits-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+/* Brand promise */
+.tp-footer-brand-promise span {
+  color: #405968;
 }
 
-.transport-benefit-card {
-  padding: 27px 22px;
-  border: 1px solid var(--transport-line);
-  border-radius: 16px;
-  transition: 0.3s ease;
+.tp-footer-brand-promise svg {
+  color: #3090b0;
 }
 
-.transport-benefit-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 15px 35px rgba(8, 61, 49, 0.08);
+/* Social media */
+.tp-footer-socials a {
+  color: #004060;
+  background: #eaf5f8;
+  border-color: #d5e8ee;
 }
 
-.transport-benefit-icon {
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  color: var(--transport-green);
-  background: var(--transport-light);
-  border-radius: 14px;
-  margin-bottom: 21px;
+.tp-footer-socials a:hover {
+  color: #ffffff;
+  background: #3090b0;
+  border-color: #3090b0;
 }
 
-.transport-benefit-card h3 {
-  font-size: 15px;
-  margin: 0 0 10px;
+/* Menu headings */
+.tp-footer-links-column h3,
+.tp-footer-contact-column h3 {
+  color: #004060;
 }
 
-.transport-benefit-card p {
-  color: var(--transport-muted);
-  font-size: 12px;
-  line-height: 1.8;
-  margin: 0;
+.tp-footer-heading-line {
+  background: #dcecf0;
 }
 
-/* PROCESS */
-
-.transport-process {
-  background: var(--transport-cream);
+.tp-footer-heading-line::after {
+  background: #3090b0;
 }
 
-.transport-steps-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
+/* Menu links */
+.tp-footer-link-list a {
+  color: #526978;
 }
 
-.transport-step {
-  position: relative;
-  padding-top: 10px;
+.tp-footer-link-list a:hover {
+  color: #3090b0;
 }
 
-.transport-step-number {
-  width: 58px;
-  height: 58px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--transport-dark);
-  background: var(--transport-light);
-  font-size: 17px;
-  font-weight: 900;
-  margin-bottom: 25px;
+.tp-footer-link-list a svg {
+  color: #3090b0;
 }
 
-.transport-step-connector {
-  position: absolute;
-  top: 39px;
-  left: 75px;
-  width: calc(100% - 55px);
-  height: 1px;
-  background: #cbd9ca;
+/* Contact icons */
+.tp-footer-contact-icon {
+  color: #3090b0;
+  background: #eaf5f8;
+  border-color: #d5e8ee;
 }
 
-.transport-step h3 {
-  font-size: 16px;
-  margin: 0 0 10px;
+.tp-footer-contact-item:hover .tp-footer-contact-icon {
+  color: #ffffff;
+  background: #3090b0;
+  border-color: #3090b0;
 }
 
-.transport-step p {
-  color: var(--transport-muted);
-  font-size: 12px;
-  line-height: 1.8;
-  margin: 0;
+.tp-footer-contact-item p {
+  color: #405968;
 }
 
-/* INFORMATION */
-
-.transport-information {
-  padding: 35px 0;
-  background: #eaf3e6;
+.tp-footer-contact-item:hover p {
+  color: #3090b0;
 }
 
-.transport-info-inner {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
+/* WhatsApp / enquiry button */
+.tp-footer-whatsapp {
+  background: #3090b0;
+  border-color: #3090b0;
 }
 
-.transport-info-icon {
-  flex-shrink: 0;
-  width: 53px;
-  height: 53px;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  color: var(--transport-green);
-  background: #d9efb0;
+.tp-footer-whatsapp:hover {
+  background: #004060;
+  border-color: #004060;
 }
 
-.transport-info-inner h3 {
-  font-size: 16px;
-  margin: 0 0 8px;
+/* Travel strip */
+.tp-footer-travel-strip {
+  background: #eaf5f8;
+  border-color: #d5e8ee;
 }
 
-.transport-info-inner p {
-  color: var(--transport-muted);
-  font-size: 12px;
-  line-height: 1.8;
-  margin: 0;
+.tp-footer-travel-strip div {
+  color: #3090b0;
 }
 
-/* TABLET */
-
-@media (max-width: 1000px) {
-  .transport-intro-grid {
-    gap: 40px;
-  }
-
-  .transport-benefits-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .transport-steps-grid {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 35px;
-  }
-
-  .transport-step-connector {
-    display: none;
-  }
+.tp-footer-travel-strip span {
+  color: #004060;
 }
 
-/* MOBILE */
+.tp-footer-travel-strip > span {
+  color: #647783;
+}
 
-@media (max-width: 700px) {
-  .transport-page .container {
-    width: calc(100% - 34px);
-  }
+/* Copyright */
+.tp-footer-bottom {
+  border-color: #dce9ed;
+}
 
-  .transport-section {
-    padding: 65px 0;
-  }
+.tp-footer-bottom p strong {
+  color: #004060;
+}
 
-  .transport-intro-grid {
-    grid-template-columns: 1fr;
-    gap: 38px;
-  }
+.tp-footer-legal-links a {
+  color: #536875;
+}
 
-  .transport-intro-content h2,
-  .transport-section-heading h2 {
-    font-size: 33px;
-    letter-spacing: -1px;
-  }
+.tp-footer-legal-links a:hover {
+  color: #3090b0;
+}
 
-  .transport-intro-content > p {
-    font-size: 13px;
-  }
+.tp-footer-made span {
+  color: #3090b0;
+}
 
-  .transport-check-list {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
+/* Decorative plane */
+.tp-footer-plane-decoration {
+  color: rgba(48, 144, 176, 0.12);
+}
 
-  .transport-visual {
-    min-height: 370px;
-  }
-
-  .transport-visual-content {
-    padding: 25px;
-  }
-
-  .transport-main-icon {
-    width: 95px;
-    height: 95px;
-  }
-
-  .transport-main-icon svg {
-    width: 52px;
-  }
-
-  .transport-visual-content h3 {
-    font-size: 25px;
-  }
-
-  .transport-floating-card {
-    right: 12px;
-    bottom: 12px;
-    padding: 11px 13px;
-  }
-
-  .transport-options-grid,
-  .transport-benefits-grid,
-  .transport-steps-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .transport-option-card {
-    padding: 27px;
-  }
-
-  .transport-option-card p {
-    min-height: auto;
-  }
-
-  .transport-benefit-card {
-    padding: 23px;
-  }
-
-  .transport-step {
-    padding-left: 5px;
-  }
-
-  .transport-step-number {
-    margin-bottom: 17px;
-  }
-
-  .transport-info-inner {
-    gap: 13px;
-  }
-
-  .transport-info-inner h3 {
-    font-size: 15px;
+/* Mobile logo */
+@media (max-width: 600px) {
+  .tp-footer-logo {
+    max-width: 270px;
   }
 }
 
 @media (max-width: 380px) {
-  .transport-page .container {
-    width: calc(100% - 26px);
-  }
-
-  .transport-intro-content h2,
-  .transport-section-heading h2 {
-    font-size: 29px;
-  }
-
-  .transport-visual {
-    min-height: 340px;
-  }
-
-  .transport-visual-content h3 {
-    font-size: 22px;
-  }
-}
-
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-  .transport-page *,
-  .transport-page *::before,
-  .transport-page *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .tp-footer-logo {
+    max-width: 235px;
   }
 }

@@ -1,0 +1,802 @@
+
+/* =========================================
+   BADRINATH YATRA PAGE
+   TRAVEL PARADISE
+========================================= */
+
+.badrinath-page {
+  --bad-primary: #3296ad;
+  --bad-primary-dark: #247e96;
+  --bad-navy: #073b5a;
+  --bad-deep: #052d46;
+  --bad-light: #eaf4f7;
+  --bad-soft: #f4f9fb;
+  --bad-text: #263f4e;
+  --bad-muted: #778891;
+  --bad-border: #dce9ed;
+  --bad-white: #ffffff;
+
+  width: 100%;
+  overflow: hidden;
+  color: var(--bad-text);
+  background: white;
+}
+
+.badrinath-page *,
+.badrinath-page *::before,
+.badrinath-page *::after {
+  box-sizing: border-box;
+}
+
+.badrinath-container {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.badrinath-intro {
+  padding: 100px 0;
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(50, 150, 173, 0.08),
+      transparent 35%
+    ),
+    var(--bad-soft);
+}
+
+.badrinath-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.badrinath-intro-content {
+  position: relative;
+}
+
+.badrinath-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--bad-primary-dark);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.badrinath-eyebrow > span {
+  width: 25px;
+  height: 2px;
+  background: var(--bad-primary);
+}
+
+.badrinath-intro-content h2 {
+  margin: 23px 0 20px;
+  color: var(--bad-navy);
+  font-size: clamp(36px, 4vw, 51px);
+  font-weight: 850;
+  line-height: 1.13;
+  letter-spacing: -1.8px;
+}
+
+.badrinath-intro-content h2 span,
+.badrinath-section-heading h2 span,
+.badrinath-travel-content h2 span {
+  color: var(--bad-primary);
+}
+
+.badrinath-intro-content > p {
+  margin: 0 0 16px;
+  color: var(--bad-muted);
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.badrinath-intro-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 23px;
+  margin-top: 29px;
+}
+
+.badrinath-primary-btn {
+  display: inline-flex;
+  min-height: 53px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 23px;
+  color: white;
+  border: 1px solid var(--bad-primary);
+  border-radius: 8px;
+  background: var(--bad-primary);
+  font-size: 13px;
+  font-weight: 800;
+  transition: 0.3s ease;
+}
+
+.badrinath-primary-btn:hover {
+  border-color: var(--bad-navy);
+  background: var(--bad-navy);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(7, 59, 90, 0.17);
+}
+
+.badrinath-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--bad-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badrinath-location svg {
+  color: var(--bad-primary);
+}
+
+/* =========================================
+   FEATURE IMAGE
+========================================= */
+
+.badrinath-feature-image {
+  position: relative;
+  min-height: 490px;
+  overflow: hidden;
+  border-radius: 23px;
+  background: #d9e9ed;
+  isolation: isolate;
+  box-shadow: 0 25px 60px rgba(7, 59, 90, 0.15);
+}
+
+.badrinath-feature-image > img {
+  z-index: 0;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.badrinath-feature-image:hover > img {
+  transform: scale(1.06);
+}
+
+.badrinath-image-overlay {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 45, 70, 0.02) 30%,
+    rgba(5, 45, 70, 0.78) 100%
+  );
+}
+
+.badrinath-image-caption {
+  position: absolute;
+  z-index: 2;
+  right: 30px;
+  bottom: 30px;
+  left: 30px;
+  color: white;
+}
+
+.badrinath-image-caption > span {
+  color: #c5f0f5;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.badrinath-image-caption h3 {
+  margin: 10px 0 5px;
+  font-size: 34px;
+  font-weight: 850;
+  letter-spacing: -0.8px;
+}
+
+.badrinath-image-caption p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+}
+
+.badrinath-image-badge {
+  position: absolute;
+  z-index: 2;
+  top: 23px;
+  left: 23px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 15px;
+  color: var(--bad-navy);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   HIGHLIGHTS
+========================================= */
+
+.badrinath-highlights {
+  padding: 100px 0;
+  background: white;
+}
+
+.badrinath-section-heading {
+  max-width: 690px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.badrinath-section-heading h2 {
+  margin: 17px 0 13px;
+  color: var(--bad-navy);
+  font-size: clamp(31px, 3.6vw, 43px);
+  font-weight: 850;
+  letter-spacing: -1.4px;
+  line-height: 1.2;
+}
+
+.badrinath-section-heading p {
+  margin: 0;
+  color: var(--bad-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.badrinath-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.badrinath-highlight-card {
+  position: relative;
+  min-width: 0;
+  min-height: 230px;
+  padding: 25px 22px;
+  overflow: hidden;
+  border: 1px solid var(--bad-border);
+  border-radius: 15px;
+  background: white;
+  transition: 0.35s ease;
+}
+
+.badrinath-highlight-card:hover {
+  border-color: rgba(50, 150, 173, 0.5);
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(7, 59, 90, 0.09);
+}
+
+.badrinath-highlight-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 23px;
+}
+
+.badrinath-highlight-icon {
+  display: grid;
+  width: 53px;
+  height: 53px;
+  place-items: center;
+  color: var(--bad-primary);
+  border-radius: 13px;
+  background: var(--bad-light);
+  transition: 0.3s ease;
+}
+
+.badrinath-highlight-card:hover .badrinath-highlight-icon {
+  color: white;
+  background: var(--bad-primary);
+  transform: rotate(-5deg);
+}
+
+.badrinath-highlight-top > span {
+  color: rgba(50, 150, 173, 0.5);
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.badrinath-highlight-card h3 {
+  margin: 0 0 10px;
+  color: var(--bad-navy);
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.badrinath-highlight-card p {
+  margin: 0;
+  color: var(--bad-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.badrinath-card-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--bad-primary);
+  transition: width 0.4s ease;
+}
+
+.badrinath-highlight-card:hover .badrinath-card-line {
+  width: 100%;
+}
+
+/* =========================================
+   TRAVEL INFORMATION
+========================================= */
+
+.badrinath-travel {
+  padding: 100px 0;
+  background: var(--bad-soft);
+}
+
+.badrinath-travel-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.badrinath-travel-image {
+  position: relative;
+  min-height: 510px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #d9e9ed;
+  isolation: isolate;
+  box-shadow: 0 20px 50px rgba(7, 59, 90, 0.12);
+}
+
+.badrinath-travel-image > img {
+  z-index: 0;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.badrinath-travel-image:hover > img {
+  transform: scale(1.06);
+}
+
+.badrinath-travel-image-label {
+  position: absolute;
+  z-index: 2;
+  right: 15px;
+  bottom: 15px;
+  left: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 17px;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  background: rgba(5, 45, 70, 0.78);
+  backdrop-filter: blur(12px);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.badrinath-travel-image-label svg {
+  color: #9be0eb;
+}
+
+.badrinath-travel-content h2 {
+  margin: 17px 0;
+  color: var(--bad-navy);
+  font-size: clamp(31px, 3.5vw, 42px);
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -1.3px;
+}
+
+.badrinath-travel-content > p {
+  margin: 0 0 25px;
+  color: var(--bad-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.badrinath-essential-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.badrinath-essential-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--bad-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.badrinath-essential-item svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--bad-primary);
+}
+
+.badrinath-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  color: var(--bad-primary-dark);
+  font-size: 13px;
+  font-weight: 850;
+  transition: 0.3s ease;
+}
+
+.badrinath-text-link:hover {
+  gap: 16px;
+  color: var(--bad-navy);
+}
+
+/* =========================================
+   NOTICE
+========================================= */
+
+.badrinath-notice {
+  padding: 55px 0;
+  background: white;
+}
+
+.badrinath-notice-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 27px 30px;
+  border: 1px solid #d7e9ee;
+  border-radius: 15px;
+  background: var(--bad-light);
+}
+
+.badrinath-notice-icon {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  place-items: center;
+  color: white;
+  border-radius: 12px;
+  background: var(--bad-primary);
+}
+
+.badrinath-notice-card h3 {
+  margin: 0 0 9px;
+  color: var(--bad-navy);
+  font-size: 17px;
+  font-weight: 850;
+}
+
+.badrinath-notice-card p {
+  margin: 0;
+  color: var(--bad-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   FINAL CTA
+========================================= */
+
+.badrinath-final-cta {
+  position: relative;
+  padding: 75px 0;
+  overflow: hidden;
+  background: linear-gradient(120deg, #052d46, #0b6178);
+}
+
+.badrinath-final-cta::before,
+.badrinath-final-cta::after {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.badrinath-final-cta::before {
+  top: -200px;
+  right: 10%;
+}
+
+.badrinath-final-cta::after {
+  bottom: -230px;
+  left: 10%;
+  width: 380px;
+  height: 380px;
+}
+
+.badrinath-final-cta .badrinath-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+.badrinath-final-content {
+  max-width: 700px;
+}
+
+.badrinath-final-content > span {
+  color: #bcebf2;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.badrinath-final-content h2 {
+  margin: 15px 0;
+  color: white;
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+}
+
+.badrinath-final-content p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.badrinath-final-btn {
+  display: inline-flex;
+  min-height: 55px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 23px;
+  color: var(--bad-navy);
+  border: 1px solid white;
+  border-radius: 8px;
+  background: white;
+  font-size: 12px;
+  font-weight: 850;
+  transition: 0.3s ease;
+}
+
+.badrinath-final-btn:hover {
+  color: white;
+  border-color: var(--bad-primary);
+  background: var(--bad-primary);
+  transform: translateY(-4px);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+  .badrinath-intro,
+  .badrinath-highlights,
+  .badrinath-travel {
+    padding: 75px 0;
+  }
+
+  .badrinath-intro-grid {
+    gap: 35px;
+  }
+
+  .badrinath-feature-image {
+    min-height: 420px;
+  }
+
+  .badrinath-highlights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .badrinath-travel-grid {
+    gap: 40px;
+  }
+
+  .badrinath-travel-image {
+    min-height: 450px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+  .badrinath-container {
+    width: calc(100% - 34px);
+  }
+
+  .badrinath-intro,
+  .badrinath-highlights,
+  .badrinath-travel {
+    padding: 58px 0;
+  }
+
+  .badrinath-intro-grid,
+  .badrinath-travel-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .badrinath-intro-content h2 {
+    font-size: 35px;
+    letter-spacing: -1.2px;
+  }
+
+  .badrinath-intro-content > p {
+    font-size: 13px;
+  }
+
+  .badrinath-feature-image {
+    min-height: 380px;
+    border-radius: 17px;
+  }
+
+  .badrinath-image-caption {
+    right: 20px;
+    bottom: 22px;
+    left: 20px;
+  }
+
+  .badrinath-image-caption h3 {
+    font-size: 28px;
+  }
+
+  .badrinath-image-badge {
+    top: 15px;
+    left: 15px;
+    padding: 10px 12px;
+    font-size: 8px;
+  }
+
+  .badrinath-section-heading {
+    margin-bottom: 30px;
+  }
+
+  .badrinath-section-heading h2 {
+    font-size: 30px;
+  }
+
+  .badrinath-section-heading p {
+    font-size: 13px;
+  }
+
+  .badrinath-highlights-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .badrinath-highlight-card {
+    min-height: 195px;
+    padding: 22px;
+  }
+
+  .badrinath-travel-image {
+    min-height: 370px;
+    grid-row: 2;
+  }
+
+  .badrinath-travel-content h2 {
+    font-size: 31px;
+  }
+
+  .badrinath-travel-content > p {
+    font-size: 13px;
+  }
+
+  .badrinath-notice {
+    padding: 35px 0;
+  }
+
+  .badrinath-notice-card {
+    gap: 14px;
+    padding: 21px;
+  }
+
+  .badrinath-notice-card h3 {
+    font-size: 15px;
+  }
+
+  .badrinath-notice-card p {
+    font-size: 11px;
+  }
+
+  .badrinath-final-cta {
+    padding: 55px 0;
+  }
+
+  .badrinath-final-cta .badrinath-container {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .badrinath-final-content h2 {
+    font-size: 31px;
+  }
+
+  .badrinath-final-btn {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .badrinath-container {
+    width: calc(100% - 26px);
+  }
+
+  .badrinath-intro-content h2 {
+    font-size: 30px;
+  }
+
+  .badrinath-feature-image {
+    min-height: 320px;
+  }
+
+  .badrinath-image-caption h3 {
+    font-size: 25px;
+  }
+
+  .badrinath-intro-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .badrinath-primary-btn {
+    width: 100%;
+  }
+
+  .badrinath-section-heading h2,
+  .badrinath-travel-content h2 {
+    font-size: 27px;
+  }
+
+  .badrinath-notice-card {
+    flex-direction: column;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .badrinath-page *,
+  .badrinath-page *::before,
+  .badrinath-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

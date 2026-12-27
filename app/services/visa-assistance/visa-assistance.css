@@ -1,11 +1,14 @@
+
 .visa-assistance-page {
-  --va-blue: #2786d9;
-  --va-dark-blue: #1262a8;
-  --va-light-blue: #e6f3ff;
-  --va-soft-blue: #f1f8ff;
-  --va-black: #101820;
-  --va-muted: #647383;
-  --va-border: rgba(39, 134, 217, 0.15);
+  --va-blue: #3296ad;
+  --va-dark-blue: #247e96;
+  --va-navy: #073b5a;
+  --va-navy-deep: #052d46;
+  --va-light-blue: #eaf4f7;
+  --va-soft-blue: #f4f9fb;
+  --va-black: #263f4e;
+  --va-muted: #898989;
+  --va-border: #dce9ed;
 
   overflow: hidden;
   background: #fff;
@@ -29,6 +32,8 @@
   text-decoration: none;
 }
 
+/* COMMON */
+
 .va-label {
   display: inline-flex;
   align-items: center;
@@ -49,6 +54,7 @@
 .va-intro-content h2,
 .va-documents-content h2 {
   margin: 17px 0;
+  color: var(--va-navy);
   font-size: clamp(32px, 4vw, 47px);
   font-weight: 850;
   line-height: 1.13;
@@ -88,14 +94,14 @@
 .va-primary-btn:hover {
   transform: translateY(-4px);
   background: var(--va-dark-blue);
-  box-shadow: 0 12px 28px rgba(39, 134, 217, 0.2);
+  box-shadow: 0 12px 28px rgba(50, 150, 173, 0.2);
 }
 
 /* INTRO */
 
 .va-intro {
   background:
-    radial-gradient(circle at 85% 25%, rgba(39, 134, 217, 0.09), transparent 30%),
+    radial-gradient(circle at 85% 25%, rgba(50, 150, 173, 0.09), transparent 30%),
     linear-gradient(135deg, #fff, var(--va-soft-blue));
 }
 
@@ -130,7 +136,7 @@
   display: flex;
   align-items: center;
   gap: 11px;
-  color: #26394b;
+  color: var(--va-black);
   font-size: 13px;
   font-weight: 650;
 }
@@ -155,10 +161,10 @@
   position: absolute;
   width: 350px;
   height: 350px;
-  border: 1px solid rgba(39, 134, 217, 0.2);
+  border: 1px solid rgba(50, 150, 173, 0.2);
   border-radius: 50%;
-  background: linear-gradient(145deg, #d9efff, #a9d7ff);
-  box-shadow: 0 25px 65px rgba(39, 134, 217, 0.12);
+  background: linear-gradient(145deg, #eaf4f7, #c6e3e9);
+  box-shadow: 0 25px 65px rgba(7, 59, 90, 0.1);
 }
 
 .va-passport {
@@ -170,9 +176,9 @@
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 18px;
-  background: linear-gradient(145deg, #1678c4, #0c467e);
+  background: linear-gradient(145deg, var(--va-blue), var(--va-navy));
   color: #fff;
-  box-shadow: 20px 30px 55px rgba(12, 70, 126, 0.3);
+  box-shadow: 20px 30px 55px rgba(7, 59, 90, 0.25);
   transform: perspective(700px) rotateY(-12deg) rotateX(5deg);
   animation: vaPassportFloat 5s ease-in-out infinite;
 }
@@ -225,7 +231,7 @@
   border: 1px solid var(--va-border);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 15px 40px rgba(16, 24, 32, 0.1);
+  box-shadow: 0 15px 40px rgba(5, 45, 70, 0.1);
   backdrop-filter: blur(12px);
   animation: vaCardFloat 5s ease-in-out infinite;
 }
@@ -259,6 +265,7 @@
 }
 
 .va-floating-card strong {
+  color: var(--va-navy);
   font-size: 12px;
 }
 
@@ -274,7 +281,7 @@
   height: 14px;
   border-radius: 50%;
   background: var(--va-blue);
-  box-shadow: 0 0 0 8px rgba(39, 134, 217, 0.1);
+  box-shadow: 0 0 0 8px rgba(50, 150, 173, 0.1);
 }
 
 .va-dot-one {
@@ -329,8 +336,8 @@
 
 .va-type-card:hover {
   transform: translateY(-7px);
-  border-color: rgba(39, 134, 217, 0.4);
-  box-shadow: 0 18px 45px rgba(16, 24, 32, 0.07);
+  border-color: rgba(50, 150, 173, 0.4);
+  box-shadow: 0 18px 45px rgba(5, 45, 70, 0.07);
 }
 
 .va-type-icon {
@@ -347,11 +354,12 @@
 
 .va-type-card:hover .va-type-icon {
   transform: rotate(-7deg) scale(1.08);
-  background: #d3eaff;
+  background: #d8edf1;
 }
 
 .va-type-card h3 {
   margin: 21px 0 10px;
+  color: var(--va-navy);
   font-size: 17px;
   font-weight: 800;
 }
@@ -408,10 +416,10 @@
   width: min(340px, 90%);
   min-height: 320px;
   padding: 27px;
-  border: 1px solid rgba(39, 134, 217, 0.12);
+  border: 1px solid var(--va-border);
   border-radius: 14px;
   background: #fff;
-  box-shadow: 0 25px 60px rgba(16, 24, 32, 0.1);
+  box-shadow: 0 25px 60px rgba(5, 45, 70, 0.1);
   transform: rotate(-4deg);
 }
 
@@ -428,7 +436,7 @@
 }
 
 .va-paper-header strong {
-  color: var(--va-black);
+  color: var(--va-navy);
   font-size: 11px;
   letter-spacing: 0.8px;
 }
@@ -458,7 +466,7 @@
   width: 75%;
   height: 7px;
   border-radius: 10px;
-  background: #eaf2f9;
+  background: #eaf1f4;
 }
 
 .va-paper-stamp {
@@ -469,7 +477,7 @@
   align-items: center;
   gap: 8px;
   padding: 9px 12px;
-  border: 1px solid rgba(39, 134, 217, 0.3);
+  border: 1px solid rgba(50, 150, 173, 0.3);
   border-radius: 8px;
   color: var(--va-blue);
   transform: rotate(-8deg);
@@ -493,7 +501,7 @@
   border-radius: 12px;
   background: #fff;
   color: var(--va-blue);
-  box-shadow: 0 15px 35px rgba(16, 24, 32, 0.1);
+  box-shadow: 0 15px 35px rgba(5, 45, 70, 0.1);
 }
 
 .va-document-badge strong,
@@ -502,7 +510,7 @@
 }
 
 .va-document-badge strong {
-  color: var(--va-black);
+  color: var(--va-navy);
   font-size: 12px;
 }
 
@@ -557,19 +565,19 @@
 
 .va-destination-asia {
   background-image:
-    linear-gradient(0deg, rgba(5, 25, 45, 0.9), transparent 75%),
+    linear-gradient(0deg, rgba(5, 45, 70, 0.9), transparent 75%),
     url("https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=85");
 }
 
 .va-destination-europe {
   background-image:
-    linear-gradient(0deg, rgba(5, 25, 45, 0.9), transparent 75%),
+    linear-gradient(0deg, rgba(5, 45, 70, 0.9), transparent 75%),
     url("https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=85");
 }
 
 .va-destination-middleeast {
   background-image:
-    linear-gradient(0deg, rgba(5, 25, 45, 0.9), transparent 75%),
+    linear-gradient(0deg, rgba(5, 45, 70, 0.9), transparent 75%),
     url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=85");
 }
 
@@ -582,7 +590,7 @@
 }
 
 .va-destination-overlay > svg {
-  color: #a8d9ff;
+  color: #a9dce5;
 }
 
 .va-destination-overlay h3 {
@@ -620,7 +628,7 @@
 
 .va-process-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 16px 38px rgba(39, 134, 217, 0.1);
+  box-shadow: 0 16px 38px rgba(50, 150, 173, 0.1);
 }
 
 .va-step-number {
@@ -638,6 +646,7 @@
 
 .va-process-card h3 {
   margin: 21px 0 10px;
+  color: var(--va-navy);
   font-size: 16px;
   font-weight: 800;
 }
@@ -662,7 +671,7 @@
   align-items: flex-start;
   gap: 20px;
   padding: 30px;
-  border: 1px solid rgba(39, 134, 217, 0.2);
+  border: 1px solid var(--va-border);
   border-radius: 14px;
   background: var(--va-soft-blue);
 }
@@ -681,6 +690,7 @@
 
 .va-notice-box h2 {
   margin: 0 0 12px;
+  color: var(--va-navy);
   font-size: 20px;
   font-weight: 850;
 }
@@ -696,7 +706,7 @@
 
 .va-support {
   padding: 55px 0;
-  background: linear-gradient(110deg, #1262a8, #2786d9);
+  background: linear-gradient(110deg, var(--va-navy-deep), var(--va-blue));
 }
 
 .va-support-inner {
@@ -723,7 +733,7 @@
 }
 
 .va-support-content > span {
-  color: #c7e6ff;
+  color: #c5e6ec;
   font-size: 10px;
   font-weight: 850;
   letter-spacing: 1.8px;
@@ -752,7 +762,7 @@
   padding: 0 22px;
   border-radius: 8px;
   background: #fff;
-  color: var(--va-dark-blue);
+  color: var(--va-navy);
   font-size: 13px;
   font-weight: 800;
   white-space: nowrap;
@@ -761,7 +771,7 @@
 
 .va-support-btn:hover {
   transform: translateY(-4px);
-  background: #eaf5ff;
+  background: var(--va-light-blue);
 }
 
 /* TABLET */

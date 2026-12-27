@@ -1,6 +1,8 @@
+
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -25,8 +27,9 @@ import {
   Phone,
 } from "lucide-react";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import PageHero from "@/components/Common/PageHero";
+
 import "./about.css";
 
 const departments = [
@@ -110,7 +113,21 @@ const highlights = [
   "Travel solutions under one roof",
 ];
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 },
+};
+
 export default function AboutPage() {
+  const reduceMotion = useReducedMotion();
+
+  const reveal = reduceMotion
+    ? { initial: false, whileInView: undefined }
+    : {
+        initial: { opacity: 0, y: 30 },
+        whileInView: { opacity: 1, y: 0 },
+      };
+
   return (
     <main className="about-page">
       <PageHero
@@ -119,23 +136,35 @@ export default function AboutPage() {
         description="Travel Paradise Online Pvt. Ltd. aims to make every journey more convenient through thoughtful planning, travel assistance and personalised experiences."
       />
 
-      {/* COMPANY INTRO */}
+      {/* COMPANY INTRODUCTION */}
+
       <section className="about-intro section-padding">
         <div className="container about-intro-grid">
           <motion.div
             className="about-intro-visual"
-            initial={{ opacity: 0, x: -35 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={reduceMotion ? false : { opacity: 0, x: -35 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
             <div className="about-image-main">
+              <Image
+                src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"
+                alt="Beautiful mountain destination for travellers"
+                fill
+                priority
+                sizes="(max-width: 850px) 100vw, 50vw"
+                className="about-intro-image"
+              />
+
               <div className="about-image-overlay" />
+
               <div className="about-image-content">
                 <span>JOURNEYS MADE MEMORABLE</span>
                 <h3>Explore More. Experience More.</h3>
                 <p>Every journey begins with a destination.</p>
               </div>
+
               <div className="about-image-icon">
                 <Compass size={38} />
               </div>
@@ -152,8 +181,8 @@ export default function AboutPage() {
 
           <motion.div
             className="about-intro-content"
-            initial={{ opacity: 0, x: 35 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={reduceMotion ? false : { opacity: 0, x: 35 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
@@ -175,8 +204,8 @@ export default function AboutPage() {
 
             <p>
               From flight bookings and hotel reservations to holiday packages,
-              pilgrimage tours, visa assistance and transportation, our aim is
-              to bring different travel services together in one place.
+              pilgrimage tours, visa assistance and transportation, our aim
+              is to bring different travel services together in one place.
             </p>
 
             <p>
@@ -194,6 +223,7 @@ export default function AboutPage() {
       </section>
 
       {/* COMPANY PROFILE */}
+
       <section className="about-profile section-padding">
         <div className="container">
           <div className="about-section-heading">
@@ -208,42 +238,59 @@ export default function AboutPage() {
           </div>
 
           <div className="about-profile-grid">
-            <div className="about-profile-card">
+            <motion.div
+              className="about-profile-card"
+              {...reveal}
+              transition={{ duration: 0.5 }}
+            >
               <div className="about-profile-icon">
                 <Building2 size={25} />
               </div>
               <span>Registered Company Name</span>
               <h3>Travel Paradise Online Pvt. Ltd.</h3>
-            </div>
+            </motion.div>
 
-            <div className="about-profile-card">
+            <motion.div
+              className="about-profile-card"
+              {...reveal}
+              transition={{ duration: 0.5, delay: 0.08 }}
+            >
               <div className="about-profile-icon">
                 <BriefcaseBusiness size={25} />
               </div>
               <span>Industry</span>
               <h3>Travel & Tourism Services</h3>
-            </div>
+            </motion.div>
 
-            <div className="about-profile-card">
+            <motion.div
+              className="about-profile-card"
+              {...reveal}
+              transition={{ duration: 0.5, delay: 0.16 }}
+            >
               <div className="about-profile-icon">
                 <Globe2 size={25} />
               </div>
               <span>Business Focus</span>
               <h3>Travel Planning & Assistance</h3>
-            </div>
+            </motion.div>
 
-            <div className="about-profile-card">
+            <motion.div
+              className="about-profile-card"
+              {...reveal}
+              transition={{ duration: 0.5, delay: 0.24 }}
+            >
               <div className="about-profile-icon">
                 <HeartHandshake size={25} />
               </div>
               <span>Our Approach</span>
               <h3>Customer-Focused Travel Solutions</h3>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* VISION MISSION */}
+      {/* VISION MISSION VALUES */}
+
       <section className="about-purpose section-padding">
         <div className="container">
           <div className="about-section-heading">
@@ -252,15 +299,15 @@ export default function AboutPage() {
               What Drives <span>Us Forward</span>
             </h2>
             <p>
-              Our values shape the way we approach travel planning and customer
-              relationships.
+              Our values shape the way we approach travel planning and
+              customer relationships.
             </p>
           </div>
 
           <div className="about-purpose-grid">
             <motion.article
               className="about-purpose-card"
-              whileHover={{ y: -8 }}
+              whileHover={reduceMotion ? undefined : { y: -8 }}
             >
               <div className="about-purpose-icon">
                 <Eye size={30} />
@@ -276,7 +323,7 @@ export default function AboutPage() {
 
             <motion.article
               className="about-purpose-card"
-              whileHover={{ y: -8 }}
+              whileHover={reduceMotion ? undefined : { y: -8 }}
             >
               <div className="about-purpose-icon">
                 <Target size={30} />
@@ -292,7 +339,7 @@ export default function AboutPage() {
 
             <motion.article
               className="about-purpose-card"
-              whileHover={{ y: -8 }}
+              whileHover={reduceMotion ? undefined : { y: -8 }}
             >
               <div className="about-purpose-icon">
                 <HeartHandshake size={30} />
@@ -310,12 +357,13 @@ export default function AboutPage() {
       </section>
 
       {/* CHAIRMAN MESSAGE */}
+
       <section className="about-chairman section-padding">
         <div className="container about-chairman-grid">
           <motion.div
             className="about-chairman-visual"
-            initial={{ opacity: 0, scale: 0.94 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.65 }}
           >
@@ -323,14 +371,13 @@ export default function AboutPage() {
               <Users size={65} />
               <span>Chairman's Photograph</span>
             </div>
-
             <div className="chairman-design-circle" />
           </motion.div>
 
           <motion.div
             className="about-chairman-content"
-            initial={{ opacity: 0, x: 35 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={reduceMotion ? false : { opacity: 0, x: 35 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
@@ -367,6 +414,7 @@ export default function AboutPage() {
       </section>
 
       {/* COMPANY DEPARTMENTS */}
+
       <section className="about-departments section-padding">
         <div className="container">
           <div className="about-section-heading">
@@ -389,18 +437,18 @@ export default function AboutPage() {
                 <motion.article
                   className="about-department-card"
                   key={department.title}
-                  initial={{ opacity: 0, y: 25 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 25 }}
+                  whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.07 }}
-                  whileHover={{ y: -7 }}
+                  whileHover={reduceMotion ? undefined : { y: -7 }}
                 >
                   <div className="about-department-icon">
                     <Icon size={25} />
                   </div>
 
                   <span className="department-number">
-                    0{index + 1}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
 
                   <h3>{department.title}</h3>
@@ -412,7 +460,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* SERVICES */}
+      {/* TRAVEL SERVICES */}
+
       <section className="about-services section-padding">
         <div className="container">
           <div className="about-section-heading">
@@ -434,8 +483,8 @@ export default function AboutPage() {
                 <motion.div
                   className="about-service-card"
                   key={service.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+                  whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: index * 0.06 }}
                 >
@@ -459,11 +508,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* WHY CHOOSE US */}
+      {/* WHY CHOOSE TRAVEL PARADISE */}
+
       <section className="about-why section-padding">
         <div className="container about-why-grid">
-          <div className="about-why-content">
+          <motion.div
+            className="about-why-content"
+            initial={reduceMotion ? false : { opacity: 0, x: -30 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.65 }}
+          >
             <span className="about-eyebrow">WHY TRAVEL PARADISE</span>
+
             <h2>
               Making Every Step of Your <span>Journey Easier</span>
             </h2>
@@ -486,9 +543,25 @@ export default function AboutPage() {
               Plan Your Journey
               <ArrowUpRight size={18} />
             </Link>
-          </div>
+          </motion.div>
 
-          <div className="about-why-visual">
+          <motion.div
+            className="about-why-visual"
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.95 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <Image
+              src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+              alt="Beautiful scenic travel destination"
+              fill
+              sizes="(max-width: 850px) 100vw, 45vw"
+              className="about-why-image"
+            />
+
+            <div className="about-why-image-overlay" />
+
             <div className="about-why-card">
               <Compass size={54} />
               <span>YOUR NEXT ADVENTURE</span>
@@ -501,13 +574,15 @@ export default function AboutPage() {
                 Explore Destinations <ArrowRight size={17} />
               </Link>
             </div>
+
             <div className="about-why-orbit orbit-one" />
             <div className="about-why-orbit orbit-two" />
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* LOCATION */}
+      {/* COMPANY LOCATION */}
+
       <section className="about-location section-padding">
         <div className="container">
           <div className="about-section-heading">
@@ -572,6 +647,7 @@ export default function AboutPage() {
       </section>
 
       {/* FINAL CTA */}
+
       <section className="about-final-cta">
         <div className="container about-final-inner">
           <div>

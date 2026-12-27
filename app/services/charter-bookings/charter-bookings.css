@@ -1,15 +1,38 @@
 
-.charter-page {
-  --charter-green: #0e5a46;
-  --charter-dark: #083d31;
-  --charter-light: #d9efb0;
-  --charter-cream: #f7f8f3;
-  --charter-text: #10251f;
-  --charter-muted: #687872;
-  --charter-line: #e4eae5;
+/* =====================================================
+   TRAVEL PARADISE ONLINE
+   CHARTER BOOKINGS - COMPLETE RESPONSIVE CSS
 
-  color: var(--charter-text);
+   Official Brand Colours:
+   Teal Blue  : #3296AD
+   Dark Navy  : #073B5A
+   Light Blue : #EAF4F7
+   Grey       : #898989
+   White      : #FFFFFF
+===================================================== */
+
+.charter-page {
+  --charter-primary: #3296ad;
+  --charter-primary-dark: #247e96;
+  --charter-navy: #073b5a;
+  --charter-navy-deep: #052d46;
+  --charter-light: #eaf4f7;
+  --charter-light-soft: #f4f9fb;
+  --charter-white: #ffffff;
+  --charter-text: #263f4e;
+  --charter-muted: #898989;
+  --charter-line: #dce9ed;
+
+  width: 100%;
   overflow: hidden;
+  color: var(--charter-text);
+  background: var(--charter-white);
+}
+
+.charter-page *,
+.charter-page *::before,
+.charter-page *::after {
+  box-sizing: border-box;
 }
 
 .charter-page .container {
@@ -18,18 +41,23 @@
 }
 
 .charter-section {
+  position: relative;
   padding: 95px 0;
 }
+
+/* =====================================================
+   COMMON SECTION HEADINGS
+===================================================== */
 
 .charter-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: var(--charter-green);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
   margin-bottom: 20px;
+  color: var(--charter-primary-dark);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 2px;
 }
 
 .charter-section-heading {
@@ -40,16 +68,17 @@
 
 .charter-section-heading h2,
 .charter-intro-content h2 {
+  margin: 0 0 17px;
+  color: var(--charter-navy);
   font-size: clamp(32px, 4vw, 47px);
   line-height: 1.16;
   letter-spacing: -1.6px;
-  font-weight: 800;
-  margin: 0 0 17px;
+  font-weight: 850;
 }
 
 .charter-section-heading h2 span,
 .charter-intro-content h2 span {
-  color: var(--charter-green);
+  color: var(--charter-primary);
 }
 
 .charter-section-heading > p {
@@ -57,13 +86,15 @@
   margin: auto;
   color: var(--charter-muted);
   font-size: 14px;
-  line-height: 1.85;
+  line-height: 1.9;
 }
 
-/* INTRO */
+/* =====================================================
+   INTRO SECTION
+===================================================== */
 
 .charter-intro {
-  background: #fff;
+  background: #ffffff;
 }
 
 .charter-intro-grid {
@@ -73,16 +104,20 @@
   gap: 75px;
 }
 
+.charter-intro-content {
+  min-width: 0;
+}
+
 .charter-intro-content > p {
+  margin: 0 0 17px;
   color: var(--charter-muted);
   font-size: 14px;
-  line-height: 1.9;
-  margin: 0 0 17px;
+  line-height: 1.95;
 }
 
 .charter-check-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin: 28px 0;
 }
@@ -91,37 +126,57 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  color: var(--charter-navy);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 750;
 }
 
 .charter-check-list svg {
   flex-shrink: 0;
-  color: var(--charter-green);
+  color: var(--charter-primary);
 }
 
+/* =====================================================
+   PRIMARY BUTTON
+===================================================== */
+
 .charter-primary-btn {
+  min-height: 51px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 15px 23px;
+  padding: 15px 25px;
+  border: 1px solid var(--charter-primary);
   border-radius: 9px;
-  background: var(--charter-green);
-  color: #fff;
+  background: var(--charter-primary);
+  color: #ffffff;
   text-decoration: none;
   font-size: 13px;
-  font-weight: 800;
-  transition: 0.3s ease;
+  font-weight: 850;
+  box-shadow: 0 9px 23px rgba(50, 150, 173, 0.2);
+  transition: all 0.3s ease;
 }
 
 .charter-primary-btn:hover {
-  background: var(--charter-dark);
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(8, 61, 49, 0.16);
+  background: var(--charter-navy);
+  border-color: var(--charter-navy);
+  color: #ffffff;
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(7, 59, 90, 0.2);
 }
 
-/* VISUAL */
+.charter-primary-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.charter-primary-btn:hover svg {
+  transform: translate(4px, -3px);
+}
+
+/* =====================================================
+   CHARTER VISUAL
+===================================================== */
 
 .charter-visual {
   position: relative;
@@ -129,14 +184,21 @@
   display: grid;
   place-items: center;
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 25px;
   background:
     radial-gradient(
       circle at 75% 20%,
-      rgba(217, 239, 176, 0.25),
-      transparent 30%
+      rgba(50, 150, 173, 0.42),
+      transparent 34%
     ),
-    linear-gradient(145deg, #176b53, #083d31);
+    linear-gradient(
+      145deg,
+      #12617c,
+      #073b5a 60%,
+      #052d46
+    );
+  box-shadow: 0 25px 55px rgba(7, 59, 90, 0.16);
 }
 
 .charter-visual-content {
@@ -144,7 +206,7 @@
   z-index: 2;
   width: 100%;
   padding: 40px;
-  color: #fff;
+  color: #ffffff;
   text-align: center;
 }
 
@@ -154,30 +216,46 @@
   display: grid;
   place-items: center;
   margin: 0 auto 28px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 35px;
-  color: var(--charter-light);
-  background: rgba(255, 255, 255, 0.09);
+  color: #a8e7f1;
+  background: rgba(50, 150, 173, 0.28);
+  box-shadow:
+    inset 0 0 25px rgba(255, 255, 255, 0.07),
+    0 15px 35px rgba(0, 0, 0, 0.14);
   transform: rotate(-5deg);
+  transition: all 0.4s ease;
+}
+
+.charter-visual:hover .charter-plane-icon {
+  transform: rotate(0deg) translateY(-6px);
+  background: rgba(50, 150, 173, 0.42);
 }
 
 .charter-visual-content > span {
-  color: var(--charter-light);
+  color: #9de1ed;
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 850;
   letter-spacing: 2px;
 }
 
 .charter-visual-content h3 {
-  font-size: 30px;
   margin: 13px 0;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 850;
+  line-height: 1.25;
 }
 
 .charter-visual-content > p {
-  color: rgba(255, 255, 255, 0.72);
+  max-width: 390px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.78);
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.8;
 }
+
+/* Route Decoration */
 
 .charter-route {
   display: flex;
@@ -192,33 +270,39 @@
   height: 39px;
   display: grid;
   place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 50%;
-  color: var(--charter-dark);
-  background: var(--charter-light);
+  color: var(--charter-navy);
+  background: #a8e7f1;
 }
 
 .charter-route > span {
   width: 55px;
   height: 1px;
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.45);
 }
+
+/* Decorative Orbits */
 
 .charter-orbit {
   position: absolute;
-  width: 320px;
-  height: 320px;
   top: -130px;
   right: -100px;
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 50%;
+  pointer-events: none;
 }
 
 .charter-orbit-two {
-  width: 220px;
-  height: 220px;
   top: -80px;
   right: -50px;
+  width: 220px;
+  height: 220px;
 }
+
+/* Floating Card */
 
 .charter-floating-card {
   position: absolute;
@@ -229,10 +313,16 @@
   align-items: center;
   gap: 12px;
   padding: 14px 18px;
+  border: 1px solid var(--charter-line);
   border-radius: 13px;
-  background: #fff;
-  color: var(--charter-green);
+  background: #ffffff;
+  color: var(--charter-primary);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.charter-floating-card:hover {
+  transform: translateY(-4px);
 }
 
 .charter-floating-icon {
@@ -246,48 +336,78 @@
 }
 
 .charter-floating-card strong {
+  color: var(--charter-navy);
   font-size: 12px;
-  color: var(--charter-text);
+  font-weight: 850;
 }
 
 .charter-floating-card span {
-  font-size: 10px;
-  color: var(--charter-muted);
   margin-top: 4px;
+  color: var(--charter-muted);
+  font-size: 10px;
 }
 
-/* SERVICES */
+/* =====================================================
+   CHARTER SERVICES
+===================================================== */
 
 .charter-services {
-  background: var(--charter-cream);
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(50, 150, 173, 0.06),
+      transparent 30%
+    ),
+    var(--charter-light-soft);
 }
 
 .charter-services-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 23px;
 }
 
 .charter-service-card {
   position: relative;
+  min-width: 0;
   padding: 32px;
+  overflow: hidden;
   border: 1px solid var(--charter-line);
   border-radius: 18px;
-  background: #fff;
-  transition: 0.3s ease;
+  background: #ffffff;
+  box-shadow: 0 5px 20px rgba(7, 59, 90, 0.025);
+  transition: all 0.35s ease;
+}
+
+.charter-service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--charter-primary);
+  transition: width 0.35s ease;
 }
 
 .charter-service-card:hover {
-  box-shadow: 0 18px 42px rgba(8, 61, 49, 0.09);
+  transform: translateY(-7px);
+  border-color: rgba(50, 150, 173, 0.45);
+  box-shadow: 0 18px 42px rgba(7, 59, 90, 0.09);
+}
+
+.charter-service-card:hover::before {
+  width: 100%;
 }
 
 .charter-service-number {
   position: absolute;
   top: 19px;
   right: 24px;
-  color: #e8eee8;
+  color: #e6f0f3;
   font-size: 43px;
   font-weight: 900;
+  line-height: 1;
 }
 
 .charter-service-icon {
@@ -296,61 +416,79 @@
   display: grid;
   place-items: center;
   margin-bottom: 23px;
+  border: 1px solid #dcecf0;
   border-radius: 16px;
-  color: var(--charter-green);
-  background: #e8f2e5;
+  color: var(--charter-primary-dark);
+  background: var(--charter-light);
+  transition: all 0.3s ease;
+}
+
+.charter-service-card:hover .charter-service-icon {
+  color: #ffffff;
+  background: var(--charter-primary);
+  transform: translateY(-3px);
 }
 
 .charter-service-card h3 {
-  font-size: 21px;
   margin: 0 0 12px;
+  color: var(--charter-navy);
+  font-size: 21px;
+  font-weight: 850;
+  line-height: 1.35;
 }
 
 .charter-service-card p {
   min-height: 54px;
+  margin: 0;
   color: var(--charter-muted);
   font-size: 13px;
-  line-height: 1.8;
+  line-height: 1.85;
 }
 
 .charter-service-card > a {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  margin-top: 12px;
-  color: var(--charter-green);
+  margin-top: 18px;
+  color: var(--charter-primary-dark);
   text-decoration: none;
   font-size: 13px;
-  font-weight: 800;
-  transition: gap 0.2s ease;
+  font-weight: 850;
+  transition: all 0.25s ease;
 }
 
 .charter-service-card > a:hover {
   gap: 15px;
+  color: var(--charter-navy);
 }
 
-/* BENEFITS */
+/* =====================================================
+   BENEFITS
+===================================================== */
 
 .charter-benefits {
-  background: #fff;
+  background: #ffffff;
 }
 
 .charter-benefits-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
 }
 
 .charter-benefit-card {
+  min-width: 0;
   padding: 26px 22px;
   border: 1px solid var(--charter-line);
   border-radius: 16px;
-  transition: 0.3s ease;
+  background: #ffffff;
+  transition: all 0.3s ease;
 }
 
 .charter-benefit-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 15px 35px rgba(8, 61, 49, 0.08);
+  border-color: rgba(50, 150, 173, 0.4);
+  box-shadow: 0 15px 35px rgba(7, 59, 90, 0.08);
 }
 
 .charter-benefit-icon {
@@ -359,37 +497,43 @@
   display: grid;
   place-items: center;
   margin-bottom: 20px;
+  border: 1px solid #dcecf0;
   border-radius: 14px;
-  color: var(--charter-green);
+  color: var(--charter-primary-dark);
   background: var(--charter-light);
 }
 
 .charter-benefit-card h3 {
-  font-size: 15px;
   margin: 0 0 10px;
+  color: var(--charter-navy);
+  font-size: 15px;
+  font-weight: 850;
 }
 
 .charter-benefit-card p {
+  margin: 0;
   color: var(--charter-muted);
   font-size: 12px;
-  line-height: 1.8;
-  margin: 0;
+  line-height: 1.85;
 }
 
-/* PROCESS */
+/* =====================================================
+   BOOKING PROCESS
+===================================================== */
 
 .charter-process {
-  background: var(--charter-cream);
+  background: var(--charter-light-soft);
 }
 
 .charter-steps-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
 }
 
 .charter-step {
   position: relative;
+  min-width: 0;
   padding-top: 10px;
 }
 
@@ -399,11 +543,13 @@
   display: grid;
   place-items: center;
   margin-bottom: 25px;
+  border: 1px solid #d0e7ed;
   border-radius: 50%;
-  color: var(--charter-dark);
-  background: var(--charter-light);
+  color: var(--charter-primary-dark);
+  background: #ffffff;
   font-size: 17px;
   font-weight: 900;
+  box-shadow: 0 6px 18px rgba(7, 59, 90, 0.06);
 }
 
 .charter-step-connector {
@@ -412,26 +558,32 @@
   left: 75px;
   width: calc(100% - 55px);
   height: 1px;
-  background: #cbd9ca;
+  background: #c7dfe6;
 }
 
 .charter-step h3 {
-  font-size: 16px;
   margin: 0 0 10px;
+  color: var(--charter-navy);
+  font-size: 16px;
+  font-weight: 850;
 }
 
 .charter-step p {
+  margin: 0;
   color: var(--charter-muted);
   font-size: 12px;
-  line-height: 1.8;
-  margin: 0;
+  line-height: 1.85;
 }
 
-/* INFORMATION */
+/* =====================================================
+   IMPORTANT INFORMATION
+===================================================== */
 
 .charter-information {
   padding: 35px 0;
-  background: #eaf3e6;
+  border-top: 1px solid var(--charter-line);
+  border-bottom: 1px solid var(--charter-line);
+  background: var(--charter-light);
 }
 
 .charter-info-inner {
@@ -441,41 +593,46 @@
 }
 
 .charter-info-icon {
-  flex-shrink: 0;
   width: 53px;
   height: 53px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
+  border: 1px solid #d4e8ee;
   border-radius: 14px;
-  color: var(--charter-green);
-  background: var(--charter-light);
+  color: var(--charter-primary-dark);
+  background: #ffffff;
 }
 
 .charter-info-inner h3 {
-  font-size: 16px;
   margin: 0 0 8px;
+  color: var(--charter-navy);
+  font-size: 16px;
+  font-weight: 850;
 }
 
 .charter-info-inner p {
+  margin: 0;
   color: var(--charter-muted);
   font-size: 12px;
-  line-height: 1.8;
-  margin: 0;
+  line-height: 1.9;
 }
 
-/* TABLET */
+/* =====================================================
+   TABLET AND LAPTOP
+===================================================== */
 
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .charter-intro-grid {
     gap: 40px;
   }
 
   .charter-benefits-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .charter-steps-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 35px;
   }
 
@@ -484,7 +641,40 @@
   }
 }
 
-/* MOBILE */
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+  .charter-section {
+    padding: 75px 0;
+  }
+
+  .charter-intro-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .charter-visual {
+    min-height: 410px;
+  }
+
+  .charter-visual-content {
+    padding: 25px;
+  }
+
+  .charter-service-card {
+    padding: 26px;
+  }
+
+  .charter-section-heading {
+    margin-bottom: 42px;
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
 
 @media (max-width: 700px) {
   .charter-page .container {
@@ -492,17 +682,17 @@
   }
 
   .charter-section {
-    padding: 65px 0;
+    padding: 62px 0;
   }
 
   .charter-intro-grid {
     grid-template-columns: 1fr;
-    gap: 38px;
+    gap: 35px;
   }
 
   .charter-intro-content h2,
   .charter-section-heading h2 {
-    font-size: 33px;
+    font-size: clamp(29px, 7vw, 35px);
     letter-spacing: -1px;
   }
 
@@ -510,46 +700,88 @@
     font-size: 13px;
   }
 
+  .charter-section-heading {
+    margin-bottom: 35px;
+  }
+
+  .charter-section-heading > p {
+    font-size: 13px;
+  }
+
   .charter-check-list {
     grid-template-columns: 1fr;
     gap: 14px;
+    margin: 23px 0;
+  }
+
+  .charter-check-list > div {
+    font-size: 13px;
+  }
+
+  .charter-primary-btn {
+    width: 100%;
+    min-height: 52px;
   }
 
   .charter-visual {
-    min-height: 370px;
+    min-height: 390px;
+    border-radius: 19px;
   }
 
   .charter-visual-content {
-    padding: 25px;
+    padding: 25px 20px;
   }
 
   .charter-plane-icon {
     width: 100px;
     height: 100px;
+    margin-bottom: 23px;
+    border-radius: 27px;
   }
 
   .charter-plane-icon svg {
     width: 60px;
+    height: 60px;
   }
 
   .charter-visual-content h3 {
     font-size: 24px;
   }
 
+  .charter-visual-content > p {
+    font-size: 12px;
+  }
+
+  .charter-route {
+    gap: 9px;
+    margin-top: 22px;
+  }
+
+  .charter-route > span {
+    width: 35px;
+  }
+
   .charter-floating-card {
     right: 12px;
     bottom: 12px;
-    padding: 11px 13px;
+    gap: 9px;
+    padding: 10px 13px;
   }
 
   .charter-services-grid,
   .charter-benefits-grid,
   .charter-steps-grid {
     grid-template-columns: 1fr;
+    gap: 17px;
   }
 
   .charter-service-card {
-    padding: 26px;
+    padding: 25px;
+    border-radius: 15px;
+  }
+
+  .charter-service-card h3 {
+    font-size: 19px;
   }
 
   .charter-service-card p {
@@ -560,6 +792,10 @@
     padding: 23px;
   }
 
+  .charter-benefit-card h3 {
+    font-size: 16px;
+  }
+
   .charter-step {
     padding-left: 5px;
   }
@@ -568,20 +804,39 @@
     margin-bottom: 17px;
   }
 
+  .charter-step h3 {
+    font-size: 16px;
+  }
+
   .charter-info-inner {
     gap: 13px;
+  }
+
+  .charter-info-icon {
+    width: 45px;
+    height: 45px;
   }
 
   .charter-info-inner h3 {
     font-size: 15px;
   }
+
+  .charter-info-inner p {
+    font-size: 12px;
+  }
 }
 
-/* SMALL MOBILE */
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
 
-@media (max-width: 380px) {
+@media (max-width: 420px) {
   .charter-page .container {
-    width: calc(100% - 26px);
+    width: calc(100% - 28px);
+  }
+
+  .charter-section {
+    padding: 52px 0;
   }
 
   .charter-intro-content h2,
@@ -590,22 +845,97 @@
   }
 
   .charter-visual {
-    min-height: 340px;
+    min-height: 350px;
+  }
+
+  .charter-visual-content {
+    padding: 20px 15px;
   }
 
   .charter-visual-content h3 {
     font-size: 21px;
   }
+
+  .charter-visual-content > span {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .charter-floating-card {
+    right: 9px;
+    bottom: 9px;
+    padding: 9px 11px;
+  }
+
+  .charter-floating-card strong {
+    font-size: 11px;
+  }
+
+  .charter-floating-card span {
+    font-size: 9px;
+  }
+
+  .charter-service-card {
+    padding: 22px;
+  }
+
+  .charter-service-number {
+    top: 16px;
+    right: 18px;
+    font-size: 36px;
+  }
+
+  .charter-info-inner {
+    align-items: flex-start;
+  }
 }
 
-/* ACCESSIBILITY */
+/* =====================================================
+   EXTRA SMALL MOBILE
+===================================================== */
+
+@media (max-width: 350px) {
+  .charter-page .container {
+    width: calc(100% - 24px);
+  }
+
+  .charter-intro-content h2,
+  .charter-section-heading h2 {
+    font-size: 26px;
+  }
+
+  .charter-visual {
+    min-height: 325px;
+  }
+
+  .charter-visual-content {
+    padding: 18px 12px;
+  }
+
+  .charter-visual-content h3 {
+    font-size: 19px;
+  }
+
+  .charter-plane-icon {
+    width: 85px;
+    height: 85px;
+  }
+
+  .charter-service-card {
+    padding: 19px;
+  }
+}
+
+/* =====================================================
+   ACCESSIBILITY - REDUCED MOTION
+===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .charter-page *,
   .charter-page *::before,
   .charter-page *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }

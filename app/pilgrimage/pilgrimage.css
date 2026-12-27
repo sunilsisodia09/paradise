@@ -1,0 +1,572 @@
+
+/* =========================================
+   PILGRIMAGE PAGE
+========================================= */
+
+.pilgrimage-page {
+  --pil-primary: #3296ad;
+  --pil-primary-dark: #247e96;
+  --pil-navy: #073b5a;
+  --pil-deep: #052d46;
+  --pil-light: #eaf4f7;
+  --pil-soft: #f4f9fb;
+  --pil-text: #263f4e;
+  --pil-muted: #758691;
+  --pil-border: #dce9ed;
+
+  width: 100%;
+  overflow: hidden;
+  color: var(--pil-text);
+  background: #fff;
+}
+
+.pilgrimage-container {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* =========================================
+   MAIN SECTION
+========================================= */
+
+.pilgrimage-section {
+  position: relative;
+  padding: 90px 0 100px;
+  background:
+    radial-gradient(
+      circle at 5% 10%,
+      rgba(50, 150, 173, 0.07),
+      transparent 30%
+    ),
+    var(--pil-soft);
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.pilgrimage-heading {
+  max-width: 720px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.pilgrimage-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 9px 15px;
+  border: 1px solid rgba(50, 150, 173, 0.2);
+  border-radius: 50px;
+  background: rgba(50, 150, 173, 0.08);
+  color: var(--pil-primary-dark);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.pilgrimage-eyebrow svg {
+  flex-shrink: 0;
+}
+
+.pilgrimage-heading h2 {
+  margin: 19px 0 13px;
+  color: var(--pil-navy);
+  font-size: clamp(32px, 4vw, 45px);
+  font-weight: 800;
+  line-height: 1.17;
+  letter-spacing: -1.5px;
+}
+
+.pilgrimage-heading h2 span {
+  display: inline;
+  color: var(--pil-primary);
+}
+
+.pilgrimage-heading > p {
+  max-width: 590px;
+  margin: 0 auto;
+  color: var(--pil-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   DESTINATION GRID
+========================================= */
+
+.pilgrimage-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* =========================================
+   DESTINATION CARD
+========================================= */
+
+.pilgrimage-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--pil-border);
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(7, 59, 90, 0.045);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.pilgrimage-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(50, 150, 173, 0.55);
+  box-shadow: 0 22px 45px rgba(7, 59, 90, 0.12);
+}
+
+/* =========================================
+   CARD IMAGE
+========================================= */
+
+.pilgrimage-card-image {
+  position: relative;
+  width: 100%;
+  height: 235px;
+  overflow: hidden;
+  background: var(--pil-light);
+}
+
+.pilgrimage-card-image img {
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.pilgrimage-card:hover .pilgrimage-card-image img {
+  transform: scale(1.09);
+}
+
+.pilgrimage-image-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 45, 70, 0.16) 0%,
+    transparent 35%,
+    rgba(5, 45, 70, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+/* Image Number */
+
+.pilgrimage-number {
+  position: absolute;
+  z-index: 2;
+  top: 15px;
+  left: 15px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background: rgba(5, 45, 70, 0.42);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Image Location */
+
+.pilgrimage-location {
+  position: absolute;
+  z-index: 2;
+  left: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.pilgrimage-location svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.pilgrimage-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px 19px 19px;
+}
+
+.pilgrimage-card-category {
+  display: inline-block;
+  color: var(--pil-primary-dark);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.pilgrimage-card-content h3 {
+  margin: 12px 0 5px;
+  color: var(--pil-navy);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.4px;
+}
+
+.pilgrimage-card-content h4 {
+  margin: 0 0 12px;
+  color: var(--pil-primary-dark);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.pilgrimage-card-content > p {
+  flex: 1;
+  margin: 0;
+  color: var(--pil-muted);
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+/* =========================================
+   EXPLORE BUTTON
+========================================= */
+
+.pilgrimage-explore-btn {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 13px 15px;
+  border: 1px solid var(--pil-primary);
+  border-radius: 8px;
+  background: var(--pil-primary);
+  color: #fff;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 800;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.pilgrimage-explore-btn svg {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.pilgrimage-explore-btn:hover {
+  border-color: var(--pil-navy);
+  background: var(--pil-navy);
+  transform: translateY(-2px);
+}
+
+.pilgrimage-explore-btn:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* =========================================
+   BOTTOM BOOKING CTA
+========================================= */
+
+.pilgrimage-bottom {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 55px;
+  padding: 32px 38px;
+  overflow: hidden;
+  border: 1px solid rgba(50, 150, 173, 0.2);
+  border-radius: 15px;
+  background: linear-gradient(
+    110deg,
+    #eaf4f7 0%,
+    #f7fbfc 55%,
+    #e5f2f5 100%
+  );
+}
+
+.pilgrimage-bottom > div {
+  position: relative;
+  z-index: 1;
+}
+
+.pilgrimage-bottom h3 {
+  margin: 0 0 8px;
+  color: var(--pil-navy);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.pilgrimage-bottom p {
+  margin: 0;
+  color: var(--pil-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.pilgrimage-bottom-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 22px;
+  border-radius: 8px;
+  background: var(--pil-navy);
+  color: #fff;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 800;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.pilgrimage-bottom-btn:hover {
+  background: var(--pil-primary);
+  transform: translateY(-3px);
+}
+
+.pilgrimage-bottom-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.pilgrimage-bottom-btn:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* =========================================
+   LARGE LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+  .pilgrimage-container {
+    width: min(1100px, calc(100% - 40px));
+  }
+
+  .pilgrimage-grid {
+    gap: 17px;
+  }
+
+  .pilgrimage-card-image {
+    height: 210px;
+  }
+
+  .pilgrimage-card-content {
+    padding: 19px 15px 16px;
+  }
+
+  .pilgrimage-card-content h3 {
+    font-size: 18px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .pilgrimage-section {
+    padding: 75px 0 80px;
+  }
+
+  .pilgrimage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .pilgrimage-card-image {
+    height: 260px;
+  }
+
+  .pilgrimage-card-content {
+    padding: 23px 20px 20px;
+  }
+
+  .pilgrimage-card-content h3 {
+    font-size: 21px;
+  }
+
+  .pilgrimage-card-content > p {
+    font-size: 13px;
+  }
+
+  .pilgrimage-bottom {
+    padding: 28px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .pilgrimage-container {
+    width: calc(100% - 32px);
+  }
+
+  .pilgrimage-section {
+    padding: 55px 0 65px;
+  }
+
+  .pilgrimage-heading {
+    margin-bottom: 30px;
+  }
+
+  .pilgrimage-eyebrow {
+    padding: 8px 12px;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+
+  .pilgrimage-heading h2 {
+    margin: 16px 0 12px;
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+
+  .pilgrimage-heading > p {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .pilgrimage-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .pilgrimage-card {
+    border-radius: 14px;
+  }
+
+  .pilgrimage-card-image {
+    height: 245px;
+  }
+
+  .pilgrimage-number {
+    width: 39px;
+    height: 39px;
+  }
+
+  .pilgrimage-card-content {
+    padding: 21px 19px 19px;
+  }
+
+  .pilgrimage-card-content h3 {
+    font-size: 21px;
+  }
+
+  .pilgrimage-card-content h4 {
+    font-size: 11px;
+  }
+
+  .pilgrimage-card-content > p {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .pilgrimage-explore-btn {
+    margin-top: 17px;
+    padding: 14px 15px;
+    font-size: 12px;
+  }
+
+  .pilgrimage-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin-top: 35px;
+    padding: 25px 20px;
+    border-radius: 12px;
+  }
+
+  .pilgrimage-bottom h3 {
+    font-size: 19px;
+    line-height: 1.4;
+  }
+
+  .pilgrimage-bottom p {
+    font-size: 12px;
+  }
+
+  .pilgrimage-bottom-btn {
+    width: 100%;
+    padding: 15px 18px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .pilgrimage-container {
+    width: calc(100% - 24px);
+  }
+
+  .pilgrimage-heading h2 {
+    font-size: 28px;
+  }
+
+  .pilgrimage-card-image {
+    height: 215px;
+  }
+
+  .pilgrimage-card-content {
+    padding: 18px 15px;
+  }
+
+  .pilgrimage-card-content h3 {
+    font-size: 19px;
+  }
+
+  .pilgrimage-bottom {
+    padding: 22px 16px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .pilgrimage-page *,
+  .pilgrimage-page *::before,
+  .pilgrimage-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

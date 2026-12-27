@@ -1,68 +1,83 @@
 
-/* ==========================================
-   TRAVEL PARADISE - PREMIUM FOOTER
-   Navy | Sky Blue | White | Black
-========================================== */
+/* =====================================================
+   TRAVEL PARADISE ONLINE - COMPLETE FOOTER CSS
+   Official Brand Theme:
+   Teal Blue | Deep Navy | Grey | White
+===================================================== */
 
 .tp-footer {
-  --tp-navy: #102b46;
-  --tp-blue: #1689df;
-  --tp-light-blue: #eaf5ff;
+  --tp-teal: #3296ad;
+  --tp-teal-dark: #247e96;
+  --tp-navy: #073b5a;
+  --tp-navy-deep: #052d46;
+  --tp-grey: #898989;
+  --tp-text: #536775;
+  --tp-light: #eaf4f7;
+  --tp-border: #d9e8ed;
   --tp-white: #ffffff;
-  --tp-black: #101820;
-  --tp-text: #526477;
-  --tp-border: #e2ebf3;
 
-  width: 100%;
   position: relative;
+  width: 100%;
   overflow: hidden;
   background: var(--tp-white);
-  color: var(--tp-black);
+  color: var(--tp-navy);
   font-family: inherit;
 }
 
-/* ==========================================
-   TOP CTA
-========================================== */
+/* =====================================================
+   TOP CALL TO ACTION
+===================================================== */
 
 .tp-footer-cta {
   position: relative;
-  padding: 65px 6%;
+  padding: 75px 6%;
   overflow: hidden;
-  background: linear-gradient(115deg, #e5f3ff 0%, #f5faff 55%, #d5ebff 100%);
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(50, 150, 173, 0.17),
+      transparent 30%
+    ),
+    linear-gradient(
+      120deg,
+      #eaf4f7 0%,
+      #ffffff 55%,
+      #e3f0f4 100%
+    );
 }
 
-.tp-footer-cta::before {
-  content: "";
-  position: absolute;
-  width: 430px;
-  height: 430px;
-  border: 1px solid rgba(22, 137, 223, 0.16);
-  border-radius: 50%;
-  right: -100px;
-  top: -230px;
-}
-
+.tp-footer-cta::before,
 .tp-footer-cta::after {
   content: "";
   position: absolute;
+  border: 1px solid rgba(50, 150, 173, 0.16);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.tp-footer-cta::before {
+  width: 420px;
+  height: 420px;
+  right: -110px;
+  top: -240px;
+}
+
+.tp-footer-cta::after {
   width: 300px;
   height: 300px;
-  border: 1px solid rgba(22, 137, 223, 0.13);
-  border-radius: 50%;
-  right: -35px;
-  top: -165px;
+  right: -50px;
+  top: -180px;
 }
 
 .tp-footer-cta-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: 1450px;
-  margin: auto;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 35px;
+  gap: 40px;
 }
 
 .tp-footer-cta-copy {
@@ -73,62 +88,65 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: var(--tp-blue);
+  margin-bottom: 20px;
+  color: var(--tp-teal-dark);
   font-size: 12px;
   font-weight: 850;
   letter-spacing: 2px;
-  margin-bottom: 17px;
 }
 
 .tp-footer-eyebrow svg {
-  animation: tpFooterCompass 8s linear infinite;
+  animation: tpFooterCompass 9s linear infinite;
 }
 
 .tp-footer-cta h2 {
   margin: 0;
   color: var(--tp-navy);
-  font-size: clamp(36px, 4.5vw, 58px);
+  font-size: clamp(36px, 4.5vw, 59px);
+  line-height: 1.13;
   font-weight: 850;
-  line-height: 1.12;
   letter-spacing: -1.8px;
 }
 
 .tp-footer-cta h2 span {
-  color: var(--tp-blue);
+  color: var(--tp-teal);
 }
 
 .tp-footer-cta-copy p {
-  max-width: 570px;
-  margin: 18px 0 0;
-  color: #536a7e;
+  max-width: 560px;
+  margin: 20px 0 0;
+  color: var(--tp-grey);
   font-size: 15px;
-  line-height: 1.8;
+  line-height: 1.85;
 }
 
 .tp-footer-cta-button {
+  position: relative;
+  z-index: 3;
   flex-shrink: 0;
+  min-height: 57px;
+  padding: 0 29px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  min-height: 58px;
-  padding: 0 30px;
+  border: 1px solid var(--tp-teal);
   border-radius: 8px;
-  background: var(--tp-navy);
-  border: 1px solid var(--tp-navy);
-  color: white;
+  background: var(--tp-teal);
+  color: var(--tp-white);
   text-decoration: none;
   font-size: 14px;
   font-weight: 800;
-  box-shadow: 0 10px 25px rgba(16, 43, 70, 0.16);
-  transition: 0.3s ease;
+  box-shadow: 0 10px 25px rgba(50, 150, 173, 0.22);
+  transition: all 0.3s ease;
 }
 
 .tp-footer-cta-button:hover {
-  background: var(--tp-blue);
-  border-color: var(--tp-blue);
+  background: var(--tp-navy);
+  border-color: var(--tp-navy);
+  color: var(--tp-white);
   transform: translateY(-4px);
-  box-shadow: 0 14px 28px rgba(22, 137, 223, 0.22);
+  box-shadow: 0 15px 30px rgba(7, 59, 90, 0.2);
 }
 
 .tp-footer-cta-button svg {
@@ -142,38 +160,46 @@
 .tp-footer-plane-decoration {
   position: absolute;
   z-index: -1;
-  right: 17%;
+  right: 16%;
   top: 5%;
-  color: rgba(22, 137, 223, 0.10);
+  color: rgba(50, 150, 173, 0.11);
   transform: rotate(-12deg);
   animation: tpFooterPlane 5s ease-in-out infinite;
+  pointer-events: none;
 }
 
-/* ==========================================
+/* =====================================================
    MAIN FOOTER
-========================================== */
+===================================================== */
 
 .tp-footer-main {
   position: relative;
-  padding: 70px 6% 25px;
-  background: #ffffff;
+  padding: 75px 6% 25px;
+  background:
+    radial-gradient(
+      ellipse at 5% 0%,
+      rgba(50, 150, 173, 0.08),
+      transparent 35%
+    ),
+    #ffffff;
 }
 
 .tp-footer-container {
+  width: 100%;
   max-width: 1500px;
   margin: 0 auto;
 }
 
 .tp-footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 0.85fr 1fr 1fr 1.3fr;
+  grid-template-columns: 1.55fr 0.85fr 1fr 1fr 1.3fr;
   gap: 35px;
   padding-bottom: 55px;
 }
 
-/* ==========================================
+/* =====================================================
    BRAND / LOGO
-========================================== */
+===================================================== */
 
 .tp-footer-brand-column {
   min-width: 0;
@@ -183,28 +209,36 @@
   display: inline-flex;
   align-items: center;
   gap: 13px;
+  max-width: 100%;
   text-decoration: none;
 }
 
+/* Existing plane icon logo */
+
 .tp-footer-brand-icon {
-  width: 58px;
-  height: 58px;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  border-radius: 14px;
+  background: linear-gradient(
+    145deg,
+    #3296ad,
+    #073b5a
+  );
   color: #ffffff;
-  background: linear-gradient(145deg, #27a2f2, #1262a8);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 15px;
-  box-shadow: 0 8px 20px rgba(22, 137, 223, 0.25);
-  transition: 0.35s ease;
+  box-shadow: 0 8px 20px rgba(7, 59, 90, 0.18);
+  transition: all 0.35s ease;
 }
 
 .tp-footer-brand:hover .tp-footer-brand-icon {
   transform: rotate(-8deg) translateY(-3px);
-  box-shadow: 0 12px 25px rgba(22, 137, 223, 0.32);
+  box-shadow: 0 12px 25px rgba(50, 150, 173, 0.3);
 }
+
+/* Brand name beside icon */
 
 .tp-footer-brand-text {
   display: flex;
@@ -214,18 +248,31 @@
 
 .tp-footer-brand-text strong {
   color: var(--tp-navy);
-  font-size: 23px;
+  font-size: 22px;
   font-weight: 900;
   line-height: 1.1;
-  letter-spacing: -0.8px;
+  letter-spacing: -0.7px;
 }
 
 .tp-footer-brand-text small {
-  color: var(--tp-blue);
-  font-size: 10px;
+  color: var(--tp-grey);
+  font-size: 9px;
   font-weight: 850;
-  letter-spacing: 1.6px;
+  letter-spacing: 1.5px;
 }
+
+/* Actual uploaded logo image, if used */
+
+.tp-footer-logo {
+  display: block;
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* Brand description */
 
 .tp-footer-description {
   max-width: 320px;
@@ -246,18 +293,19 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #40566a;
+  color: #405968;
   font-size: 13px;
   font-weight: 700;
 }
 
 .tp-footer-brand-promise svg {
-  color: var(--tp-blue);
+  flex-shrink: 0;
+  color: var(--tp-teal);
 }
 
-/* ==========================================
-   SOCIAL ICONS
-========================================== */
+/* =====================================================
+   SOCIAL MEDIA
+===================================================== */
 
 .tp-footer-socials {
   display: flex;
@@ -271,23 +319,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 1px solid var(--tp-border);
   border-radius: 10px;
-  border: 1px solid #d8e9f8;
-  background: var(--tp-light-blue);
+  background: var(--tp-light);
   color: var(--tp-navy);
-  transition: 0.3s ease;
+  text-decoration: none;
+  transition: all 0.3s ease;
 }
 
 .tp-footer-socials a:hover {
-  background: var(--tp-blue);
-  border-color: var(--tp-blue);
+  background: var(--tp-teal);
+  border-color: var(--tp-teal);
   color: #ffffff;
   transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(50, 150, 173, 0.2);
 }
 
-/* ==========================================
-   MENU HEADINGS
-========================================== */
+/* =====================================================
+   FOOTER MENU HEADINGS
+===================================================== */
 
 .tp-footer-links-column,
 .tp-footer-contact-column {
@@ -296,7 +346,7 @@
 
 .tp-footer-links-column h3,
 .tp-footer-contact-column h3 {
-  margin: 5px 0 14px;
+  margin: 5px 0 15px;
   color: var(--tp-navy);
   font-size: 17px;
   font-weight: 850;
@@ -304,23 +354,35 @@
 }
 
 .tp-footer-heading-line {
+  position: relative;
   display: block;
   width: 48px;
   height: 3px;
-  margin-bottom: 24px;
+  margin-bottom: 25px;
+  overflow: hidden;
   border-radius: 20px;
-  background: linear-gradient(90deg, var(--tp-blue), #a6d9ff);
-  transition: width 0.3s ease;
+  background: #dcebef;
 }
 
-.tp-footer-links-column:hover .tp-footer-heading-line,
-.tp-footer-contact-column:hover .tp-footer-heading-line {
-  width: 75px;
+.tp-footer-heading-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 25px;
+  border-radius: 20px;
+  background: var(--tp-teal);
+  transition: width 0.35s ease;
 }
 
-/* ==========================================
-   MENU LINKS - INCREASED SIZE
-========================================== */
+.tp-footer-links-column:hover .tp-footer-heading-line::after,
+.tp-footer-contact-column:hover .tp-footer-heading-line::after {
+  width: 100%;
+}
+
+/* =====================================================
+   FOOTER MENU LINKS
+   Larger font and better readability
+===================================================== */
 
 .tp-footer-link-list {
   display: flex;
@@ -330,29 +392,32 @@
 
 .tp-footer-link-list a {
   width: fit-content;
+  max-width: 100%;
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #43576b;
+  color: #526775;
   text-decoration: none;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.55;
   font-weight: 650;
-  transition: color 0.25s ease, transform 0.25s ease;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .tp-footer-link-list a svg {
   width: 14px;
   height: 14px;
   flex-shrink: 0;
-  color: var(--tp-blue);
+  color: var(--tp-teal);
   opacity: 0;
   transform: translateX(-5px);
-  transition: 0.25s ease;
+  transition: all 0.25s ease;
 }
 
 .tp-footer-link-list a:hover {
-  color: var(--tp-blue);
+  color: var(--tp-teal-dark);
   transform: translateX(5px);
 }
 
@@ -361,9 +426,9 @@
   transform: translateX(0);
 }
 
-/* ==========================================
-   CONTACT DETAILS
-========================================== */
+/* =====================================================
+   CONTACT SECTION
+===================================================== */
 
 .tp-footer-contact-list {
   display: flex;
@@ -372,10 +437,10 @@
 }
 
 .tp-footer-contact-item {
+  min-width: 0;
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  min-width: 0;
   color: inherit;
   text-decoration: none;
 }
@@ -387,15 +452,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--tp-blue);
-  background: var(--tp-light-blue);
-  border: 1px solid #d7eafb;
-  border-radius: 11px;
-  transition: 0.3s ease;
+  border: 1px solid var(--tp-border);
+  border-radius: 10px;
+  background: var(--tp-light);
+  color: var(--tp-teal);
+  transition: all 0.3s ease;
 }
 
 .tp-footer-contact-item:hover .tp-footer-contact-icon {
-  background: var(--tp-blue);
+  background: var(--tp-teal);
+  border-color: var(--tp-teal);
   color: #ffffff;
   transform: translateY(-3px);
 }
@@ -408,7 +474,7 @@
 .tp-footer-contact-item small {
   display: block;
   margin-bottom: 6px;
-  color: #7d8c9a;
+  color: var(--tp-grey);
   font-size: 10px;
   font-weight: 850;
   letter-spacing: 1.2px;
@@ -416,7 +482,7 @@
 
 .tp-footer-contact-item p {
   margin: 0;
-  color: #344b60;
+  color: #405968;
   font-size: 13px;
   font-weight: 650;
   line-height: 1.65;
@@ -425,37 +491,39 @@
 }
 
 .tp-footer-contact-item:hover p {
-  color: var(--tp-blue);
+  color: var(--tp-teal-dark);
 }
 
-/* ==========================================
-   WHATSAPP BUTTON
-========================================== */
+/* =====================================================
+   CONTACT / WHATSAPP BUTTON
+===================================================== */
 
 .tp-footer-whatsapp {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
   width: 100%;
   min-height: 49px;
   margin-top: 23px;
   padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--tp-teal);
   border-radius: 8px;
-  background: var(--tp-blue);
+  background: var(--tp-teal);
   color: #ffffff;
-  border: 1px solid var(--tp-blue);
   text-align: center;
   text-decoration: none;
   font-size: 12px;
   font-weight: 800;
-  transition: 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .tp-footer-whatsapp:hover {
   background: var(--tp-navy);
   border-color: var(--tp-navy);
+  color: #ffffff;
   transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(7, 59, 90, 0.16);
 }
 
 .tp-footer-whatsapp svg {
@@ -466,9 +534,9 @@
   transform: translate(4px, -4px);
 }
 
-/* ==========================================
+/* =====================================================
    TRAVEL STRIP
-========================================== */
+===================================================== */
 
 .tp-footer-travel-strip {
   display: flex;
@@ -476,16 +544,16 @@
   justify-content: space-between;
   gap: 20px;
   padding: 20px 25px;
-  border: 1px solid #dceaf7;
+  border: 1px solid var(--tp-border);
   border-radius: 10px;
-  background: #f1f8ff;
+  background: var(--tp-light);
 }
 
 .tp-footer-travel-strip div {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--tp-blue);
+  color: var(--tp-teal);
 }
 
 .tp-footer-travel-strip div svg {
@@ -500,15 +568,15 @@
 }
 
 .tp-footer-travel-strip > span {
-  color: #5d7184;
+  color: var(--tp-grey);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0;
 }
 
-/* ==========================================
-   COPYRIGHT
-========================================== */
+/* =====================================================
+   COPYRIGHT AND LEGAL LINKS
+===================================================== */
 
 .tp-footer-bottom {
   display: flex;
@@ -523,7 +591,7 @@
 
 .tp-footer-bottom p {
   margin: 0;
-  color: #728293;
+  color: var(--tp-grey);
   font-size: 12px;
   line-height: 1.7;
 }
@@ -538,11 +606,11 @@
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 22px;
+  gap: 20px;
 }
 
 .tp-footer-legal-links a {
-  color: #53677a;
+  color: #536775;
   font-size: 12px;
   font-weight: 650;
   text-decoration: none;
@@ -550,27 +618,31 @@
 }
 
 .tp-footer-legal-links a:hover {
-  color: var(--tp-blue);
+  color: var(--tp-teal-dark);
 }
 
 .tp-footer-made span {
-  color: var(--tp-blue);
   display: inline-block;
-  animation: tpFooterHeart 1.5s ease infinite;
+  color: var(--tp-teal);
+  animation: tpFooterHeart 1.5s ease-in-out infinite;
 }
 
-/* ==========================================
+/* =====================================================
    ANIMATIONS
-========================================== */
+===================================================== */
 
 @keyframes tpFooterCompass {
+  from {
+    transform: rotate(0deg);
+  }
   to {
     transform: rotate(360deg);
   }
 }
 
 @keyframes tpFooterPlane {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0) rotate(-12deg);
   }
   50% {
@@ -579,14 +651,18 @@
 }
 
 @keyframes tpFooterHeart {
+  0%,
+  100% {
+    transform: scale(1);
+  }
   50% {
     transform: scale(1.2);
   }
 }
 
-/* ==========================================
-   LAPTOP
-========================================== */
+/* =====================================================
+   LARGE LAPTOP
+===================================================== */
 
 @media (max-width: 1250px) {
   .tp-footer-grid {
@@ -609,18 +685,19 @@
   }
 }
 
-/* ==========================================
+/* =====================================================
    TABLET
-========================================== */
+===================================================== */
 
 @media (max-width: 900px) {
   .tp-footer-cta {
-    padding: 55px 5%;
+    padding: 60px 5%;
   }
 
   .tp-footer-cta-content {
     align-items: flex-start;
     flex-direction: column;
+    gap: 25px;
   }
 
   .tp-footer-cta-button {
@@ -633,7 +710,7 @@
 
   .tp-footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px 30px;
+    gap: 42px 30px;
   }
 
   .tp-footer-brand-column {
@@ -665,38 +742,51 @@
   }
 }
 
-/* ==========================================
+/* =====================================================
    MOBILE
-========================================== */
+===================================================== */
 
 @media (max-width: 600px) {
   .tp-footer-cta {
-    padding: 45px 22px;
+    padding: 48px 22px;
+  }
+
+  .tp-footer-cta-content {
+    gap: 23px;
+  }
+
+  .tp-footer-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.4px;
   }
 
   .tp-footer-cta h2 {
     font-size: clamp(32px, 9vw, 43px);
+    line-height: 1.15;
     letter-spacing: -1px;
   }
 
   .tp-footer-cta-copy p {
+    margin-top: 15px;
     font-size: 13px;
+    line-height: 1.75;
   }
 
   .tp-footer-cta-button {
     width: 100%;
-    min-height: 54px;
+    min-height: 53px;
+    font-size: 13px;
   }
 
   .tp-footer-plane-decoration {
-    right: -10px;
-    top: 5%;
-    opacity: 0.55;
+    right: -15px;
+    top: 8%;
+    opacity: 0.6;
   }
 
   .tp-footer-plane-decoration svg {
-    width: 75px;
-    height: 75px;
+    width: 80px;
+    height: 80px;
   }
 
   .tp-footer-main {
@@ -706,6 +796,7 @@
   .tp-footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 36px 18px;
+    padding-bottom: 35px;
   }
 
   .tp-footer-brand-column {
@@ -713,22 +804,40 @@
   }
 
   .tp-footer-brand-icon {
-    width: 51px;
-    height: 51px;
+    width: 49px;
+    height: 49px;
   }
 
   .tp-footer-brand-text strong {
-    font-size: 21px;
+    font-size: 19px;
+  }
+
+  .tp-footer-brand-text small {
+    font-size: 8px;
+    letter-spacing: 1.2px;
+  }
+
+  .tp-footer-logo {
+    max-width: 270px;
   }
 
   .tp-footer-description {
     max-width: 100%;
+    margin: 18px 0;
     font-size: 13px;
+  }
+
+  .tp-footer-brand-promise {
+    gap: 11px;
   }
 
   .tp-footer-links-column h3,
   .tp-footer-contact-column h3 {
     font-size: 15px;
+  }
+
+  .tp-footer-heading-line {
+    margin-bottom: 19px;
   }
 
   .tp-footer-link-list {
@@ -750,22 +859,48 @@
     grid-column: 1 / -1;
   }
 
+  .tp-footer-contact-list {
+    gap: 15px;
+  }
+
   .tp-footer-contact-item p {
     font-size: 13px;
+  }
+
+  .tp-footer-whatsapp {
+    min-height: 48px;
+    font-size: 12px;
   }
 
   .tp-footer-travel-strip {
     padding: 17px 12px;
     gap: 13px;
+    border-radius: 9px;
+  }
+
+  .tp-footer-travel-strip div {
+    gap: 6px;
+  }
+
+  .tp-footer-travel-strip div svg {
+    width: 15px;
+    height: 15px;
   }
 
   .tp-footer-travel-strip span {
     font-size: 9px;
+    letter-spacing: 0.6px;
+  }
+
+  .tp-footer-travel-strip > span {
+    font-size: 10px;
   }
 
   .tp-footer-bottom {
     flex-direction: column;
     gap: 15px;
+    padding-top: 22px;
+    margin-top: 20px;
   }
 
   .tp-footer-bottom p {
@@ -781,11 +916,15 @@
   }
 }
 
-/* ==========================================
+/* =====================================================
    SMALL MOBILE
-========================================== */
+===================================================== */
 
 @media (max-width: 380px) {
+  .tp-footer-cta {
+    padding: 42px 17px;
+  }
+
   .tp-footer-main {
     padding-left: 16px;
     padding-right: 16px;
@@ -795,13 +934,16 @@
     gap: 32px 12px;
   }
 
-  .tp-footer-brand-text strong {
-    font-size: 18px;
+  .tp-footer-cta h2 {
+    font-size: 30px;
   }
 
-  .tp-footer-brand-text small {
-    font-size: 8px;
-    letter-spacing: 1px;
+  .tp-footer-brand-text strong {
+    font-size: 17px;
+  }
+
+  .tp-footer-logo {
+    max-width: 235px;
   }
 
   .tp-footer-link-list a {
@@ -817,9 +959,9 @@
   }
 }
 
-/* ==========================================
-   REDUCED MOTION
-========================================== */
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .tp-footer *,

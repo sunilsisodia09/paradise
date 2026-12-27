@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   MapPin,
@@ -16,33 +16,39 @@ import SectionHeading from "@/components/Common/SectionHeading";
 
 import "./PopularDestinations.css";
 
-const cardVariants = {
-  hidden: {
-    opacity: 0,
-    y: 55,
-    rotateX: 8,
-    scale: 0.96,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    rotateX: 0,
-    scale: 1,
-    transition: {
-      duration: 0.7,
-      ease: "easeOut" as const,
-    },
-  },
-};
-
 export default function PopularDestinations() {
-  return (
-    <section className="popular-destinations section">
-      <div className="container">
+  const reduceMotion = useReducedMotion();
 
+  const cardVariants = {
+    hidden: {
+      opacity: 0,
+      y: reduceMotion ? 0 : 50,
+      rotateX: reduceMotion ? 0 : 7,
+      scale: reduceMotion ? 1 : 0.96,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      rotateX: 0,
+      scale: 1,
+      transition: {
+        duration: reduceMotion ? 0 : 0.7,
+        ease: "easeOut" as const,
+      },
+    },
+  };
+
+  return (
+    <section
+      className="tp-popular-destinations"
+      aria-label="Popular travel destinations"
+    >
+      <div className="tp-pd-container">
+
+        {/* Heading */}
         <motion.div
-          className="destination-heading"
-          initial={{ opacity: 0, y: 35 }}
+          className="tp-pd-heading"
+          initial={reduceMotion ? false : { opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7 }}
@@ -54,13 +60,14 @@ export default function PopularDestinations() {
           />
         </motion.div>
 
+        {/* Destination Grid */}
         <motion.div
-          className="destination-grid"
+          className="tp-pd-grid"
           variants={{
             hidden: {},
             visible: {
               transition: {
-                staggerChildren: 0.13,
+                staggerChildren: reduceMotion ? 0 : 0.13,
               },
             },
           }}
@@ -71,51 +78,62 @@ export default function PopularDestinations() {
           {destinations.map((destination, index) => (
             <motion.article
               key={destination.slug}
-              className={`destination-card destination-card-${index % 4}`}
+              className={`tp-pd-card tp-pd-card-${index % 4}`}
               variants={cardVariants}
               style={{ transformPerspective: 1100 }}
-              whileHover={{
-                y: -10,
-                transition: { duration: 0.3 },
-              }}
+              whileHover={
+                reduceMotion
+                  ? undefined
+                  : {
+                      y: -10,
+                      transition: { duration: 0.3 },
+                    }
+              }
             >
               <Link
                 href={`/destinations/${destination.slug}`}
-                className="destination-card-link"
+                className="tp-pd-card-link"
+                aria-label={`Explore ${destination.title}`}
               >
-                <div className="destination-image-wrap">
+                {/* Image */}
+                <div className="tp-pd-image-wrap">
                   <Image
                     src={destination.image}
                     alt={destination.title}
                     fill
-                    sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 25vw"
-                    className="destination-image"
+                    sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, (max-width: 1200px) 33vw, 25vw"
+                    className="tp-pd-image"
                     priority={index < 2}
                   />
                 </div>
 
-                <div className="destination-overlay" />
+                {/* Overlay */}
+                <div className="tp-pd-overlay" />
 
-                <span className="destination-number">
+                {/* Number */}
+                <span className="tp-pd-number">
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
-                <span className="destination-location">
+                {/* Region */}
+                <span className="tp-pd-location">
                   <MapPin size={13} />
                   {destination.region}
                 </span>
 
-                <div className="destination-content">
-                  <span className="destination-explore-label">
+                {/* Content */}
+                <div className="tp-pd-content">
+                  <span className="tp-pd-eyebrow">
                     <Compass size={14} />
                     DISCOVER THE DESTINATION
                   </span>
 
                   <h3>{destination.title}</h3>
 
-                  <span className="destination-explore">
-                    Explore destination
-                    <span className="destination-arrow">
+                  <span className="tp-pd-explore">
+                    <span>Explore destination</span>
+
+                    <span className="tp-pd-arrow">
                       <ArrowUpRight size={18} />
                     </span>
                   </span>
@@ -125,23 +143,26 @@ export default function PopularDestinations() {
           ))}
         </motion.div>
 
+        {/* Bottom CTA */}
         <motion.div
-          className="destination-bottom"
-          initial={{ opacity: 0, y: 25 }}
+          className="tp-pd-bottom"
+          initial={reduceMotion ? false : { opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
         >
-          <div className="destination-bottom-icon">
-            <Sparkles size={22} />
+          <div className="tp-pd-bottom-icon">
+            <Sparkles size={23} />
           </div>
 
-          <div className="destination-bottom-text">
+          <div className="tp-pd-bottom-text">
             <h3>Your next favourite place is waiting.</h3>
-            <p>Let us help you turn your travel dreams into real experiences.</p>
+            <p>
+              Let us help you turn your travel dreams into real experiences.
+            </p>
           </div>
 
-          <Link href="/booking" className="destination-plan-btn">
+          <Link href="/booking" className="tp-pd-plan-btn">
             Plan Your Journey
             <ArrowUpRight size={18} />
           </Link>

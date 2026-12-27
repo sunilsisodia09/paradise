@@ -1053,3 +1053,101 @@
     margin-top: 15px;
   }
 }
+
+
+
+/* =========================================
+   FINAL HERO LAYERING & VISIBILITY FIX
+========================================= */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  background-color: #102d46;
+  color: #ffffff;
+}
+
+.hero-image {
+  z-index: 0;
+}
+
+.hero-overlay {
+  z-index: 1;
+}
+
+/* Keep 3D airplane behind the text */
+
+.hero-flight-scene {
+  z-index: 2 !important;
+  background: transparent !important;
+}
+
+/* Hero content always visible */
+
+.hero-container {
+  position: relative;
+  z-index: 4;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 4;
+}
+
+/* Restore original white heading */
+
+.hero h1 {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.hero-heading-highlight {
+  color: #ffc72c !important;
+}
+
+/* Description */
+
+.hero-description {
+  color: rgba(255, 255, 255, 0.88) !important;
+  opacity: 1 !important;
+}
+
+/* Kicker */
+
+.hero-kicker,
+.kicker-icon {
+  color: #ffc72c !important;
+}
+
+/* Buttons */
+
+.hero-primary-btn {
+  position: relative;
+  z-index: 5;
+  background: #159db5;
+  color: #ffffff;
+}
+
+/* Airplane canvas must remain transparent */
+
+.hero-flight-scene canvas {
+  background: transparent !important;
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .hero-flight-scene {
+    z-index: 2 !important;
+    background: transparent !important;
+  }
+
+  .hero-container {
+    z-index: 4;
+  }
+
+  .hero-content {
+    z-index: 4;
+  }
+}

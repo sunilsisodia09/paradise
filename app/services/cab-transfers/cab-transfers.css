@@ -1,15 +1,32 @@
 
-.cab-page {
-  --cab-green: #0e5a46;
-  --cab-dark: #083d31;
-  --cab-light: #d9efb0;
-  --cab-cream: #f7f8f3;
-  --cab-text: #10251f;
-  --cab-muted: #687872;
-  --cab-line: #e4eae5;
+/* =====================================================
+   TRAVEL PARADISE - CAB TRANSFERS
+   Complete Responsive Stylesheet
+   Brand: Teal Blue | Navy | Grey | White
+===================================================== */
 
-  color: var(--cab-text);
+.cab-page {
+  --cab-primary: #3296ad;
+  --cab-primary-dark: #247e96;
+  --cab-navy: #073b5a;
+  --cab-navy-deep: #052d46;
+  --cab-light: #eaf4f7;
+  --cab-light-blue: #f3f9fb;
+  --cab-white: #ffffff;
+  --cab-text: #173747;
+  --cab-muted: #898989;
+  --cab-line: #dce9ed;
+
+  width: 100%;
   overflow: hidden;
+  color: var(--cab-text);
+  background: var(--cab-white);
+}
+
+.cab-page *,
+.cab-page *::before,
+.cab-page *::after {
+  box-sizing: border-box;
 }
 
 .cab-page .container {
@@ -18,18 +35,23 @@
 }
 
 .cab-section {
+  position: relative;
   padding: 95px 0;
 }
+
+/* =====================================================
+   COMMON SECTION HEADINGS
+===================================================== */
 
 .cab-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: var(--cab-green);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
   margin-bottom: 20px;
+  color: var(--cab-primary-dark);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 2px;
 }
 
 .cab-section-heading {
@@ -40,16 +62,17 @@
 
 .cab-section-heading h2,
 .cab-intro-content h2 {
+  margin: 0 0 17px;
+  color: var(--cab-navy);
   font-size: clamp(32px, 4vw, 47px);
+  font-weight: 850;
   line-height: 1.16;
   letter-spacing: -1.6px;
-  font-weight: 800;
-  margin: 0 0 17px;
 }
 
 .cab-section-heading h2 span,
 .cab-intro-content h2 span {
-  color: var(--cab-green);
+  color: var(--cab-primary);
 }
 
 .cab-section-heading > p {
@@ -57,13 +80,15 @@
   margin: auto;
   color: var(--cab-muted);
   font-size: 14px;
-  line-height: 1.85;
+  line-height: 1.9;
 }
 
-/* INTRO */
+/* =====================================================
+   INTRO SECTION
+===================================================== */
 
 .cab-intro {
-  background: #fff;
+  background: #ffffff;
 }
 
 .cab-intro-grid {
@@ -73,17 +98,21 @@
   gap: 75px;
 }
 
+.cab-intro-content {
+  min-width: 0;
+}
+
 .cab-intro-content > p {
+  margin: 0 0 17px;
   color: var(--cab-muted);
   font-size: 14px;
-  line-height: 1.9;
-  margin: 0 0 17px;
+  line-height: 1.95;
 }
 
 .cab-check-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
   margin: 28px 0;
 }
 
@@ -91,37 +120,47 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  color: var(--cab-navy);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 750;
 }
 
 .cab-check-list svg {
   flex-shrink: 0;
-  color: var(--cab-green);
+  color: var(--cab-primary);
 }
+
+/* Primary Button */
 
 .cab-primary-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 15px 23px;
+  min-height: 50px;
+  padding: 15px 25px;
+  border: 1px solid var(--cab-primary);
   border-radius: 9px;
-  background: var(--cab-green);
-  color: #fff;
+  background: var(--cab-primary);
+  color: #ffffff;
   text-decoration: none;
   font-size: 13px;
-  font-weight: 800;
-  transition: 0.3s ease;
+  font-weight: 850;
+  box-shadow: 0 9px 22px rgba(50, 150, 173, 0.18);
+  transition: all 0.3s ease;
 }
 
 .cab-primary-btn:hover {
-  background: var(--cab-dark);
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(8, 61, 49, 0.16);
+  background: var(--cab-navy);
+  border-color: var(--cab-navy);
+  color: #ffffff;
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(7, 59, 90, 0.2);
 }
 
-/* VISUAL */
+/* =====================================================
+   VISUAL SECTION
+===================================================== */
 
 .cab-visual {
   position: relative;
@@ -129,14 +168,21 @@
   display: grid;
   place-items: center;
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 25px;
   background:
     radial-gradient(
       circle at 75% 20%,
-      rgba(217, 239, 176, 0.25),
-      transparent 30%
+      rgba(50, 150, 173, 0.38),
+      transparent 34%
     ),
-    linear-gradient(145deg, #176b53, #083d31);
+    linear-gradient(
+      145deg,
+      #0c5775,
+      #073b5a 60%,
+      #052d46
+    );
+  box-shadow: 0 25px 55px rgba(7, 59, 90, 0.15);
 }
 
 .cab-visual-content {
@@ -144,7 +190,7 @@
   z-index: 2;
   width: 100%;
   padding: 40px;
-  color: #fff;
+  color: #ffffff;
   text-align: center;
 }
 
@@ -154,29 +200,41 @@
   display: grid;
   place-items: center;
   margin: 0 auto 28px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 35px;
-  color: var(--cab-light);
-  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+  background: rgba(50, 150, 173, 0.3);
+  box-shadow:
+    inset 0 0 25px rgba(255, 255, 255, 0.07),
+    0 15px 35px rgba(0, 0, 0, 0.15);
   transform: rotate(-5deg);
+  transition: transform 0.4s ease;
+}
+
+.cab-visual:hover .cab-car-icon {
+  transform: rotate(0deg) translateY(-6px);
 }
 
 .cab-visual-content > span {
-  color: var(--cab-light);
+  color: #8ed8e8;
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 850;
   letter-spacing: 2px;
 }
 
 .cab-visual-content h3 {
-  font-size: 31px;
   margin: 13px 0;
+  color: #ffffff;
+  font-size: 31px;
+  font-weight: 850;
 }
 
 .cab-visual-content > p {
-  color: rgba(255, 255, 255, 0.72);
+  max-width: 390px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.76);
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 .cab-route-decoration {
@@ -194,24 +252,25 @@
 }
 
 .cab-route-decoration > svg {
-  color: var(--cab-light);
+  color: #8ed8e8;
 }
 
 .cab-visual-circle {
   position: absolute;
-  width: 320px;
-  height: 320px;
   top: -130px;
   right: -100px;
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 50%;
+  pointer-events: none;
 }
 
 .cab-circle-two {
-  width: 220px;
-  height: 220px;
   top: -80px;
   right: -50px;
+  width: 220px;
+  height: 220px;
 }
 
 .cab-floating-card {
@@ -223,9 +282,10 @@
   align-items: center;
   gap: 12px;
   padding: 14px 18px;
+  border: 1px solid var(--cab-line);
   border-radius: 13px;
-  background: #fff;
-  color: var(--cab-green);
+  background: #ffffff;
+  color: var(--cab-primary);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
 }
 
@@ -240,46 +300,75 @@
 }
 
 .cab-floating-card strong {
+  color: var(--cab-navy);
   font-size: 12px;
-  color: var(--cab-text);
+  font-weight: 850;
 }
 
 .cab-floating-card span {
-  font-size: 10px;
-  color: var(--cab-muted);
   margin-top: 4px;
+  color: var(--cab-muted);
+  font-size: 10px;
 }
 
-/* SERVICES */
+/* =====================================================
+   SERVICES SECTION
+===================================================== */
 
 .cab-services {
-  background: var(--cab-cream);
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(50, 150, 173, 0.06),
+      transparent 28%
+    ),
+    var(--cab-light-blue);
 }
 
 .cab-services-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 23px;
 }
 
 .cab-service-card {
   position: relative;
+  min-width: 0;
   padding: 32px;
+  overflow: hidden;
   border: 1px solid var(--cab-line);
   border-radius: 18px;
-  background: #fff;
-  transition: 0.3s ease;
+  background: #ffffff;
+  box-shadow: 0 5px 20px rgba(7, 59, 90, 0.025);
+  transition: all 0.35s ease;
+}
+
+.cab-service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--cab-primary);
+  transition: width 0.35s ease;
 }
 
 .cab-service-card:hover {
-  box-shadow: 0 18px 42px rgba(8, 61, 49, 0.09);
+  transform: translateY(-7px);
+  border-color: rgba(50, 150, 173, 0.4);
+  box-shadow: 0 18px 42px rgba(7, 59, 90, 0.09);
+}
+
+.cab-service-card:hover::before {
+  width: 100%;
 }
 
 .cab-service-number {
   position: absolute;
   top: 19px;
   right: 24px;
-  color: #e8eee8;
+  color: #e6f0f3;
   font-size: 43px;
   font-weight: 900;
 }
@@ -290,61 +379,78 @@
   display: grid;
   place-items: center;
   margin-bottom: 23px;
+  border: 1px solid #dcecf0;
   border-radius: 16px;
-  color: var(--cab-green);
-  background: #e8f2e5;
+  color: var(--cab-primary-dark);
+  background: var(--cab-light);
+  transition: all 0.3s ease;
+}
+
+.cab-service-card:hover .cab-service-icon {
+  color: #ffffff;
+  background: var(--cab-primary);
+  transform: translateY(-3px);
 }
 
 .cab-service-card h3 {
-  font-size: 21px;
   margin: 0 0 12px;
+  color: var(--cab-navy);
+  font-size: 21px;
+  font-weight: 850;
 }
 
 .cab-service-card p {
   min-height: 54px;
+  margin: 0;
   color: var(--cab-muted);
   font-size: 13px;
-  line-height: 1.8;
+  line-height: 1.85;
 }
 
 .cab-service-card > a {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  margin-top: 12px;
-  color: var(--cab-green);
+  margin-top: 18px;
+  color: var(--cab-primary-dark);
   text-decoration: none;
   font-size: 13px;
-  font-weight: 800;
-  transition: gap 0.2s ease;
+  font-weight: 850;
+  transition: gap 0.25s ease;
 }
 
 .cab-service-card > a:hover {
   gap: 15px;
+  color: var(--cab-navy);
 }
 
-/* BENEFITS */
+/* =====================================================
+   BENEFITS SECTION
+===================================================== */
 
 .cab-benefits {
-  background: #fff;
+  background: #ffffff;
 }
 
 .cab-benefits-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
 }
 
 .cab-benefit-card {
+  min-width: 0;
   padding: 26px 22px;
   border: 1px solid var(--cab-line);
   border-radius: 16px;
-  transition: 0.3s ease;
+  background: #ffffff;
+  transition: all 0.3s ease;
 }
 
 .cab-benefit-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 15px 35px rgba(8, 61, 49, 0.08);
+  border-color: rgba(50, 150, 173, 0.4);
+  box-shadow: 0 15px 35px rgba(7, 59, 90, 0.08);
 }
 
 .cab-benefit-icon {
@@ -353,37 +459,43 @@
   display: grid;
   place-items: center;
   margin-bottom: 20px;
+  border: 1px solid #dcecf0;
   border-radius: 14px;
-  color: var(--cab-green);
+  color: var(--cab-primary-dark);
   background: var(--cab-light);
 }
 
 .cab-benefit-card h3 {
-  font-size: 15px;
   margin: 0 0 10px;
+  color: var(--cab-navy);
+  font-size: 15px;
+  font-weight: 850;
 }
 
 .cab-benefit-card p {
+  margin: 0;
   color: var(--cab-muted);
   font-size: 12px;
-  line-height: 1.8;
-  margin: 0;
+  line-height: 1.85;
 }
 
-/* PROCESS */
+/* =====================================================
+   BOOKING PROCESS
+===================================================== */
 
 .cab-process {
-  background: var(--cab-cream);
+  background: var(--cab-light-blue);
 }
 
 .cab-steps-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
 }
 
 .cab-step {
   position: relative;
+  min-width: 0;
   padding-top: 10px;
 }
 
@@ -393,11 +505,13 @@
   display: grid;
   place-items: center;
   margin-bottom: 25px;
+  border: 1px solid #d0e7ed;
   border-radius: 50%;
-  color: var(--cab-dark);
-  background: var(--cab-light);
+  background: #ffffff;
+  color: var(--cab-primary-dark);
   font-size: 17px;
   font-weight: 900;
+  box-shadow: 0 6px 18px rgba(7, 59, 90, 0.06);
 }
 
 .cab-step-connector {
@@ -406,26 +520,32 @@
   left: 75px;
   width: calc(100% - 55px);
   height: 1px;
-  background: #cbd9ca;
+  background: #c7dfe6;
 }
 
 .cab-step h3 {
-  font-size: 16px;
   margin: 0 0 10px;
+  color: var(--cab-navy);
+  font-size: 16px;
+  font-weight: 850;
 }
 
 .cab-step p {
+  margin: 0;
   color: var(--cab-muted);
   font-size: 12px;
-  line-height: 1.8;
-  margin: 0;
+  line-height: 1.85;
 }
 
-/* INFORMATION */
+/* =====================================================
+   IMPORTANT INFORMATION
+===================================================== */
 
 .cab-information {
   padding: 35px 0;
-  background: #eaf3e6;
+  background: #eaf4f7;
+  border-top: 1px solid var(--cab-line);
+  border-bottom: 1px solid var(--cab-line);
 }
 
 .cab-info-inner {
@@ -435,41 +555,46 @@
 }
 
 .cab-info-icon {
-  flex-shrink: 0;
   width: 53px;
   height: 53px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
+  border: 1px solid #d4e8ee;
   border-radius: 14px;
-  color: var(--cab-green);
-  background: var(--cab-light);
+  color: var(--cab-primary-dark);
+  background: #ffffff;
 }
 
 .cab-info-inner h3 {
-  font-size: 16px;
   margin: 0 0 8px;
+  color: var(--cab-navy);
+  font-size: 16px;
+  font-weight: 850;
 }
 
 .cab-info-inner p {
+  margin: 0;
   color: var(--cab-muted);
   font-size: 12px;
-  line-height: 1.8;
-  margin: 0;
+  line-height: 1.9;
 }
 
-/* TABLET */
+/* =====================================================
+   LARGE LAPTOP
+===================================================== */
 
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
   .cab-intro-grid {
-    gap: 40px;
+    gap: 45px;
   }
 
   .cab-benefits-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .cab-steps-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 35px;
   }
 
@@ -478,7 +603,36 @@
   }
 }
 
-/* MOBILE */
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+  .cab-section {
+    padding: 75px 0;
+  }
+
+  .cab-intro-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .cab-visual {
+    min-height: 410px;
+  }
+
+  .cab-visual-content {
+    padding: 25px;
+  }
+
+  .cab-service-card {
+    padding: 26px;
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
 
 @media (max-width: 700px) {
   .cab-page .container {
@@ -486,18 +640,26 @@
   }
 
   .cab-section {
-    padding: 65px 0;
+    padding: 62px 0;
   }
 
   .cab-intro-grid {
     grid-template-columns: 1fr;
-    gap: 38px;
+    gap: 35px;
   }
 
   .cab-intro-content h2,
   .cab-section-heading h2 {
-    font-size: 33px;
+    font-size: clamp(29px, 7vw, 35px);
     letter-spacing: -1px;
+  }
+
+  .cab-section-heading {
+    margin-bottom: 35px;
+  }
+
+  .cab-section-heading > p {
+    font-size: 13px;
   }
 
   .cab-intro-content > p {
@@ -507,19 +669,32 @@
   .cab-check-list {
     grid-template-columns: 1fr;
     gap: 14px;
+    margin: 23px 0;
+  }
+
+  .cab-check-list > div {
+    font-size: 13px;
+  }
+
+  .cab-primary-btn {
+    width: 100%;
+    min-height: 52px;
   }
 
   .cab-visual {
-    min-height: 370px;
+    min-height: 390px;
+    border-radius: 19px;
   }
 
   .cab-visual-content {
-    padding: 25px;
+    padding: 25px 20px;
   }
 
   .cab-car-icon {
     width: 100px;
     height: 100px;
+    margin-bottom: 23px;
+    border-radius: 27px;
   }
 
   .cab-car-icon svg {
@@ -530,20 +705,30 @@
     font-size: 25px;
   }
 
+  .cab-visual-content > p {
+    font-size: 12px;
+  }
+
   .cab-floating-card {
     right: 12px;
     bottom: 12px;
-    padding: 11px 13px;
+    padding: 10px 13px;
   }
 
   .cab-services-grid,
   .cab-benefits-grid,
   .cab-steps-grid {
     grid-template-columns: 1fr;
+    gap: 17px;
   }
 
   .cab-service-card {
-    padding: 26px;
+    padding: 25px;
+    border-radius: 15px;
+  }
+
+  .cab-service-card h3 {
+    font-size: 19px;
   }
 
   .cab-service-card p {
@@ -554,6 +739,10 @@
     padding: 23px;
   }
 
+  .cab-benefit-card h3 {
+    font-size: 16px;
+  }
+
   .cab-step {
     padding-left: 5px;
   }
@@ -562,20 +751,39 @@
     margin-bottom: 17px;
   }
 
+  .cab-step h3 {
+    font-size: 16px;
+  }
+
   .cab-info-inner {
     gap: 13px;
+  }
+
+  .cab-info-icon {
+    width: 45px;
+    height: 45px;
   }
 
   .cab-info-inner h3 {
     font-size: 15px;
   }
+
+  .cab-info-inner p {
+    font-size: 12px;
+  }
 }
 
-/* SMALL MOBILE */
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
 
-@media (max-width: 380px) {
+@media (max-width: 420px) {
   .cab-page .container {
-    width: calc(100% - 26px);
+    width: calc(100% - 28px);
+  }
+
+  .cab-section {
+    padding: 52px 0;
   }
 
   .cab-intro-content h2,
@@ -584,22 +792,94 @@
   }
 
   .cab-visual {
-    min-height: 340px;
+    min-height: 350px;
   }
 
   .cab-visual-content h3 {
     font-size: 22px;
   }
+
+  .cab-visual-content > span {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .cab-floating-card {
+    right: 9px;
+    bottom: 9px;
+    gap: 8px;
+    padding: 9px 11px;
+  }
+
+  .cab-floating-card strong {
+    font-size: 11px;
+  }
+
+  .cab-floating-card span {
+    font-size: 9px;
+  }
+
+  .cab-service-card {
+    padding: 22px;
+  }
+
+  .cab-service-number {
+    top: 16px;
+    right: 18px;
+    font-size: 36px;
+  }
+
+  .cab-info-inner {
+    align-items: flex-start;
+  }
 }
 
-/* ACCESSIBILITY */
+/* =====================================================
+   EXTRA SMALL MOBILE
+===================================================== */
+
+@media (max-width: 350px) {
+  .cab-page .container {
+    width: calc(100% - 24px);
+  }
+
+  .cab-intro-content h2,
+  .cab-section-heading h2 {
+    font-size: 26px;
+  }
+
+  .cab-visual {
+    min-height: 325px;
+  }
+
+  .cab-visual-content {
+    padding: 20px 14px;
+  }
+
+  .cab-visual-content h3 {
+    font-size: 20px;
+  }
+
+  .cab-car-icon {
+    width: 85px;
+    height: 85px;
+  }
+
+  .cab-service-card {
+    padding: 19px;
+  }
+}
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .cab-page *,
   .cab-page *::before,
   .cab-page *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }

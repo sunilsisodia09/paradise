@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -17,363 +18,453 @@ import {
   Headphones,
   Clock3,
   CheckCircle2,
+  Compass,
+  Map,
 } from "lucide-react";
 
 import PageHero from "@/components/Common/PageHero";
 import BookingCTA from "@/components/Common/BookingCTA";
+
 import "./services.css";
 
 const services = [
   {
     number: "01",
     title: "Flight Bookings",
+    category: "AIR TRAVEL",
     description:
-      "Explore domestic and international flight options for holidays, business trips and group travel.",
+      "Explore domestic and international flight options with assistance comparing routes, schedules and available fares.",
     icon: Plane,
     href: "/services/flights",
-    tag: "AIR TRAVEL",
+    tag: "Domestic & International",
   },
   {
     number: "02",
     title: "Hotel Reservations",
+    category: "ACCOMMODATION",
     description:
-      "Find accommodation options that suit your destination, comfort preferences and travel budget.",
+      "Find accommodation options for business trips, family holidays and leisure travel, based on your preferences.",
     icon: Hotel,
     href: "/services/hotels",
-    tag: "STAY COMFORTABLY",
+    tag: "Stay With Comfort",
   },
   {
     number: "03",
     title: "Visa Assistance",
+    category: "TRAVEL DOCUMENTS",
     description:
-      "Get guidance on visa documentation, application preparation and destination-specific requirements.",
+      "Get guidance on visa documentation, application requirements and the process for your intended destination.",
     icon: FileCheck,
     href: "/services/visa-assistance",
-    tag: "TRAVEL DOCUMENTS",
+    tag: "Documentation Support",
   },
   {
     number: "04",
-    title: "Tour Packages",
+    title: "Holiday Packages",
+    category: "CUSTOM TRAVEL",
     description:
-      "Discover holiday ideas, customised itineraries, sightseeing experiences and group journeys.",
+      "Discover thoughtfully planned holiday packages with destination options, accommodation and travel arrangements.",
     icon: MapPinned,
     href: "/services/tour-packages",
-    tag: "HOLIDAY PLANNING",
+    tag: "Personalised Holidays",
   },
   {
     number: "05",
     title: "Pilgrimage Tours",
+    category: "SPIRITUAL JOURNEYS",
     description:
-      "Plan spiritual journeys with itinerary guidance and travel arrangements for pilgrimage destinations.",
+      "Plan spiritual journeys and pilgrimage trips with itinerary guidance and travel arrangements for your group.",
     icon: Mountain,
     href: "/pilgrimage",
-    tag: "SPIRITUAL JOURNEYS",
+    tag: "Sacred Destinations",
   },
   {
     number: "06",
     title: "Charter Bookings",
+    category: "PRIVATE AIR TRAVEL",
     description:
-      "Enquire about private and group charter travel options through authorised aviation operators.",
+      "Enquire about charter flight arrangements for eligible private, corporate and group travel requirements.",
     icon: PlaneTakeoff,
     href: "/services/charter-bookings",
-    tag: "SPECIALISED TRAVEL",
+    tag: "By Enquiry",
   },
   {
     number: "07",
-    title: "Cab Transfers",
+    title: "Cab & Transfers",
+    category: "GROUND TRANSPORT",
     description:
-      "Arrange point-to-point transfers, airport pickups and local transportation for your journey.",
+      "Arrange airport transfers, local transportation and outstation cab services according to your travel plans.",
     icon: Car,
     href: "/services/cab-transfers",
-    tag: "GROUND TRANSPORT",
+    tag: "Comfortable Transfers",
   },
   {
     number: "08",
     title: "Bus & Train Bookings",
+    category: "RAIL & ROAD",
     description:
-      "Explore bus and railway travel options for convenient journeys between destinations.",
+      "Get assistance exploring bus and train travel options for convenient journeys between destinations.",
     icon: Train,
     href: "/services/bus-train-bookings",
-    tag: "RAIL & ROAD",
+    tag: "Connected Journeys",
   },
   {
     number: "09",
     title: "Travel Insurance",
+    category: "TRAVEL PROTECTION",
     description:
-      "Understand travel insurance options and policy considerations before your next trip.",
+      "Explore travel insurance options and understand available coverage for your domestic or international trip.",
     icon: ShieldCheck,
     href: "/services/travel-insurance",
-    tag: "TRAVEL PROTECTION",
+    tag: "Travel With Confidence",
   },
 ];
 
 const benefits = [
   {
-    icon: Globe2,
-    title: "Multiple travel services",
-    description: "Explore different travel arrangements in one place.",
+    icon: Compass,
+    title: "Travel Planning Support",
+    description:
+      "Get assistance organising your journey, comparing options and understanding travel arrangements.",
   },
   {
     icon: Headphones,
-    title: "Personal assistance",
-    description: "Get support while discussing your travel requirements.",
+    title: "Personalised Assistance",
+    description:
+      "Discuss your requirements with our team and get guidance suited to your travel preferences.",
   },
   {
     icon: Clock3,
-    title: "Convenient planning",
-    description: "Bring important travel details together more easily.",
+    title: "Convenient Coordination",
+    description:
+      "Coordinate different parts of your journey through one travel planning contact.",
   },
   {
     icon: CheckCircle2,
-    title: "Clear information",
-    description: "Understand available options, conditions and next steps.",
+    title: "Clear Information",
+    description:
+      "Understand available options, booking conditions and important details before confirming.",
   },
 ];
 
 const steps = [
   {
     number: "01",
-    title: "Share your plans",
+    title: "Share Your Plan",
     description:
-      "Tell us your destination, dates, number of travellers and preferences.",
+      "Tell us your destination, travel dates, number of travellers and requirements.",
   },
   {
     number: "02",
-    title: "Explore options",
+    title: "Explore Options",
     description:
-      "Discuss suitable travel services and available arrangements.",
+      "Review suitable travel options and arrangements based on your preferences.",
   },
   {
     number: "03",
-    title: "Confirm details",
+    title: "Confirm Details",
     description:
-      "Review pricing, inclusions, availability and applicable conditions.",
+      "Check the itinerary, availability, pricing and applicable booking conditions.",
   },
   {
     number: "04",
-    title: "Get ready to travel",
+    title: "Get Ready to Go",
     description:
-      "Complete your arrangements and prepare for your journey.",
+      "Complete your booking and prepare for your upcoming journey.",
   },
 ];
 
+const reveal = (
+  delay = 0,
+  shouldReduceMotion: boolean | null = false
+) => {
+  const reduceMotion = shouldReduceMotion ?? false;
+
+  return {
+    initial: reduceMotion ? false : { opacity: 0, y: 25 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: {
+      once: true,
+      amount: 0.12,
+    },
+    transition: {
+      duration: reduceMotion ? 0 : 0.55,
+      delay: reduceMotion ? 0 : delay,
+    },
+  };
+};
+
 export default function ServicesPage() {
   const shouldReduceMotion = useReducedMotion();
+  const reduceMotion = shouldReduceMotion ?? false;
 
   return (
     <main className="services-page">
       <PageHero
-        eyebrow="TRAVEL SERVICES"
-        title="The details, taken care of."
-        description="Explore travel services that help bring your plans together, from bookings to on-ground transfers."
+        eyebrow="WHAT WE OFFER"
+        title="Travel services designed around your journey."
+        description="From flights and hotels to holiday packages and pilgrimage tours, explore travel assistance for every step of your journey."
       />
 
-      {/* Introduction */}
+      {/* INTRODUCTION */}
       <section className="services-intro section">
         <div className="container services-intro-grid">
           <motion.div
             className="services-intro-content"
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            {...reveal(0, reduceMotion)}
           >
-            <span className="services-label">TRAVEL MADE SIMPLER</span>
+            <span className="services-label">
+              YOUR JOURNEY, OUR PRIORITY
+            </span>
 
             <h2>
-              Every journey deserves
-              <span> thoughtful planning.</span>
+              Everything you need for a <span>better journey.</span>
             </h2>
 
             <p>
-              Whether you are planning a family holiday, a business trip or a
-              spiritual journey, explore travel services designed to help you
-              organise the important details.
+              Every journey begins with a plan. Whether you are travelling
+              for business, a family holiday, a spiritual experience or a
+              quick getaway, Travel Paradise helps you explore suitable
+              travel arrangements.
             </p>
 
             <p>
-              From flights and accommodation to transfers and travel
-              assistance, bring your requirements together with one convenient
-              point of contact.
+              Discover our range of services and get assistance with
+              flights, accommodation, transportation, documentation and
+              customised travel planning.
             </p>
 
             <Link href="/booking" className="services-primary-btn">
-              Plan your journey <ArrowUpRight size={18} />
+              Plan Your Journey
+              <ArrowUpRight size={17} />
             </Link>
           </motion.div>
 
           <motion.div
             className="services-visual"
-            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.9 }}
+            initial={
+              reduceMotion
+                ? false
+                : { opacity: 0, scale: 0.94 }
+            }
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.7,
+            }}
           >
             <div className="services-visual-orbit orbit-one" />
             <div className="services-visual-orbit orbit-two" />
 
             <div className="services-globe">
-              <Globe2 size={115} strokeWidth={0.8} />
+              <Globe2 size={112} strokeWidth={1.1} />
             </div>
 
             <div className="services-floating-card floating-card-one">
               <Plane size={19} />
-              <span>Flight planning</span>
+              <span>Flight Bookings</span>
             </div>
 
             <div className="services-floating-card floating-card-two">
               <Hotel size={19} />
-              <span>Hotel stays</span>
+              <span>Hotel Reservations</span>
             </div>
 
             <div className="services-floating-card floating-card-three">
-              <MapPinned size={19} />
-              <span>New destinations</span>
+              <Map size={19} />
+              <span>Holiday Planning</span>
             </div>
 
             <div className="services-visual-caption">
-              <span>YOUR JOURNEY</span>
-              <strong>Starts here.</strong>
+              <span>EXPLORE MORE</span>
+              <strong>Travel Beyond</strong>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Services */}
+      {/* ALL SERVICES */}
       <section className="services-listing section">
         <div className="container">
-          <div className="services-section-heading">
+          <motion.div
+            className="services-section-heading"
+            {...reveal(0, reduceMotion)}
+          >
             <div>
-              <span className="services-label">WHAT WE OFFER</span>
-              <h2>Explore our travel services</h2>
+              <span className="services-label">OUR SERVICES</span>
+
+              <h2>
+                Explore what we <span>offer.</span>
+              </h2>
+
               <p>
-                Find the support you need to plan, organise and prepare for
-                your next journey.
+                Travel solutions and assistance to help you organise
+                your next journey with greater convenience.
               </p>
             </div>
 
-            <span className="services-count">09 SERVICES</span>
-          </div>
+            <div className="services-count">09 SERVICES</div>
+          </motion.div>
 
           <div className="services-grid">
             {services.map((service, index) => {
               const Icon = service.icon;
 
               return (
-                <motion.div
-                  key={service.number}
+                <motion.article
                   className="service-card"
-                  initial={
-                    shouldReduceMotion
-                      ? false
-                      : { opacity: 0, y: 35 }
-                  }
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.12 }}
-                  transition={{
-                    duration: 0.55,
-                    delay: shouldReduceMotion ? 0 : (index % 3) * 0.1,
-                  }}
+                  key={service.number}
+                  {...reveal(
+                    (index % 3) * 0.08,
+                    reduceMotion
+                  )}
                 >
                   <div className="service-card-top">
-                    <span className="service-number">{service.number}</span>
-                    <span className="service-tag">{service.tag}</span>
+                    <span className="service-number">
+                      {service.number}
+                    </span>
+
+                    <span className="service-tag">
+                      {service.category}
+                    </span>
                   </div>
 
                   <div className="service-icon">
-                    <Icon size={28} strokeWidth={1.7} />
+                    <Icon size={29} strokeWidth={1.7} />
                   </div>
 
                   <h3>{service.title}</h3>
 
                   <p>{service.description}</p>
 
-                  <Link href={service.href} className="service-card-link">
-                    Explore service <ArrowUpRight size={17} />
-                  </Link>
-                </motion.div>
+                  <div className="service-card-bottom">
+                    <span className="service-card-label">
+                      {service.tag}
+                    </span>
+
+                    <Link
+                      href={service.href}
+                      className="service-card-link"
+                      aria-label={`Explore ${service.title}`}
+                    >
+                      Explore Service
+                      <ArrowUpRight size={16} />
+                    </Link>
+                  </div>
+                </motion.article>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Benefits */}
+      {/* WHY CHOOSE US */}
       <section className="services-benefits section">
         <div className="container">
-          <div className="services-benefits-heading">
-            <span className="services-label">WHY PLAN WITH US</span>
-            <h2>A more organised way to travel.</h2>
+          <motion.div
+            className="services-benefits-heading"
+            {...reveal(0, reduceMotion)}
+          >
+            <span className="services-label">
+              THE TRAVEL PARADISE EXPERIENCE
+            </span>
+
+            <h2>
+              A smoother way to <span>plan your travel.</span>
+            </h2>
+
             <p>
-              Keep your travel requirements organised with helpful guidance
-              throughout the planning process.
+              We focus on making travel planning clear, convenient and
+              organised, from your first enquiry to booking confirmation.
             </p>
-          </div>
+          </motion.div>
 
           <div className="services-benefits-grid">
-            {benefits.map((item, index) => {
-              const Icon = item.icon;
+            {benefits.map((benefit, index) => {
+              const Icon = benefit.icon;
 
               return (
-                <motion.div
+                <motion.article
                   className="services-benefit"
-                  key={item.title}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.08 }}
+                  key={benefit.title}
+                  {...reveal(
+                    index * 0.08,
+                    reduceMotion
+                  )}
                 >
                   <div className="services-benefit-icon">
-                    <Icon size={25} />
+                    <Icon size={25} strokeWidth={1.8} />
                   </div>
 
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </motion.div>
+                  <h3>{benefit.title}</h3>
+
+                  <p>{benefit.description}</p>
+                </motion.article>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Process */}
+      {/* HOW IT WORKS */}
       <section className="services-process section">
         <div className="container">
-          <div className="services-process-heading">
-            <span className="services-label">HOW IT WORKS</span>
-            <h2>From travel idea to travel plan.</h2>
-          </div>
+          <motion.div
+            className="services-process-heading"
+            {...reveal(0, reduceMotion)}
+          >
+            <span className="services-label">
+              SIMPLE BOOKING PROCESS
+            </span>
+
+            <h2>Four steps to your next journey.</h2>
+          </motion.div>
 
           <div className="services-process-grid">
-            {steps.map((step) => (
-              <div className="services-process-step" key={step.number}>
+            {steps.map((step, index) => (
+              <motion.article
+                className="services-process-step"
+                key={step.number}
+                {...reveal(
+                  index * 0.1,
+                  reduceMotion
+                )}
+              >
                 <span>{step.number}</span>
+
                 <h3>{step.title}</h3>
+
                 <p>{step.description}</p>
-              </div>
+              </motion.article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Final CTA */}
+      {/* FINAL CTA */}
       <section className="services-final-note">
         <div className="container">
           <div>
             <span>LET'S PLAN SOMETHING MEMORABLE</span>
-            <h2>Your next journey starts with a conversation.</h2>
+
+            <h2>
+              Your next adventure starts with a conversation.
+            </h2>
+
             <p>
-              Share your travel requirements and explore the available
-              arrangements for your trip.
+              Share your travel requirements with us and explore
+              arrangements that match your journey.
             </p>
           </div>
 
           <Link href="/booking" className="services-final-btn">
-            Start planning <ArrowUpRight size={19} />
+            Start Planning
+            <ArrowUpRight size={18} />
           </Link>
         </div>
       </section>
 
+      {/* BOOKING CTA */}
       <BookingCTA />
     </main>
   );

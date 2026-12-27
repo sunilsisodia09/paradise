@@ -1,0 +1,218 @@
+
+.pilgrimage-detail-page {
+  --detail-primary: #3296ad;
+  --detail-primary-dark: #247e96;
+  --detail-navy: #073b5a;
+  --detail-text: #263f4e;
+  --detail-muted: #758691;
+  --detail-border: #dce9ed;
+  color: var(--detail-text);
+  background: #fff;
+}
+
+.pilgrimage-detail-section {
+  padding: 65px 0 80px;
+  background: #f4f9fb;
+}
+
+.pilgrimage-detail-panel {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 45px;
+  border: 1px solid var(--detail-border);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 15px 45px rgba(7, 59, 90, 0.07);
+}
+
+.pilgrimage-detail-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  border-radius: 50px;
+  background: #eaf4f7;
+  color: var(--detail-primary-dark);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.pilgrimage-detail-panel > h2 {
+  margin: 22px 0 8px;
+  color: var(--detail-navy);
+  font-size: clamp(30px, 5vw, 43px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.pilgrimage-detail-panel > h3 {
+  margin: 0 0 20px;
+  color: var(--detail-primary);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.pilgrimage-detail-description {
+  color: var(--detail-muted);
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.pilgrimage-detail-location {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+  padding: 17px;
+  border: 1px solid var(--detail-border);
+  border-radius: 10px;
+  background: #f4f9fb;
+  color: var(--detail-navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pilgrimage-detail-location svg {
+  flex-shrink: 0;
+  color: var(--detail-primary);
+}
+
+.pilgrimage-detail-highlights {
+  margin-top: 35px;
+}
+
+.pilgrimage-detail-highlights h3 {
+  margin: 0 0 18px;
+  color: var(--detail-navy);
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.pilgrimage-detail-highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 15px;
+  color: var(--detail-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.pilgrimage-detail-highlight svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--detail-primary);
+}
+
+.pilgrimage-detail-notice {
+  margin-top: 30px;
+  padding: 20px;
+  border-left: 4px solid var(--detail-primary);
+  border-radius: 8px;
+  background: #eaf4f7;
+}
+
+.pilgrimage-detail-notice strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--detail-navy);
+  font-size: 14px;
+}
+
+.pilgrimage-detail-notice p {
+  margin: 0;
+  color: var(--detail-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.pilgrimage-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 32px;
+}
+
+.pilgrimage-detail-back,
+.pilgrimage-detail-book {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 21px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  transition: 0.3s ease;
+}
+
+.pilgrimage-detail-back {
+  border: 1px solid var(--detail-border);
+  background: #fff;
+  color: var(--detail-navy);
+}
+
+.pilgrimage-detail-back:hover {
+  border-color: var(--detail-primary);
+  color: var(--detail-primary);
+}
+
+.pilgrimage-detail-book {
+  background: var(--detail-primary);
+  color: #fff;
+}
+
+.pilgrimage-detail-book:hover {
+  background: var(--detail-navy);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .pilgrimage-detail-section {
+    padding: 40px 0 55px;
+  }
+
+  .pilgrimage-detail-panel {
+    padding: 30px 23px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pilgrimage-detail-panel {
+    padding: 25px 18px;
+    border-radius: 13px;
+  }
+
+  .pilgrimage-detail-panel > h2 {
+    font-size: 29px;
+  }
+
+  .pilgrimage-detail-panel > h3 {
+    font-size: 15px;
+  }
+
+  .pilgrimage-detail-description {
+    font-size: 13px;
+  }
+
+  .pilgrimage-detail-actions {
+    flex-direction: column;
+  }
+
+  .pilgrimage-detail-back,
+  .pilgrimage-detail-book {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pilgrimage-detail-page *,
+  .pilgrimage-detail-page *::before,
+  .pilgrimage-detail-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
